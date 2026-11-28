@@ -63,3 +63,17 @@
 .tree--node:has(> .tree__list > .tree__element > tree > .tree__content:focus) {
   outline: 1px solid var(--color-border-focus);
 }
+
+:host > .tree__toggle {
+  position: relative;
+  display: inline-flex;
+}
+.dot {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-updated);
+}

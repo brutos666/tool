@@ -3,9 +3,10 @@ import { NodeElement } from '../common/NodeElement.js';
 import { Icon } from '../icon/icon.js';
 import { LabelInput } from '../label-input/label-input.js';
 import { Button } from './button.js';
+import { Composite } from '../common/Composite';
 
 @Component({
-  imports: [Icon, LabelInput],
+  imports: [Icon, LabelInput, Composite],
   selector: 'button[actionButton]',
   styleUrl: './action-button.scss',
   templateUrl: './action-button.html',
@@ -32,8 +33,6 @@ export class ActionButton extends NodeElement {
       this.role() === 'menuitem' ||
       ['label', 'primary', 'ghost', 'item-like'].includes(this.buttonType()),
   );
-
-  private inputFile = viewChild<ElementRef>('file');
 
   constructor() {
     super();

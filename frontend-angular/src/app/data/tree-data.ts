@@ -1,9 +1,20 @@
+import { computed, Signal } from '@angular/core';
 import { Data } from './data.js';
 
 export class TreeData<T extends Data> {
   private children: Array<TreeData<T>> = [];
   private treeItemId: string = '0';
   private treeParentItemId: string = '';
+
+  childModified: Signal<boolean> = computed(() => {
+    // Il faut évaluer tous les signaux pour que le résultat soit recalculé. Donc, on ne s'arrête pas au 1er trouvé ou à la 1er condition résolue
+    const modifications = this.getChildren().map((child) => {
+      const childModified = child.childModified();
+      const contentModified = child.getContent().modified();
+      return childModified || contentModified;
+    });
+    return modifications.some(Boolean);
+  });
 
   constructor(private content: T) {}
 

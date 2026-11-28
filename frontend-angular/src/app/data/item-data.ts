@@ -1,8 +1,11 @@
+import { computed, Signal } from '@angular/core';
 import { Data } from './data.js';
 import { ItemForm } from './item-form.js';
 
 export class ItemData extends Data {
   private updates: ItemForm;
+
+  override modified: Signal<boolean> = computed(() => this.getCRUDMode() !== 'READ');
 
   constructor(
     id: string,

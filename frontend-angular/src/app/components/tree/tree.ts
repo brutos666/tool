@@ -18,8 +18,10 @@ import { ItemService } from '../../services/item-service.js';
   host: {
     '[attr.item-id]': 'treeData().getItemId()',
     '[attr.tree-item-id]': 'treeData().getTreeItemId()',
-    '[class]':
-      "{'tree--node':treeData().getChildren().length, 'tree--leaf':treeData().getChildren().length === 0, 'tree--root':isRoot() }",
+    '[class.child--modified]': 'treeData().childModified()',
+    '[class.tree--node]': 'treeData().getChildren().length > 0',
+    '[class.tree--leaf]': 'treeData().getChildren().length === 0',
+    '[class.tree--root]': 'isRoot()',
     role: 'treeitem',
     'aria-label': 'Arbre',
   },

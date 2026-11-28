@@ -1,5 +1,9 @@
+import { Signal, signal } from '@angular/core';
+
 export class Data {
   constructor(public id: string) {}
+
+  modified: Signal<boolean> = signal(false);
 
   getData(): Object {
     return { id: this.id };

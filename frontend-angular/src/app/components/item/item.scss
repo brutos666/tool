@@ -41,8 +41,13 @@
 .item.item--crud-created .item__header::before,
 .item.item--crud-updated .item__header::before,
 .item.item--crud-deleted .item__header::before {
-  content: "•";
-  color: var(--status-color);
+  content: "";
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--status-color);
 }
 
 .item.item--todo,
