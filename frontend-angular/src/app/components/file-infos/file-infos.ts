@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { InfosService } from '../../services/infos-service.js';
+import { ItemService } from '../../services/item-service.js';
 
 @Component({
   imports: [],
@@ -9,4 +10,5 @@ import { InfosService } from '../../services/infos-service.js';
 })
 export class FileInfos {
   infosService = inject(InfosService);
+  itemService = inject(ItemService);
 }

@@ -1,4 +1,4 @@
-import { inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { TreeData } from '../data/tree-data.js';
 import { ItemData } from '../data/item-data.js';
 import { HttpClient } from '@angular/common/http';
@@ -7,6 +7,7 @@ import { TreeItemData } from '../data/tree-item-data.js';
 import { TreeInfoData } from '../data/tree-info-data.js';
 import { NotificationMessage } from '../errors/notification-messages.js';
 import { RequestService } from './request-service.js';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 type LoadAction = 'replaceAll' | 'insertCurrent' | 'append';
 
@@ -22,6 +23,12 @@ export class ItemService {
   // asObservable permet de retourner un observable du sujet. Ainsi, on peut souscrire et être notifié à chaque fois que le sujet est modifié avec next
   rootItem$ = this.rootItemSubject.asObservable();
   currentItemSignal = signal<TreeData<ItemData> | null>(null);
+
+  rootItem = toSignal(this.rootItem$, {
+    initialValue: new TreeData<ItemData>(ItemService.rootItemData),
+  });
+
+  isModified = computed(() => this.rootItem().childModified());
 
   // Identifiant unique indépendant de l'identifiant issu de la base de données. Permet d'identifiant les nouveaux éléments non sauvegardés
   private treeItemId: number = 0;

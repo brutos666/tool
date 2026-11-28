@@ -1,6 +1,6 @@
 <button noFocusable #toggle class="tree__toggle" [data]="toggleIcon" [buttonType]="'icon'"
   [tooltip]="toggleIcon.description">
-  @if (treeData().childModified() && !this.treeNavigation.openState()) {
+  @if (treeData().childModified()) {
   <span class="dot"></span>
   }
 </button>

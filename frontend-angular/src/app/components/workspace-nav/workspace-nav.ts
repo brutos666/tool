@@ -33,9 +33,7 @@ export class WorkspaceNav {
   placeHolderService = inject(PlaceHolderService);
   private itemService = inject(ItemService);
 
-  rootItem = toSignal(this.itemService.rootItem$, {
-    initialValue: new TreeData<ItemData>(ItemService.rootItemData),
-  });
+  rootItem = this.itemService.rootItem;
 
   static NEW_SPACE_LABEL = 'Saisir un espace';
 

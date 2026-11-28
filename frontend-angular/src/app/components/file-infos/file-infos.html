@@ -1,1 +1,6 @@
-<p>{{this.infosService.currentFileName()}}</p>
+<div class="file">
+  @if (this.itemService.isModified() ) {
+  <span class="dot"></span>
+  }
+  <p>{{this.infosService.currentFileName()}}</p>
+</div>

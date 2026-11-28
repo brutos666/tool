@@ -21,9 +21,7 @@ export class WorkspaceMenuBar implements OnInit {
   private infosService = inject(InfosService);
   private fileService = inject(FILE_SERVICE);
 
-  rootItem = toSignal(this.itemService.rootItem$, {
-    initialValue: new TreeData<ItemData>(ItemService.rootItemData),
-  });
+  rootItem = this.itemService.rootItem;
 
   fileName = model<string>('');
   showConfirm = model<boolean>(false);
