@@ -2,7 +2,7 @@
   color-scheme: light dark;
   /* === TEINTE DE BASE === */
   --hue-primary: 250; /* bleu */
-  --hue-secondary: 90; /* complémentaire = hue + 180 — mais on peut choisir */
+  --hue-secondary: 90; /* complémentaire */
   /* === Facteur de la teinte == */
   --hue-light: 0.02;
   --hue-medium: 0.14; /* Pour les post-it*/
@@ -55,19 +55,19 @@
 
   /* === PRIMAIRE === */
   /* Primaire — la couleur de marque, pour les boutons principaux, liens, éléments actifs. */
-  --color-primary: oklch(var(--light-color6) var(--hue-strong) var(--hue-primary));
-  --color-primary-hover: oklch(var(--light-color7) var(--hue-strong) var(--hue-primary));
-  --color-primary-active: oklch(var(--light-color8) var(--hue-strong) var(--hue-primary));
-  --lighter-primary: oklch(var(--light-color6) var(--hue-strong) var(--hue-primary) / 0.25);
-  --much-lighter-primary: oklch(var(--light-color6) var(--hue-strong) var(--hue-primary) / 0.5);
+  --color-primary: oklch(var(--light-color7) var(--hue-strong) var(--hue-primary));
+  --color-primary-hover: oklch(var(--light-color8) var(--hue-strong) var(--hue-primary));
+  --color-primary-active: oklch(var(--light-color9) var(--hue-strong) var(--hue-primary));
+  --lighter-primary: oklch(var(--light-color7) var(--hue-strong) var(--hue-primary) / 0.25);
+  --much-lighter-primary: oklch(var(--light-color7) var(--hue-strong) var(--hue-primary) / 0.5);
   --color-text-on-primary: oklch(var(--light-color10) var(--hue-light) 0);
 
   /* === SECONDAIRE === */
   /* Secondaire — couleur d'accentuation complémentaire, pour les badges, tags, éléments secondaires. */
-  --color-secondary: oklch(var(--light-color6) var(--hue-strong) var(--hue-secondary));
-  --color-secondary-hover: oklch(var(--light-color7) var(--hue-strong) var(--hue-secondary));
-  --lighter-secondary: oklch(var(--light-color6) var(--hue-strong) var(--hue-secondary) / 0.25);
-  --much-lighter-secondary: oklch(var(--light-color6) var(--hue-strong) var(--hue-secondary) / 0.5);
+  --color-secondary: oklch(var(--light-color7) var(--hue-strong) var(--hue-secondary));
+  --color-secondary-hover: oklch(var(--light-color8) var(--hue-strong) var(--hue-secondary));
+  --lighter-secondary: oklch(var(--light-color7) var(--hue-strong) var(--hue-secondary) / 0.25);
+  --much-lighter-secondary: oklch(var(--light-color7) var(--hue-strong) var(--hue-secondary) / 0.5);
   --color-text-on-secondary: oklch(var(--light-color10) var(--hue-light) 0);
 
   /* === FOND (moins blanc / moins noir) === */
