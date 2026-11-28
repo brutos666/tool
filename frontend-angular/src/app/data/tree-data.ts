@@ -75,6 +75,9 @@ export class TreeData<T extends Data> {
   replaceChild(toReplace: TreeData<T>, replaceBy: TreeData<T>) {
     this.children.splice(this.children.indexOf(toReplace), 1, replaceBy);
   }
+  addChildBefore(toInsert: TreeData<T>, before: TreeData<T>) {
+    this.children.splice(this.children.indexOf(before), 0, toInsert);
+  }
   addChildren(children: TreeData<T>[]) {
     this.children = [...this.children, ...children];
   }

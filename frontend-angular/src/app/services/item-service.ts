@@ -8,7 +8,7 @@ import { TreeInfoData } from '../data/tree-info-data.js';
 import { NotificationMessage } from '../errors/notification-messages.js';
 import { RequestService } from './request-service.js';
 
-type LoadAction = 'replaceAll' | 'replaceCurrent' | 'append';
+type LoadAction = 'replaceAll' | 'insertCurrent' | 'append';
 
 @Service()
 export class ItemService {
@@ -60,13 +60,16 @@ export class ItemService {
   public giveTreeItemId() {
     return `${this.treeItemId++}`;
   }
+  private resetTreeItemId() {
+    this.treeItemId = 1;
+  }
 
   public async loadItems() {
     const request = this.http.get<TreeItemData[]>(
       '/api/item/findAllItems',
       this.requestService.getJsonOptions(this.loadNotificationMessage),
     );
-    this.treeItemId = 0;
+    this.resetTreeItemId();
     const treeItem = await this.requestService.convertTreesToTreeItem(request, this.#giveIdCall);
     this.majModel('replaceAll', treeItem);
   }
@@ -102,7 +105,7 @@ export class ItemService {
   public importCurrentItem(file: File) {
     const currentItem = this.currentItemSignal();
     if (currentItem) {
-      this.importItems(file, 'replaceCurrent');
+      this.importItems(file, 'insertCurrent');
     }
   }
 
@@ -196,7 +199,7 @@ export class ItemService {
       formData,
       this.requestService.getJsonOptions(this.openNotificationMessage),
     );
-    this.treeItemId = 0;
+    this.resetTreeItemId();
     const treeItem = await this.requestService.convertTreesToTreeItem(
       requestObservable,
       this.#giveIdCall,
@@ -217,11 +220,11 @@ export class ItemService {
       case 'replaceAll':
         this.propageUpdates(treeItem);
         break;
-      case 'replaceCurrent':
+      case 'insertCurrent':
         const currentItem = this.currentItemSignal();
         if (currentItem) {
-          const toReplace = treeItem.getChildren()[0];
-          this.replaceTreeItem(currentItem, toReplace);
+          const toInsert = treeItem.getChildren()[0];
+          this.insertBefore(toInsert, currentItem);
         }
         break;
       default:
@@ -255,6 +258,19 @@ export class ItemService {
       if (this.currentItemSignal() === toReplace) {
         this.currentItemSignal.set(replaceBy);
       }
+    }
+    this.propageUpdates(rootItem);
+  }
+
+  private insertBefore(toInsert: TreeData<ItemData>, before: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    const parent = rootItem.getTreeByTreeId(before.getParentTreeItemId());
+    if (!parent) {
+      return;
+    }
+    parent.addChildBefore(toInsert, before);
+    if (this.currentItemSignal() === before) {
+      this.currentItemSignal.set(toInsert);
     }
     this.propageUpdates(rootItem);
   }
@@ -346,10 +362,9 @@ export class ItemService {
   }
 
   private createNewItem(parentId: string, title: string) {
-    this.treeItemId++;
     const treeData = new TreeData(new ItemData('', title, '', 'TODO', '', ''));
     treeData.getContent().markAsNew();
-    treeData.setTreeItemId(`${this.treeItemId}`);
+    treeData.setTreeItemId(this.giveTreeItemId());
     treeData.setParentTreeItemId(parentId);
     return treeData;
   }
