@@ -11,9 +11,6 @@ import { Layout } from '../common/Types.js';
 import { Help } from '../common/HelpMessage.js';
 import { ItemService } from '../../services/item-service.js';
 import { FocusableButton } from '../action-button/focusable-button';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TreeData } from '../../data/tree-data.js';
-import { ItemData } from '../../data/item-data.js';
 
 @Component({
   imports: [

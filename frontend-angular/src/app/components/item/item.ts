@@ -1,13 +1,4 @@
-import {
-  AfterContentInit,
-  Component,
-  computed,
-  effect,
-  inject,
-  input,
-  signal,
-  ViewChild,
-} from '@angular/core';
+import { Component, computed, effect, inject, input, signal, ViewChild } from '@angular/core';
 import { ItemData } from '../../data/item-data.js';
 import { TextInput } from '../text-input/text-input';
 import { ItemService } from '../../services/item-service.js';
@@ -26,7 +17,7 @@ import { PlaceHolderService } from '../../services/place-holder-service.js';
   styleUrl: './item.scss',
   templateUrl: './item.html',
 })
-export class Item extends NodeElement implements AfterContentInit {
+export class Item extends NodeElement {
   name = 'Item';
 
   private itemService = inject(ItemService);
@@ -99,10 +90,6 @@ export class Item extends NodeElement implements AfterContentInit {
         this.showUndoDelete.set(deleted);
       }
     });
-  }
-
-  ngAfterContentInit(): void {
-    const itemId = this.itemId;
   }
 
   doAddInto(title: string) {
