@@ -22,9 +22,9 @@ func ConvertFileToWebResult(file *domain.File) *FileWebResult {
 	fileWebResult := new(FileWebResult)
 	fileWebResult.Name = file.GetName()
 	fileWebResult.Platform = file.GetPlatform()
-	fileWebResult.OpenedAt = file.GetOpenedAt().Format("02/01/2006 15:04")
+	fileWebResult.OpenedAt = file.GetOpenedAt().Format("02/01/2006 15:04:05")
 	if file.GetSavedAt() != nil {
-		fileWebResult.SavedAt = file.GetSavedAt().Format("02/01/2006 15:04")
+		fileWebResult.SavedAt = file.GetSavedAt().Format("02/01/2006 15:04:05")
 	}
 	return fileWebResult
 }

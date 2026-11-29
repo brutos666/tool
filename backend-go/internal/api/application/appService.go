@@ -22,3 +22,7 @@ func (appService AppService) GiveInfos(ctx context.Context, dataAccessId int) ([
 func (appService AppService) RegisterFile(ctx context.Context, dataAccessId int, file domain.File) (*domain.File, error) {
 	return appService.fileCmdRepository.AddFile(ctx, dataAccessId, file.GetName())
 }
+
+func (appService AppService) RegisterLastSaved(ctx context.Context, dataAccessId int) (*domain.File, error) {
+	return appService.fileCmdRepository.UpdateSaved(ctx, dataAccessId)
+}

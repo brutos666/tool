@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { InfosService } from '../../services/infos-service.js';
 import { ItemService } from '../../services/item-service.js';
 
@@ -11,4 +11,6 @@ import { ItemService } from '../../services/item-service.js';
 export class FileInfos {
   infosService = inject(InfosService);
   itemService = inject(ItemService);
+  lastModification = computed(() => this.infosService.currentFile()?.getLastUpdate());
+  currentMustBeExport = computed(() => this.infosService.currentFile()?.mustBeExport());
 }

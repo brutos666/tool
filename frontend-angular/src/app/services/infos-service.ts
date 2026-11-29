@@ -4,13 +4,15 @@ import { NotificationMessage } from '../errors/notification-messages.js';
 import { FileInfoData } from '../data/file-info-data.js';
 import { catchError } from 'rxjs';
 import { RequestService } from './request-service.js';
+import { FileData } from '../data/file-data.js';
 
 @Service()
 export class InfosService {
   private requestService = inject(RequestService);
 
-  files = signal<FileInfoData[]>([]);
-  currentFileName = computed(() => this.files()[0]?.name || '');
+  files = signal<FileData[]>([]);
+  currentFile = computed(() => this.files()[0]);
+  currentFileName = computed(() => this.currentFile()?.getName());
 
   private http = inject(HttpClient);
   private infosNotificationMessage = new NotificationMessage(
@@ -33,7 +35,7 @@ export class InfosService {
         this.requestService.getJsonOptions(this.infosNotificationMessage),
       )
       .pipe(catchError(() => []));
-    this.requestService.get(request).then((files) => {
+    this.requestService.convertToFilesData(request).then((files) => {
       this.files.set(files);
     });
   }
@@ -42,12 +44,24 @@ export class InfosService {
     const fileInfosData = new FileInfoData();
     fileInfosData.name = fileName;
     const request = this.http.post<FileInfoData>(
-      `/api/file/register`,
+      '/api/file/register',
       fileInfosData,
       this.requestService.getJsonOptions(this.registerNotificationMessage),
     );
-    this.requestService.get(request).then((file) => {
+    this.requestService.convertToFileData(request).then((file) => {
       this.files.set([file, ...this.files()]);
+    });
+  }
+
+  public registerLastSave() {
+    const request = this.http.post<FileInfoData>(
+      '/api/file/registerLastSaved',
+      {},
+      this.requestService.getJsonOptions(this.registerNotificationMessage),
+    );
+    this.requestService.convertToFileData(request).then((file) => {
+      this.files()[0] = file;
+      this.files.set([...this.files()]);
     });
   }
 }

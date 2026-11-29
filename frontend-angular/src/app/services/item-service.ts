@@ -94,8 +94,9 @@ export class ItemService {
   public saveCurrentItem() {
     const currentItem = this.currentItemSignal();
     if (currentItem) {
-      this.saveItem(currentItem);
+      return this.saveItem(currentItem);
     }
+    return Promise.resolve();
   }
 
   public exportItem(item: TreeData<ItemData>, fileName: string) {

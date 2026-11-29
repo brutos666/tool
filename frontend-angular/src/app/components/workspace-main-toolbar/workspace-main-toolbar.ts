@@ -4,6 +4,8 @@ import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
 import { PopupService } from '../../services/popup-service.js';
+import { InfosService } from '../../services/infos-service.js';
+import { environment } from '../../config/environment.js';
 
 @Component({
   imports: [Toolbar],
@@ -12,6 +14,7 @@ import { PopupService } from '../../services/popup-service.js';
   templateUrl: './workspace-main-toolbar.html',
 })
 export class WorkspaceMainToolbar implements OnInit {
+  private infosService = inject(InfosService);
   private itemService = inject(ItemService);
   private fileService = inject(FILE_SERVICE);
   private popupService = inject(PopupService);
@@ -65,7 +68,15 @@ export class WorkspaceMainToolbar implements OnInit {
     this.itemService.loadCurrentItem();
   }
   saveCurrent() {
-    this.itemService.saveCurrentItem();
+    const currentFileName = this.infosService.currentFileName();
+    if (environment.desktop && currentFileName.length) {
+      this.itemService
+        .saveCurrentItem()
+        .then(() => this.itemService.exportItem(this.itemService.rootItem(), currentFileName))
+        .then((blob) => this.fileService.save(currentFileName, blob));
+    } else {
+      this.itemService.saveCurrentItem().then(() => this.infosService.registerLastSave());
+    }
   }
   askBeforeExport() {
     const currentItem = this.currentItem();

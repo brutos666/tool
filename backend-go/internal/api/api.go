@@ -75,6 +75,7 @@ func Serve() *http.ServeMux {
 
 	handler.HandleGetRoute(route.FILE_INFOS, handler.AsDataAccessCall(appService.GiveInfos, bddService.READ))
 	handler.HandlePostRoute(route.FILE_REGISTER, handler.AsParamDataAccessCall(appService.RegisterFile, bddService.WRITE))
+	handler.HandlePostRoute(route.FILE_REGISTER_SAVED, handler.AsDataAccessCall(appService.RegisterLastSaved, bddService.WRITE))
 	handler.HandlePostRoute(route.ITEM_SAVE, handler.AsParamDataAccessCall(spaceCommandService.Save, bddService.WRITE))
 	handler.HandleGetRoute(route.ITEM_FIND_ALL, handler.AsDataAccessCall(spaceQueryService.FindAll, bddService.READ))
 	handler.HandleGetRoute(route.ITEM_LOAD, handler.AsParamDataAccessCall(spaceQueryService.Load, bddService.READ))

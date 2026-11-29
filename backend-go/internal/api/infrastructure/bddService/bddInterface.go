@@ -17,6 +17,7 @@ type ReadCommands interface {
 type WriteCommands interface {
 	ReadCommands
 	Exec(ctx context.Context, sql string, args ...any) (int, error)
+	ExecWithReturn(ctx context.Context, sql string, modelInOut any) error
 	Insert(ctx context.Context, sql string, modelInOut any) error
 	Update(ctx context.Context, sql string, args ...any) (int, error)
 	UpdateModel(ctx context.Context, sql string, modelIn any) (int, error)

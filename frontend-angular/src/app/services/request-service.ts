@@ -8,6 +8,8 @@ import { ItemData } from '../data/item-data.js';
 import { TreeInfoData } from '../data/tree-info-data.js';
 import { ItemService } from './item-service.js';
 import { Service } from '@angular/core';
+import { FileInfoData } from '../data/file-info-data.js';
+import { FileData } from '../data/file-data.js';
 
 @Service()
 export class RequestService {
@@ -26,6 +28,40 @@ export class RequestService {
   }
   async get<R>(request: Observable<R>): Promise<R> {
     return lastValueFrom(request);
+  }
+
+  convertToFileData(request: Observable<FileInfoData>) {
+    const mapRequest = request.pipe(
+      catchError(() => []),
+      map(
+        (fileInfosObj) =>
+          new FileData(
+            fileInfosObj.name,
+            fileInfosObj.platform,
+            fileInfosObj.openedAt,
+            fileInfosObj.savedAt,
+          ),
+      ),
+    );
+    return lastValueFrom(mapRequest);
+  }
+
+  convertToFilesData(request: Observable<FileInfoData[]>) {
+    const mapRequest = request.pipe(
+      catchError(() => []),
+      map((fileInfosArray) =>
+        fileInfosArray.map(
+          (fileInfosObj) =>
+            new FileData(
+              fileInfosObj.name,
+              fileInfosObj.platform,
+              fileInfosObj.openedAt,
+              fileInfosObj.savedAt,
+            ),
+        ),
+      ),
+    );
+    return lastValueFrom(mapRequest);
   }
 
   convertTreeInfosDataToTreeItem(

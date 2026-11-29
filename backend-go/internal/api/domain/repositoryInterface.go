@@ -35,6 +35,7 @@ type UserQueryRepository interface {
 
 type FileCommandRepository interface {
 	AddFile(ctx context.Context, dataAccessId int, name string) (*File, error)
+	UpdateSaved(ctx context.Context, dataAccessId int) (*File, error)
 	DeleteOldFiles(ctx context.Context, dataAccessId int) error
 }
 

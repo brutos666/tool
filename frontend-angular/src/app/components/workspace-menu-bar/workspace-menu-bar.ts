@@ -113,7 +113,7 @@ export class WorkspaceMenuBar implements OnInit {
         .then(() => this.itemService.exportItem(this.rootItem(), currentFileName))
         .then((blob) => this.fileService.save(currentFileName, blob));
     } else {
-      this.itemService.saveAllItems();
+      this.itemService.saveAllItems().then(() => this.infosService.registerLastSave());
     }
   }
 

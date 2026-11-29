@@ -86,6 +86,10 @@ func (bddAccess Writer) Exec(ctx context.Context, sql string, args ...any) (int,
 	return requestSQL.ExecArgs(ctx, *bddAccess.connection, sql, args...)
 }
 
+func (bddAccess Writer) ExecWithReturn(ctx context.Context, sql string, modelInOut any) error {
+	return requestSQL.ExecWithReturn(ctx, *bddAccess.connection, modelInOut, modelInOut, sql)
+}
+
 func (bddAccess Writer) Insert(ctx context.Context, sql string, modelInOut any) error {
 	return requestSQL.ExecWithReturn(ctx, *bddAccess.connection, modelInOut, modelInOut, sql)
 }
