@@ -14,7 +14,10 @@ import { Navigate } from '../components/common/Navigate.js';
 import { Focusable } from './focusable.js';
 import { Help } from '../components/common/HelpMessage.js';
 import { HelpTooltip } from './help-tooltip.js';
-import { TooltipPosition, WithPositionedTooltip } from '../components/common/WithPositionedTooltip.js';
+import {
+  TooltipPosition,
+  WithPositionedTooltip,
+} from '../components/common/WithPositionedTooltip.js';
 import { TooltipService } from '../services/tooltip-service.js';
 
 /** Cette classe gère la navigation manuelle d'un composant focusable à un autre */
@@ -182,8 +185,8 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
   }
   /** Désactive l'élément accessible via la touche Tab et modifie l'élément courant (sans donner le focus) */
   changeCurrentIndex(index: number): void {
-    if (this.#selectedIndex !== index) {
-      this.navigables[this.#selectedIndex]?.changeTabAccess(false);
+    if (this.getFocusIndex() !== index) {
+      this.navigables[this.getFocusIndex()]?.changeTabAccess(false);
       this.setCurrentIndex(index);
     }
   }
@@ -196,14 +199,14 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
   override applyTabAccess() {
     const components = this.navigables;
     if (components.length) {
-      components[this.#selectedIndex].changeTabAccess(this.accessible);
+      components[this.getFocusIndex()].changeTabAccess(this.accessible);
     }
   }
 
   override isFocusable(): boolean {
     const components = this.navigables;
     if (components.length) {
-      return components[this.#selectedIndex].isFocusable();
+      return components[this.getFocusIndex()].isFocusable();
     }
     return false;
   }
@@ -213,7 +216,7 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
     this.focusChanged(true);
     const components = this.navigables;
     if (components.length) {
-      components[this.#selectedIndex].giveFocus();
+      components[this.getFocusIndex()].giveFocus();
     }
   }
 

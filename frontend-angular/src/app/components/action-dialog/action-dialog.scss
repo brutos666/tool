@@ -5,6 +5,12 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+}
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 [role="alertdialog"] {
   background: var(--color-bg-elevated);

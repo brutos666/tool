@@ -1,33 +1,24 @@
-import { Component, inject, model, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { MenuBar } from '../menu-bar/menu-bar.js';
 import { environment } from '../../config/environment.js';
 import { ItemService } from '../../services/item-service.js';
 import { InfosService } from '../../services/infos-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
-import { ConfirmationDialog } from '../confirm-dialog/confirm-dialog';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TreeData } from '../../data/tree-data.js';
-import { ItemData } from '../../data/item-data.js';
-import { Field } from '../field/field';
+import { PopupService } from '../../services/popup-service.js';
 
 @Component({
-  imports: [MenuBar, ConfirmationDialog, Field],
+  imports: [MenuBar],
   selector: 'workspace-menu-bar',
   templateUrl: './workspace-menu-bar.html',
 })
 export class WorkspaceMenuBar implements OnInit {
   private itemService = inject(ItemService);
   private infosService = inject(InfosService);
+  private popupService = inject(PopupService);
   private fileService = inject(FILE_SERVICE);
 
   rootItem = this.itemService.rootItem;
-
-  fileName = model<string>('');
-  showConfirm = model<boolean>(false);
-  showFileName: boolean = false;
-  confirmAction: Function = () => {};
-  confirmQuestion: string = 'Vous êtes vraiment sûr de vouloir faire ce truc insensé ?';
 
   label: string = 'Menu des commandes';
   menuItems: Array<Button> = [];
@@ -101,10 +92,13 @@ export class WorkspaceMenuBar implements OnInit {
     const file = await this.fileService.pick('*.txt;*.csv');
     if (!file) return;
 
-    this.confirmQuestion = `<p>Les tâches ci-dessous seront perdues.</p><p>Êtes-vous sûr de vouloir ouvrir le fichier "${file.name}"?</p>`;
-    this.confirmAction = this.open.bind(this, file);
-    this.showFileName = false;
-    this.showConfirm.set(true);
+    this.popupService.title = 'Confirmation ouverture';
+    this.popupService.message = `<p>Les tâches ci-dessous seront perdues.</p><p>Êtes-vous sûr de vouloir ouvrir le fichier "${file.name}"?</p>`;
+    this.popupService.action = this.open.bind(this, file);
+    this.popupService.actionType = 'confirm';
+    this.popupService.showFileName = false;
+    this.popupService.focusIndex = 1;
+    this.popupService.show.set(true);
   }
   open(file: File) {
     this.itemService.openFile(file).then(() => this.infosService.registerFile(file.name));
@@ -125,10 +119,14 @@ export class WorkspaceMenuBar implements OnInit {
 
   askBeforeExport() {
     this.proposeFileName();
-    this.showFileName = true;
-    this.confirmQuestion = 'Veuillez saisir le nom du fichier à exporter';
-    this.confirmAction = this.exportAll.bind(this);
-    this.showConfirm.set(true);
+    this.popupService.showFileName = true;
+    this.popupService.title = "Options pour l'export";
+    this.popupService.message =
+      'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
+    this.popupService.actionType = 'form';
+    this.popupService.action = this.exportAll.bind(this);
+    this.popupService.focusIndex = 3;
+    this.popupService.show.set(true);
   }
   // Version desktop uniquement
   saveAs() {
@@ -137,9 +135,9 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   async exportAll() {
-    const blob = await this.itemService.exportItem(this.rootItem(), this.fileName());
+    const blob = await this.itemService.exportItem(this.rootItem(), this.popupService.fileName());
     this.fileService
-      .saveAs(this.fileName(), blob)
+      .saveAs(this.popupService.fileName(), blob)
       .then((fileName) => this.infosService.registerFile(fileName));
   }
 
@@ -151,7 +149,7 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   private proposeFileName() {
-    this.fileName.set(
+    this.popupService.fileName.set(
       this.infosService.currentFileName() || this.itemService.proposeFileName(this.rootItem()),
     );
   }

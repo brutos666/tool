@@ -1,12 +1,11 @@
-import { Component, computed, ElementRef, input, viewChild } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { NodeElement } from '../common/NodeElement.js';
 import { Icon } from '../icon/icon.js';
 import { LabelInput } from '../label-input/label-input.js';
 import { Button } from './button.js';
-import { Composite } from '../common/Composite';
 
 @Component({
-  imports: [Icon, LabelInput, Composite],
+  imports: [Icon, LabelInput],
   selector: 'button[actionButton]',
   styleUrl: './action-button.scss',
   templateUrl: './action-button.html',

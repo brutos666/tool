@@ -1,13 +1,12 @@
-import { Component, inject, model, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
-import { ConfirmationDialog } from '../confirm-dialog/confirm-dialog';
-import { Field } from '../field/field';
+import { PopupService } from '../../services/popup-service.js';
 
 @Component({
-  imports: [Toolbar, ConfirmationDialog, Field],
+  imports: [Toolbar],
   selector: 'workspace-main-toolbar',
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
@@ -15,17 +14,12 @@ import { Field } from '../field/field';
 export class WorkspaceMainToolbar implements OnInit {
   private itemService = inject(ItemService);
   private fileService = inject(FILE_SERVICE);
+  private popupService = inject(PopupService);
 
   currentItem = this.itemService.currentItemSignal;
 
   mainButtons: Array<Button> = [];
   mainLabel: string = 'Menu des commandes de la vue';
-
-  fileName = model<string>('');
-  showConfirm = model<boolean>(false);
-  showFileName: boolean = false;
-  confirmAction: Function = () => {};
-  confirmQuestion: string = 'Vous êtes vraiment sûr de vouloir faire ce truc insensé ?';
 
   ngOnInit(): void {
     // NOTE : je ne sais pas encore quel terme utilisé pour définir les tâches qui s'affichent à droite
@@ -78,21 +72,24 @@ export class WorkspaceMainToolbar implements OnInit {
     if (!currentItem) {
       return;
     }
-    this.fileName.set(this.itemService.proposeFileName(currentItem));
+    this.popupService.fileName.set(this.itemService.proposeFileName(currentItem));
 
-    this.showFileName = true;
-    this.confirmQuestion =
-      "Veuillez saisir le nom du fichier à exporter avant de confirmer l'export";
-    this.confirmAction = this.exportCurrent.bind(this);
-    this.showConfirm.set(true);
+    this.popupService.showFileName = true;
+    this.popupService.title = "Options pour l'export";
+    this.popupService.message =
+      'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
+    this.popupService.actionType = 'form';
+    this.popupService.action = this.exportCurrent.bind(this);
+    this.popupService.focusIndex = 3;
+    this.popupService.show.set(true);
   }
   async exportCurrent() {
     const currentItem = this.currentItem();
     if (!currentItem) {
       return;
     }
-    const blob = await this.itemService.exportItem(currentItem, this.fileName());
-    return this.fileService.saveAs(this.fileName(), blob);
+    const blob = await this.itemService.exportItem(currentItem, this.popupService.fileName());
+    return this.fileService.saveAs(this.popupService.fileName(), blob);
   }
   async importCurrent() {
     const file = await this.fileService.pick('*.txt;*.csv');

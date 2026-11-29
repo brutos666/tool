@@ -13,3 +13,16 @@
   }
 </main>
 <notification-center arrow-navigation-directive [navOrientation]="'vertical'"></notification-center>
+
+@if (popupService.show()) {
+@if (popupService.showFileName) {
+<action-dialog [(show)]="popupService.show" [doCallback]="popupService.action" [title]="popupService.title"
+  [message]="popupService.message" [focusIndex]="popupService.focusIndex" [actionType]="popupService.actionType">
+  <field id="inputFileName" label="Nom du fichier" [(value)]="popupService.fileName"></field>
+</action-dialog>
+} @else {
+<action-dialog [(show)]="popupService.show" [doCallback]="popupService.action" [title]="popupService.title"
+  [message]="popupService.message" [focusIndex]="popupService.focusIndex"
+  [actionType]="popupService.actionType"></action-dialog>
+}
+}
