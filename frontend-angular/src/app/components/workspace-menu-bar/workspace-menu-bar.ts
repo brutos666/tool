@@ -92,6 +92,10 @@ export class WorkspaceMenuBar implements OnInit {
     const file = await this.fileService.pick('*.txt;*.csv');
     if (!file) return;
 
+    if (!this.infosService.currentFile().mustBeExport()) {
+      return;
+    }
+
     this.popupService.title = 'Confirmation ouverture';
     this.popupService.message = `<p>Les tâches ci-dessous seront perdues.</p><p>Êtes-vous sûr de vouloir ouvrir le fichier "${file.name}"?</p>`;
     this.popupService.action = this.open.bind(this, file);
