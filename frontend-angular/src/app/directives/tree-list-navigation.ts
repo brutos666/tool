@@ -31,6 +31,13 @@ export class TreeListNavigation extends MoveNavigation {
     return '';
   });
 
+  override registerChild(navigable: Navigable) {
+    super.registerChild(navigable);
+    if (this.containFocus) {
+      this.navigableToFocus = navigable;
+    }
+  }
+
   override interceptKeys() {
     const keys = [...super.interceptKeys()];
     const orientation = this.navOrientation();

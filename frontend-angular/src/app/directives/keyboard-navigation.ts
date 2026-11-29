@@ -16,7 +16,7 @@ import { WithPositionedTooltip } from '../components/common/WithPositionedToolti
     '[attr.index-focus]': 'getFocusIndex()',
   },
 })
-export class KeyboardNavigation extends ManualNavigation implements OnDestroy {
+export class KeyboardNavigation extends ManualNavigation {
   override name = 'KeyboardNavigation';
 
   navEnabled = model<boolean>(false);
@@ -32,7 +32,8 @@ export class KeyboardNavigation extends ManualNavigation implements OnDestroy {
       }
     });
   }
-  ngOnDestroy(): void {
+  override ngOnDestroy(): void {
+    super.ngOnDestroy();
     this.elementRef.nativeElement.removeEventListener('keydown', this.#onKeyDownEvent);
   }
 

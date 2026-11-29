@@ -3,7 +3,10 @@ import { Navigate } from '../components/common/Navigate.js';
 import { MoveNavigation } from './move-navigation.js';
 import { Navigable } from '../components/common/Navigable.js';
 import { Help } from '../components/common/HelpMessage.js';
-import { TooltipPosition, WithPositionedTooltip } from '../components/common/WithPositionedTooltip.js';
+import {
+  TooltipPosition,
+  WithPositionedTooltip,
+} from '../components/common/WithPositionedTooltip.js';
 
 @Directive({
   selector: '[tree-navigation-directive]',
@@ -20,6 +23,14 @@ export class TreeNavigation extends MoveNavigation {
     () => (this.navigateInRoot() && this.navEnabled() && Help.TREE_NAVIGATION) || '',
   );
   override tooltipPosition: TooltipPosition = 'bottom';
+
+  override registerChild(navigable: Navigable) {
+    super.registerChild(navigable);
+    if (this.containFocus) {
+      this.navigableToFocus = navigable;
+      this.openNode();
+    }
+  }
 
   changeOpenState(open: boolean) {
     this.openState.set(open);

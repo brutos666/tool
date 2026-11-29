@@ -18,7 +18,8 @@ import { WithPositionedTooltip } from '../components/common/WithPositionedToolti
 })
 export class MoveNavigation extends KeyboardNavigation {
   override onMouseDown(event: MouseEvent) {
-    if (this.selectable()) {
+    // Ignorer les clicks sur des boutons pour la sélections
+    if (this.selectable() && !(event.target as Element).closest('button')) {
       this.selected.set(true);
     }
     super.onMouseDown(event);

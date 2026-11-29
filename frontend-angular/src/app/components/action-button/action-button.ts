@@ -19,7 +19,6 @@ import { Button } from './button.js';
     '[aria-description]': 'data().description',
     '[attr.role]': 'role()',
     '(click)': 'onClick($event)',
-    '(mousedown)': 'onMouseDown($event)',
   },
 })
 export class ActionButton extends NodeElement {
@@ -42,13 +41,6 @@ export class ActionButton extends NodeElement {
       this.getElement().classList.add('rotate90');
     } else {
       this.getElement().classList.remove('rotate90');
-    }
-  }
-
-  onMouseDown(event: MouseEvent) {
-    if (this.buttonType() === 'icon') {
-      // Certains boutons ne doivent pas faire perdre le focus courant car ils peuvent agir sur l'élément qui a le focus.
-      event.preventDefault();
     }
   }
 

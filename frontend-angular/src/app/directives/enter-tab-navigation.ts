@@ -105,6 +105,8 @@ export class EnterTabNavigation extends TabNavigation {
   override applyTabAccess() {
     if (!this.accessible) {
       super.applyTabAccess();
+      this.inside.set(false);
+      this.startNavigation();
       this.getElement().setAttribute('tabindex', '-1');
       return;
     }

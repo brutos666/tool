@@ -6,6 +6,7 @@ import {
   inject,
   input,
   model,
+  OnDestroy,
   Signal,
   signal,
 } from '@angular/core';
@@ -35,7 +36,10 @@ import { TooltipService } from '../services/tooltip-service.js';
     '(mousedown)': 'onMouseDown($event)',
   },
 })
-export class ManualNavigation extends Focusable implements Navigate, WithPositionedTooltip {
+export class ManualNavigation
+  extends Focusable
+  implements OnDestroy, Navigate, WithPositionedTooltip
+{
   override name = 'ManualNavigation';
   selected = model<boolean>(false);
   selectable = input<boolean>(false);
@@ -51,6 +55,7 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
   elementRef = inject(ElementRef);
 
   navigables: Navigable[] = [];
+  navigableToFocus: Navigable | null = null;
   needSort: boolean = false;
   // Il s'agit juste d'un boolean qui va indiquer que quelque chose a changé
   toggleForReload = signal<boolean>(false);
@@ -77,6 +82,11 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
           return;
         }
         this.sortNavigables(this.navigables);
+        if (this.navigableToFocus) {
+          this.changeCurrentIndex(this.navigables.indexOf(this.navigableToFocus));
+          this.navigableToFocus = null;
+          this.accessible = true;
+        }
         this.needSort = false;
         this.applyTabAccess();
         if (this.mustGiveFocus) {
@@ -85,6 +95,10 @@ export class ManualNavigation extends Focusable implements Navigate, WithPositio
         }
       },
     });
+  }
+  ngOnDestroy(): void {
+    this.navigables = [];
+    this.navigableToFocus = null;
   }
 
   startNavigation() {}

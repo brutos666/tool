@@ -11,8 +11,17 @@ import { InfoTooltip } from '../../directives/info-tooltip.js';
   styleUrl: './action-button.scss',
   templateUrl: './action-button.html',
   standalone: true,
-    hostDirectives: [NoFocusable, { directive: InfoTooltip, inputs:['tooltip']}],
+  hostDirectives: [NoFocusable, { directive: InfoTooltip, inputs: ['tooltip'] }],
+  host: {
+    '(mousedown)': 'onMouseDown($event)',
+  },
 })
 export class NoFocusableButton extends ActionButton {
   tooltip = input.required();
+  onMouseDown(event: MouseEvent) {
+    if (this.buttonType() === 'icon') {
+      // Certains boutons ne doivent pas faire perdre le focus courant car ils peuvent agir sur l'élément qui a le focus.
+      event.preventDefault();
+    }
+  }
 }
