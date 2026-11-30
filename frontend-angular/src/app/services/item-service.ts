@@ -332,18 +332,27 @@ export class ItemService {
 
   public markToDelete(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
-    const callback = treeData.getContent().isNew()
-      ? (tree: TreeData<ItemData>, parentTree: TreeData<ItemData>) => parentTree.removeChild(tree)
-      : (tree: TreeData<ItemData>) =>
-          this.applyTree(tree, (node: TreeData<ItemData>) => node.getContent().markToDelete());
+    const callback = (tree: TreeData<ItemData>, parentTree: TreeData<ItemData>) =>
+      this.applyTree(parentTree, tree, (node: TreeData<ItemData>, parentNode: TreeData<ItemData>) =>
+        this.remove(node, parentNode),
+      );
     if (this.applyNodes(rootItem, treeData, callback)) {
       this.propageUpdates(rootItem);
     }
   }
+  private remove(treeData: TreeData<ItemData>, parentTree: TreeData<ItemData>) {
+    if (treeData.getContent().isNew()) {
+      parentTree.removeChild(treeData);
+    } else {
+      treeData.getContent().markToDelete();
+    }
+  }
   public undoToDelete(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
-    const callback = (tree: TreeData<ItemData>) =>
-      this.applyTree(tree, (node: TreeData<ItemData>) => node.getContent().undoToDelete());
+    const callback = (tree: TreeData<ItemData>, parentTree: TreeData<ItemData>) =>
+      this.applyTree(parentTree, tree, (node: TreeData<ItemData>, parentNode: TreeData<ItemData>) =>
+        node.getContent().undoToDelete(),
+      );
     if (this.applyNodes(rootItem, treeData, callback)) {
       this.propageUpdates(rootItem);
     }
@@ -401,12 +410,12 @@ export class ItemService {
     return false;
   }
 
-  private applyTree(node: TreeData<ItemData>, callback: Function) {
-    callback(node);
+  private applyTree(parentNode: TreeData<ItemData>, node: TreeData<ItemData>, callback: Function) {
+    callback(node, parentNode);
     const nodes = node.getChildren();
     for (let i = 0; i < nodes.length; i++) {
       nodes[i] = nodes[i].copy();
-      this.applyTree(nodes[i], callback);
+      this.applyTree(node, nodes[i], callback);
     }
   }
 }
