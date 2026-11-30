@@ -8,7 +8,8 @@
     </check-box>
     }
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
-      [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()">
+      [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
+      [placeholder]="'Saisir le titre'">
     </text-input>
 
     <toolbar [buttons]="[]" aria-controls="itemArticle" class="item__toolbar" label="Barre d'outils de la tâche">
@@ -34,7 +35,8 @@
   </header>
   @if (this.hasText(layout)) {
   <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
-    [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()">
+    [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"
+    [placeholder]="'Saisir le détail'">
   </text-input>
   }
   @if (this.hasFooterToolbar(layout)) {

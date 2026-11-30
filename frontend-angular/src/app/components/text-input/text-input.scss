@@ -1,0 +1,9 @@
+:host .input[contenteditable][data-placeholder] {
+  position: relative;
+}
+:host.empty .input[contenteditable][data-placeholder]::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: #888;
+  pointer-events: none;
+}

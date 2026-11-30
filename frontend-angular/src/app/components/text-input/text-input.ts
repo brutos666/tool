@@ -8,6 +8,7 @@ import {
   input,
   model,
   SecurityContext,
+  signal,
   viewChild,
 } from '@angular/core';
 import { NodeElement } from '../common/NodeElement.js';
@@ -22,6 +23,7 @@ import { Focusable } from '../../directives/focusable';
   hostDirectives: [Focusable],
   providers: [{ provide: NodeElement, useExisting: TextInput }],
   host: {
+    '[class.empty]': 'empty()',
     '(keydown)': 'onKeyDown($event)',
   },
 })
@@ -36,6 +38,8 @@ export class TextInput extends NodeElement implements AfterViewInit {
   id = input.required<string>();
   label = input.required<string>();
   value = model<string>('');
+  placeholder = input<string>('');
+  empty = signal<boolean>(false);
 
   safeValue = computed(() => this.sanitizer.sanitize(SecurityContext.HTML, this.value()) || '');
 
@@ -46,6 +50,7 @@ export class TextInput extends NodeElement implements AfterViewInit {
 
     // Astuce pour mettre à jour la valeur au format HTML lorsqu'il y a une actualisation des données
     afterRenderEffect(() => {
+      this.empty.set(this.value().trim().length === 0);
       if (this.value() && this.inside) {
         this.input().nativeElement.innerText = this.input().nativeElement.innerHTML;
       }
@@ -60,6 +65,11 @@ export class TextInput extends NodeElement implements AfterViewInit {
     const input = this.input();
     this.inside = true;
     input.nativeElement.innerText = input.nativeElement.innerHTML;
+  }
+  change() {
+    const input = this.input();
+    const text = input.nativeElement.innerText.replace(/\s+/g, ' ').trim();
+    this.empty.set(text.length === 0);
   }
   exit() {
     const input = this.input();

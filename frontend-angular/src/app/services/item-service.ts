@@ -297,17 +297,17 @@ export class ItemService {
     return treeInfosData;
   }
 
-  public addRootItem(title: string) {
+  public addRootItem() {
     const treeRootItem = this.rootItemSubject.value;
-    const treeData = this.createNewItem(treeRootItem.getTreeItemId(), title);
+    const treeData = this.createNewItem(treeRootItem.getTreeItemId());
     treeRootItem.addChild(treeData);
     this.propageUpdates(treeRootItem);
   }
 
-  public addChildItem(treeData: TreeData<ItemData>, title: string) {
+  public addChildItem(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     const callback = (tree: TreeData<ItemData>) => {
-      const treeData = this.createNewItem(tree.getTreeItemId(), title);
+      const treeData = this.createNewItem(tree.getTreeItemId());
       tree.addChild(treeData);
     };
     if (this.applyNodes(rootItem, treeData, callback)) {
@@ -315,14 +315,14 @@ export class ItemService {
     }
   }
 
-  public addAfterItem(treeData: TreeData<ItemData>, title: string) {
+  public addAfterItem(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     let parentItem = rootItem.getTreeByTreeId(treeData.getParentTreeItemId());
     if (!parentItem) {
       parentItem = rootItem;
     }
     const callback = (tree: TreeData<ItemData>) => {
-      const newTreeItem = this.createNewItem(tree.getTreeItemId(), title);
+      const newTreeItem = this.createNewItem(tree.getTreeItemId());
       tree.addAfterChild(treeData, newTreeItem);
     };
     if (this.applyNodes(rootItem, parentItem, callback)) {
@@ -369,8 +369,8 @@ export class ItemService {
     }
   }
 
-  private createNewItem(parentId: string, title: string) {
-    const treeData = new TreeData(new ItemData('', title, '', 'TODO', '', ''));
+  private createNewItem(parentId: string) {
+    const treeData = new TreeData(new ItemData('', '', '', 'TODO', '', ''));
     treeData.getContent().markAsNew();
     treeData.setTreeItemId(this.giveTreeItemId());
     treeData.setParentTreeItemId(parentId);

@@ -34,7 +34,6 @@ import { ItemData } from '../../data/item-data.js';
 export class WorkspaceTodoList {
   placeHolderService = inject(PlaceHolderService);
   private itemService = inject(ItemService);
-  static NEW_ITEM_LABEL = 'Saisir un pense-bête';
 
   private currentItem = this.itemService.currentItemSignal;
 
@@ -52,7 +51,7 @@ export class WorkspaceTodoList {
   doAddItem() {
     const currentItem = this.currentItem();
     if (currentItem) {
-      this.itemService.addChildItem(currentItem, WorkspaceTodoList.NEW_ITEM_LABEL);
+      this.itemService.addChildItem(currentItem);
     }
   }
 }

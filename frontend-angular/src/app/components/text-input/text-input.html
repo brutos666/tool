@@ -1,11 +1,4 @@
-<div
-  #input 
-  [id]="id()"
-  [aria-label]="label()"
-  [innerHtml]="value()"
-  (focus)="enter()"
-  (blur)="exit()"
-  [attr.contenteditable]="!this.disabled()"
-  role="textbox"
-  aria-multiline="true">
+<div #input class="input" [id]="id()" [aria-label]="label()" [innerHtml]="value()"
+  [attr.data-placeholder]="placeholder()" (input)="change()" (focus)="enter()" (blur)="exit()"
+  [attr.contenteditable]="!this.disabled()" role="textbox" aria-multiline="true">
 </div>

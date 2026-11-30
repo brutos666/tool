@@ -32,8 +32,6 @@ export class WorkspaceNav {
 
   rootItem = this.itemService.rootItem;
 
-  static NEW_SPACE_LABEL = 'Saisir un espace';
-
   navLayout: Layout = Layout.Title;
   emptyStateNav = Help.NO_TREE;
 
@@ -46,6 +44,6 @@ export class WorkspaceNav {
   );
 
   doAddSpace() {
-    this.itemService.addRootItem(WorkspaceNav.NEW_SPACE_LABEL);
+    this.itemService.addRootItem();
   }
 }

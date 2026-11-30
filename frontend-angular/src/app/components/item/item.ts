@@ -51,14 +51,14 @@ export class Item extends NodeElement {
     'Ajouter',
     "Ajout d'une sous-tâche à la tâche courante",
     'plus',
-    this.doAddInto.bind(this, 'Nouvel item'),
+    this.doAddInto.bind(this),
   );
   addUnderAction = new Button(
     `addAfter${this.itemId}`,
-    'Ajouter en dessous',
-    "Ajout d'une tâche en dessous de la tâche courante",
+    'Ajouter au même niveau',
+    "Ajout d'une tâche au même niveau que la tâche courante",
     'arrowDownPlus',
-    this.doAddUnder.bind(this, 'Nouvel item'),
+    this.doAddUnder.bind(this),
   );
   deleteAction = new Button(
     `delete${this.itemId}`,
@@ -92,13 +92,13 @@ export class Item extends NodeElement {
     });
   }
 
-  doAddInto(title: string) {
+  doAddInto() {
     const treeData = this.treeData();
-    this.itemService.addChildItem(treeData, title);
+    this.itemService.addChildItem(treeData);
   }
-  doAddUnder(title: string) {
+  doAddUnder() {
     const treeData = this.treeData();
-    this.itemService.addAfterItem(treeData, title);
+    this.itemService.addAfterItem(treeData);
   }
   markToDelete() {
     const treeData = this.treeData();
