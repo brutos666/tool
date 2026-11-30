@@ -1,9 +1,3 @@
-:host[aria-orientation="vertical"] {
-  position: absolute;
-  top: var(--menu-height);
-  left: var(--global-padding);
-  margin: 0;
-}
 .menu {
   padding: 0;
   gap: var(--global-gap);

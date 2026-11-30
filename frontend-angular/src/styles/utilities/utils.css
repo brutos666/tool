@@ -31,3 +31,15 @@
 .relative-position {
   position: relative;
 }
+
+.popup {
+  background: var(--color-bg-elevated);
+  border: solid 1px var(--color-primary);
+  border-radius: var(--border-radius);
+  box-shadow: 3px 3px 4px var(--color-box-shadow);
+  padding: var(--global-padding);
+  margin: 0;
+}
+.popup::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}

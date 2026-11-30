@@ -1,4 +1,4 @@
-import { Directive, input, model } from '@angular/core';
+import { Directive } from '@angular/core';
 import { ShowButton } from './show-button.js';
 
 @Directive({

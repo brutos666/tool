@@ -1,7 +1,7 @@
 import { Directive, input } from '@angular/core';
 
 @Directive({
-  selector: '[popup-button-directive]',
+  selector: '[popover-toggle-directive]',
   host: {
     '[aria-expanded]': 'opened()',
     '[aria-pressed]': 'opened()',
