@@ -345,6 +345,10 @@ export class ItemService {
       parentTree.removeChild(treeData);
     } else {
       treeData.getContent().markToDelete();
+      if (parentTree.getContent().isDeleted()) {
+        // Interdire toute action sur un enfant d'un arbre marqué comme supprimé
+        treeData.getContent().setReadOnly(true);
+      }
     }
   }
   public undoToDelete(treeData: TreeData<ItemData>) {

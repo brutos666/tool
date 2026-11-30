@@ -20,6 +20,7 @@ export class ItemForm {
   new = signal<boolean>(false);
   moved = signal<boolean>(false);
   deleted = signal<boolean>(false);
+  readOnly = signal<boolean>(false);
 
   constructor(itemFormData: ItemFormData) {
     this.id = itemFormData.id;

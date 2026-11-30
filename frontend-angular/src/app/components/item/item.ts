@@ -37,6 +37,7 @@ export class Item extends NodeElement {
   itemForm = computed(() => this.itemData().getItemForm());
   itemId = this.itemService.giveUniqueId();
   deleted = computed(() => this.itemForm().deleted());
+  readOnly = computed(() => this.itemForm().readOnly());
   leaf = computed(() => this.treeData().getChildren().length === 0);
   indeterminateState = false;
 
@@ -79,15 +80,16 @@ export class Item extends NodeElement {
     super();
     effect(() => {
       const deleted = this.deleted();
+      const readOnly = this.readOnly();
       const leaf = this.leaf();
       const rights = this.getRights(this.layoutData());
       if (rights.includes(Right.create)) {
         this.showAddInto.set(!deleted && leaf);
-        this.showAddUnder.set(true);
+        this.showAddUnder.set(!readOnly);
       }
       if (rights.includes(Right.delete)) {
-        this.showDelete.set(!deleted);
-        this.showUndoDelete.set(deleted);
+        this.showDelete.set(!deleted && !readOnly);
+        this.showUndoDelete.set(deleted && !readOnly);
       }
     });
   }

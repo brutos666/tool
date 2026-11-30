@@ -85,9 +85,16 @@ export class ItemData extends Data {
   }
   undoToDelete() {
     this.updates.deleted.set(false);
+    this.updates.readOnly.set(false);
   }
   isToRemove() {
     return this.CRUDMode === 'TO_REMOVE';
+  }
+  setReadOnly(readOnly: boolean) {
+    this.updates.readOnly.set(readOnly);
+  }
+  isReadOnly() {
+    return this.updates.readOnly;
   }
 
   override getData(): Object {
