@@ -1,25 +1,16 @@
-:host {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.5);
-}
 .header {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-[role="alertdialog"] {
+.dialog {
   min-width: 320px;
   max-width: 90vw;
   display: flex;
   flex-direction: column;
   gap: var(--large-gap);
 }
-[role="alertdialog"] .buttons {
+.buttons {
   display: flex;
   justify-content: flex-end;
   gap: var(--global-gap);

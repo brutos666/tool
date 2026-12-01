@@ -55,6 +55,7 @@ export class ManualNavigation
   elementRef = inject(ElementRef);
 
   navigables: Navigable[] = [];
+  popup: Navigable | undefined;
   navigableToFocus: Navigable | null = null;
   needSort: boolean = false;
   // Il s'agit juste d'un boolean qui va indiquer que quelque chose a changé
@@ -99,6 +100,7 @@ export class ManualNavigation
   ngOnDestroy(): void {
     this.navigables = [];
     this.navigableToFocus = null;
+    this.popup = undefined;
   }
 
   startNavigation() {}
@@ -115,6 +117,9 @@ export class ManualNavigation
   }
 
   getFocusIndex(): number {
+    if (this.popup) {
+      return this.navigables.indexOf(this.popup);
+    }
     return this.#selectedIndex;
   }
 
@@ -153,6 +158,18 @@ export class ManualNavigation
       }
       return 1;
     });
+  }
+
+  openPopup(navigable: Navigable) {
+    // Les popups prennent le focus
+    this.popup = navigable;
+    setInert(this.elementRef.nativeElement, this.popup.getElement());
+    this.giveFocus();
+  }
+  removePopup() {
+    removeInert(this.elementRef.nativeElement);
+    this.popup = undefined;
+    this.giveFocus();
   }
 
   onMouseDown(event: MouseEvent) {
@@ -211,6 +228,10 @@ export class ManualNavigation
 
   /** Rend l'élément courant accessible via la touche Tab */
   override applyTabAccess() {
+    if (this.popup) {
+      this.navigables.forEach((navigable) => navigable.changeTabAccess(navigable === this.popup));
+      return;
+    }
     const components = this.navigables;
     if (components.length) {
       components[this.getFocusIndex()].changeTabAccess(this.accessible);
@@ -247,5 +268,23 @@ export class ManualNavigation
     return this.#selectedIndex > indexToRemove || this.#selectedIndex === nbLeft
       ? this.#selectedIndex - 1
       : this.#selectedIndex;
+  }
+}
+
+function setInert(element: HTMLElement, exclude: HTMLElement) {
+  Array.from(element.children)
+    .filter((child) => child !== exclude)
+    .forEach((child) => child.setAttribute('inert', ''));
+  const parentElement = element.parentElement;
+  if (parentElement) {
+    setInert(parentElement, element);
+  }
+}
+function removeInert(element: HTMLElement) {
+  element.removeAttribute('inert');
+  Array.from(element.children).forEach((child) => child.removeAttribute('inert'));
+  const parentElement = element.parentElement;
+  if (parentElement) {
+    removeInert(parentElement);
   }
 }

@@ -7,15 +7,17 @@ import {
   model,
   Renderer2,
 } from '@angular/core';
+import { TrapNavigation } from './trap-navigation.js';
 
 export type PopupSide = 'bottom' | 'top';
 
 @Directive({
   selector: '[popover-directive]',
   exportAs: 'popoverDirective',
+  hostDirectives: [TrapNavigation],
   host: {
     '[attr.popover]': 'popover()',
-    '(toggle)': 'showHide()',
+    '(toggle)': 'showHide($event)',
   },
 })
 export class PopOverContainer implements AfterViewInit {
@@ -24,9 +26,11 @@ export class PopOverContainer implements AfterViewInit {
   show = model.required<boolean>();
   popover = input<'manual' | 'auto'>('auto');
   side = input<PopupSide>('bottom');
+  focusIndex = input<number>(0);
 
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
   private renderer = inject(Renderer2);
+  private trapNavigation = inject(TrapNavigation, { self: true });
 
   private anchor?: HTMLElement;
 
@@ -38,18 +42,37 @@ export class PopOverContainer implements AfterViewInit {
     this.anchor = anchor;
   }
 
-  showHide() {
-    this.show.set(!this.show());
+  showHide(event: ToggleEvent) {
+    const show = event.newState === 'open';
+    this.show.set(show);
+    if (show) {
+      this.placePopup();
+      this.trapNavigation.setFocusIndex(this.focusIndex());
+      this.trapNavigation.getParentNavigation()?.openPopup(this.trapNavigation);
+      return;
+    }
+    this.trapNavigation.getParentNavigation()?.removePopup();
+  }
 
+  showPopup() {
+    const popup = this.el.nativeElement;
+    popup?.showPopover();
+    this.placePopup();
+    this.trapNavigation.setFocusIndex(this.focusIndex());
+    this.trapNavigation.getParentNavigation()?.openPopup(this.trapNavigation);
+  }
+
+  placePopup() {
     const show = this.show();
     if (!this.anchor || !show) return;
+
     const a = this.anchor.getBoundingClientRect();
     const popup = this.el.nativeElement;
 
     this.renderer.setStyle(popup, 'position', 'fixed');
     this.renderer.setStyle(popup, 'left', `${a.left}px`);
     this.renderer.setStyle(popup, 'minWidth', `${a.width}px`);
-    this.renderer.setStyle(popup, 'margin-top', 'var(--medium-margin)');
+    this.renderer.setStyle(popup, 'margin', 'var(--medium-margin) 0 0 0');
 
     // Mesure après affichage pour connaître la hauteur réelle
     popup.showPopover?.();

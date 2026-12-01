@@ -1,8 +1,7 @@
-<div id="actionDialog" class="dialog popup" role="alertdialog" aria-labelledby="dialog_label"
-  aria-describedby="dialog_desc" aria-modal="true">
+<div class="dialog">
   <header class="header">
     <h3 id="dialog_label">{{title()}}</h3>
-    <button focusable show-button-directive target="actionDialog" [(show)]="show" class="close" [data]="closeButton"
+    <button focusable popup-over-hide-directive target="actionDialog" class="close" [data]="closeButton"
       [buttonType]="'icon'" [tooltip]="closeButton.description"></button>
   </header>
   <div id="dialog_desc" class="description" [innerHTML]="message()"></div>
@@ -10,13 +9,13 @@
   <footer>
     <ul class="buttons">
       <li>
-        <button focusable show-button-directive target="actionDialog" [(show)]="show" [data]="cancelButton"
-          [buttonType]="'ghost'" [tooltip]="cancelButton.description">
+        <button focusable popup-over-hide-directive target="actionDialog" [data]="cancelButton" [buttonType]="'ghost'"
+          [tooltip]="cancelButton.description">
         </button>
       </li>
       <li>
-        <button focusable show-button-directive target="actionDialog" [(show)]="show" [data]="okButton()"
-          [buttonType]="'primary'" [tooltip]="okButton().description">
+        <button focusable popup-over-hide-directive target="actionDialog" [data]="okButton()" [buttonType]="'primary'"
+          [tooltip]="okButton().description">
         </button>
       </li>
     </ul>

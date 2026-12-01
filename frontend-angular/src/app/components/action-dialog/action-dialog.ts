@@ -1,26 +1,36 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, effect, inject, input, model } from '@angular/core';
 import { FocusableButton } from '../action-button/focusable-button';
 import { Button } from '../action-button/button.js';
-import { Popup } from '../common/Popup.js';
-import { ShowButton } from '../../directives/show-button';
 import { InfoTooltip } from '../../directives/info-tooltip';
 import { Navigable } from '../common/Navigable.js';
+import { PopupOverHide } from '../../directives/popover-hide';
+import { PopOverContainer } from '../../directives/popover-container.js';
 
 @Component({
-  imports: [FocusableButton, ShowButton, InfoTooltip],
+  imports: [FocusableButton, InfoTooltip, PopupOverHide],
   selector: 'action-dialog',
   styleUrl: './action-dialog.scss',
   templateUrl: './action-dialog.html',
+  hostDirectives: [
+    { directive: PopOverContainer, inputs: ['show', 'focusIndex'], outputs: ['showChange'] },
+  ],
   providers: [{ provide: Navigable, useExisting: ActionDialog }],
   host: {
-    '(keydown.escape)': 'this.show.set(false)',
+    id: 'actionDialog',
+    role: 'alertdialog',
+    'aria-labelledby': 'dialog_label',
+    'aria-describedby': 'dialog_desc',
+    'aria-modal': 'true',
   },
 })
-export class ActionDialog extends Popup {
+export class ActionDialog {
+  private popoverDirective = inject(PopOverContainer, { self: true });
   title = input.required<string>();
   message = input.required<string>();
   actionType = input.required<'confirm' | 'form'>();
   doCallback = input<Function>();
+  target = 'actionDialog';
+  show = model.required<boolean>();
 
   okButton = computed(() =>
     this.actionType() === 'confirm'
@@ -46,6 +56,14 @@ export class ActionDialog extends Popup {
     "Ferme sans faire l'action",
     'cross',
   );
+
+  constructor() {
+    effect(() => {
+      if (this.show()) {
+        this.popoverDirective.showPopup();
+      }
+    });
+  }
 
   ok() {
     this.doCallback()?.call(this);
