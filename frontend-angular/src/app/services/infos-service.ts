@@ -29,15 +29,16 @@ export class InfosService {
   }
 
   public loadInfos() {
-    const request = this.http
-      .get<FileInfoData[]>(
-        '/api/file/infos',
-        this.requestService.getJsonOptions(this.infosNotificationMessage),
-      )
-      .pipe(catchError(() => []));
-    this.requestService.convertToFilesData(request).then((files) => {
-      this.files.set(files);
-    });
+    const request = this.http.get<FileInfoData[]>(
+      '/api/file/infos',
+      this.requestService.getJsonOptions(this.infosNotificationMessage),
+    );
+    this.requestService
+      .convertToFilesData(request)
+      .then((files) => this.files.set(files))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 
   public registerFile(fileName: string) {
@@ -48,9 +49,12 @@ export class InfosService {
       fileInfosData,
       this.requestService.getJsonOptions(this.registerNotificationMessage),
     );
-    this.requestService.convertToFileData(request).then((file) => {
-      this.files.set([file, ...this.files()]);
-    });
+    this.requestService
+      .convertToFileData(request)
+      .then((file) => this.files.set([file, ...this.files()]))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 
   public registerLastSave() {
@@ -59,9 +63,14 @@ export class InfosService {
       {},
       this.requestService.getJsonOptions(this.registerNotificationMessage),
     );
-    this.requestService.convertToFileData(request).then((file) => {
-      this.files()[0] = file;
-      this.files.set([...this.files()]);
-    });
+    this.requestService
+      .convertToFileData(request)
+      .then((file) => {
+        this.files()[0] = file;
+        this.files.set([...this.files()]);
+      })
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 }

@@ -38,7 +38,6 @@ export class ErrorInterceptor {
         }
         const failedMessage = req.context.get(ErrorInterceptor.notificationMessage).getFailure();
         notificationService.addNotification(`${failedMessage}. <p>${errorMessage}</p>`, 'error');
-        console.error(err);
         return throwError(() => err);
       }),
       tap((event) => {

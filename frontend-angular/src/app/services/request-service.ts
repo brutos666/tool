@@ -1,7 +1,7 @@
 import { HttpClientCommonOptions, HttpContext } from '@angular/common/http';
 import { NotificationMessage } from '../errors/notification-messages.js';
 import { ErrorInterceptor } from '../errors/error-interceptor.js';
-import { catchError, lastValueFrom, map, Observable } from 'rxjs';
+import { catchError, lastValueFrom, map, Observable, of } from 'rxjs';
 import { TreeItemData } from '../data/tree-item-data.js';
 import { TreeData } from '../data/tree-data.js';
 import { ItemData } from '../data/item-data.js';
@@ -82,7 +82,6 @@ export class RequestService {
     giveIdCall: Function,
   ) {
     const mapRequest = request.pipe(
-      catchError(() => []),
       map((treeItemObj) => convertToTreeData(treeItemObj, treeParentItemId, giveIdCall)),
     );
     return lastValueFrom(mapRequest);
@@ -94,15 +93,16 @@ export class RequestService {
   ): Promise<TreeData<ItemData>> {
     const rootItem = new TreeData<ItemData>(ItemService.rootItemData);
     const mapRequest = request.pipe(
-      catchError(() => []),
-      map((treeItems) =>
-        // Récupère tous les arbres en tant qu'enfants de rootItem
-        treeItems
-          .map((treeItemObj) => convertToTreeData(treeItemObj, '0', giveIdCall))
-          .reduce((accumulator, current) => {
-            accumulator.addChild(current);
-            return accumulator;
-          }, rootItem),
+      map(
+        (treeItems) =>
+          // Récupère tous les arbres en tant qu'enfants de rootItem
+          treeItems
+            .map((treeItemObj) => convertToTreeData(treeItemObj, '0', giveIdCall))
+            .reduce((accumulator, current) => {
+              accumulator.addChild(current);
+              return accumulator;
+            }, rootItem),
+        catchError(() => of(null)),
       ),
     );
     return lastValueFrom(mapRequest);

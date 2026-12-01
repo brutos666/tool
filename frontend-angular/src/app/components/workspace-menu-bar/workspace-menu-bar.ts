@@ -106,7 +106,12 @@ export class WorkspaceMenuBar implements OnInit {
     this.popupService.show.set(true);
   }
   open(file: File) {
-    this.itemService.openFile(file).then(() => this.infosService.registerFile(file.name));
+    this.itemService
+      .openFile(file)
+      .then(() => this.infosService.registerFile(file.name))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 
   saveAll() {
@@ -116,9 +121,17 @@ export class WorkspaceMenuBar implements OnInit {
       this.itemService
         .saveAllItems()
         .then(() => this.itemService.exportItem(this.rootItem(), currentFileName))
-        .then((blob) => this.fileService.save(currentFileName, blob));
+        .then((blob) => this.fileService.save(currentFileName, blob))
+        .catch(() => {
+          /* Les erreurs doivent toutes avoir été interceptées et affichées */
+        });
     } else {
-      this.itemService.saveAllItems().then(() => this.infosService.registerLastSave());
+      this.itemService
+        .saveAllItems()
+        .then(() => this.infosService.registerLastSave())
+        .catch(() => {
+          /* Les erreurs doivent toutes avoir été interceptées et affichées */
+        });
     }
   }
 
@@ -140,10 +153,13 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   async exportAll() {
-    const blob = await this.itemService.exportItem(this.rootItem(), this.popupService.fileName());
-    this.fileService
-      .saveAs(this.popupService.fileName(), blob)
-      .then((fileName) => this.infosService.registerFile(fileName));
+    this.itemService
+      .exportItem(this.rootItem(), this.popupService.fileName())
+      .then((blob) => this.fileService.saveAs(this.popupService.fileName(), blob))
+      .then((fileName) => this.infosService.registerFile(fileName))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 
   async importAll() {

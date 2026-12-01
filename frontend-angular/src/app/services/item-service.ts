@@ -71,14 +71,18 @@ export class ItemService {
     this.treeItemId = 1;
   }
 
-  public async loadItems() {
+  public loadItems() {
     const request = this.http.get<TreeItemData[]>(
       '/api/item/findAllItems',
       this.requestService.getJsonOptions(this.loadNotificationMessage),
     );
     this.resetTreeItemId();
-    const treeItem = await this.requestService.convertTreesToTreeItem(request, this.#giveIdCall);
-    this.majModel('replaceAll', treeItem);
+    this.requestService
+      .convertTreesToTreeItem(request, this.#giveIdCall)
+      .then((treeItem) => this.majModel('replaceAll', treeItem))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
   public loadCurrentItem() {
     const currentItem = this.currentItemSignal();
@@ -96,7 +100,7 @@ export class ItemService {
     if (currentItem) {
       return this.saveItem(currentItem);
     }
-    return Promise.resolve();
+    return Promise.resolve('Ok');
   }
 
   public exportItem(item: TreeData<ItemData>, fileName: string) {
@@ -124,7 +128,7 @@ export class ItemService {
     return `${title}.txt`;
   }
 
-  private async loadItem(treeItem: TreeData<ItemData>) {
+  private loadItem(treeItem: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     const parentTreeItemId = treeItem.getParentTreeItemId();
     if (!parentTreeItemId.length) {
@@ -142,20 +146,19 @@ export class ItemService {
       `/api/item/load?id=${treeItem.getItemId()}&parentId=${parentItem?.getItemId()}`,
       this.requestService.getJsonOptions(this.loadNotificationMessage),
     );
-    const loadTreeItem = await this.requestService.convertToTreeItem(
-      parentTreeItemId,
-      requestObservable,
-      this.#giveIdCall,
-    );
-    this.replaceTreeItem(treeItem, loadTreeItem);
+    this.requestService
+      .convertToTreeItem(parentTreeItemId, requestObservable, this.#giveIdCall)
+      .then((loadTreeItem) => this.replaceTreeItem(treeItem, loadTreeItem))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
 
-  private async saveItem(treeItem: TreeData<ItemData>) {
+  private saveItem(treeItem: TreeData<ItemData>): Promise<string> {
     const rootItem = this.rootItemSubject.value;
     const parentItem = rootItem.getTreeByTreeId(treeItem.getParentTreeItemId());
     if (parentItem?.getContent().isNew()) {
-      this.saveItem(parentItem);
-      return;
+      return this.saveItem(parentItem);
     }
     const treeInfosData = this.getTreeInfoData(parentItem, treeItem);
     const requestObservable = this.http.post<TreeInfoData>(
@@ -163,12 +166,16 @@ export class ItemService {
       treeInfosData,
       this.requestService.getJsonOptions(this.saveNotificationMessage),
     );
-    const loadTreeItem = await this.requestService.convertTreeInfosDataToTreeItem(
-      treeItem.getParentTreeItemId(),
-      requestObservable,
-      this.#giveIdCall,
-    );
-    this.replaceTreeItem(treeItem, loadTreeItem);
+    return this.requestService
+      .convertTreeInfosDataToTreeItem(
+        treeItem.getParentTreeItemId(),
+        requestObservable,
+        this.#giveIdCall,
+      )
+      .then((loadTreeItem) => {
+        this.replaceTreeItem(treeItem, loadTreeItem);
+        return Promise.resolve('Ok');
+      });
   }
 
   private export(treeItem: TreeData<ItemData>, fileName: string) {
@@ -183,7 +190,7 @@ export class ItemService {
     return this.requestService.get<Blob>(requestObservable);
   }
 
-  private async importItems(file: File, action: LoadAction) {
+  private importItems(file: File, action: LoadAction) {
     const formData = new FormData();
     formData.append('fileToUpload', file, file.name);
 
@@ -192,13 +199,14 @@ export class ItemService {
       formData,
       this.requestService.getJsonOptions(this.importNotificationMessage),
     );
-    const treeItem = await this.requestService.convertTreesToTreeItem(
-      requestObservable,
-      this.#giveIdCall,
-    );
-    this.majModel(action, treeItem);
+    this.requestService
+      .convertTreesToTreeItem(requestObservable, this.#giveIdCall)
+      .then((treeItem) => this.majModel(action, treeItem))
+      .catch(() => {
+        /* Les erreurs doivent toutes avoir été interceptées et affichées */
+      });
   }
-  private async openItems(file: File) {
+  private openItems(file: File) {
     const formData = new FormData();
     formData.append('fileToUpload', file, file.name);
 
@@ -208,11 +216,12 @@ export class ItemService {
       this.requestService.getJsonOptions(this.openNotificationMessage),
     );
     this.resetTreeItemId();
-    const treeItem = await this.requestService.convertTreesToTreeItem(
-      requestObservable,
-      this.#giveIdCall,
-    );
-    this.majModel('replaceAll', treeItem);
+    return this.requestService
+      .convertTreesToTreeItem(requestObservable, this.#giveIdCall)
+      .then((treeItem) => {
+        this.majModel('replaceAll', treeItem);
+        return Promise.resolve('Ok');
+      });
   }
 
   private majModel(action: string, treeItem: TreeData<ItemData>) {

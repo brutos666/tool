@@ -21,17 +21,18 @@ export class WorkspaceMainToolbar implements OnInit {
 
   currentItem = this.itemService.currentItemSignal;
 
+  // NOTE : je ne sais pas encore quel terme utilisé pour définir les tâches qui s'affichent à droite
+  private mainView = 'la vue courante';
+
   mainButtons: Array<Button> = [];
   mainLabel: string = 'Menu des commandes de la vue';
 
   ngOnInit(): void {
-    // NOTE : je ne sais pas encore quel terme utilisé pour définir les tâches qui s'affichent à droite
-    const vue = 'la vue courante';
     this.mainButtons.push(
       new Button(
         'saveCurrent',
-        `Sauvegarder ${vue}`,
-        `Sauvegarde ${vue}`,
+        `Sauvegarder ${this.mainView}`,
+        `Sauvegarde ${this.mainView}`,
         'save',
         this.saveCurrent.bind(this),
       ),
@@ -39,8 +40,8 @@ export class WorkspaceMainToolbar implements OnInit {
     this.mainButtons.push(
       new Button(
         'uploadCurrent',
-        `Exporter ${vue}`,
-        'Sauvegarde la tâche dans un fichier',
+        `Exporter ${this.mainView}`,
+        `Sauvegarde ${this.mainView} dans un fichier`,
         'upload',
         this.askBeforeExport.bind(this),
       ),
@@ -48,8 +49,8 @@ export class WorkspaceMainToolbar implements OnInit {
     this.mainButtons.push(
       new Button(
         'importCurrent',
-        `Importer dans ${vue}`,
-        `Charge ${vue} à partir d'un fichier`,
+        `Importer dans ${this.mainView}`,
+        `Charge ${this.mainView} à partir d'un fichier`,
         'download',
         this.importCurrent.bind(this),
       ),
@@ -57,8 +58,8 @@ export class WorkspaceMainToolbar implements OnInit {
     this.mainButtons.push(
       new Button(
         'reloadCurrent',
-        `Actualiser ${vue}`,
-        `Recharge ${vue}`,
+        `Actualiser ${this.mainView}`,
+        `Recharge ${this.mainView}`,
         'refresh',
         this.loadCurrent.bind(this),
       ),
@@ -73,9 +74,17 @@ export class WorkspaceMainToolbar implements OnInit {
       this.itemService
         .saveCurrentItem()
         .then(() => this.itemService.exportItem(this.itemService.rootItem(), currentFileName))
-        .then((blob) => this.fileService.save(currentFileName, blob));
+        .then((blob) => this.fileService.save(currentFileName, blob))
+        .catch(() => {
+          /* Les erreurs doivent toutes avoir été interceptées et affichées */
+        });
     } else {
-      this.itemService.saveCurrentItem().then(() => this.infosService.registerLastSave());
+      this.itemService
+        .saveCurrentItem()
+        .then(() => this.infosService.registerLastSave())
+        .catch(() => {
+          /* Les erreurs doivent toutes avoir été interceptées et affichées */
+        });
     }
   }
   askBeforeExport() {
