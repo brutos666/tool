@@ -93,6 +93,7 @@ export class WorkspaceMenuBar implements OnInit {
     if (!file) return;
 
     if (!this.infosService.currentFile().mustBeExport()) {
+      this.open(file);
       return;
     }
 
