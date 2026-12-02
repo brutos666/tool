@@ -36,7 +36,7 @@
 }
 /* Le bouton doit avoir le même comportement que son voisin */
 .tree__toggle:has(+ [aria-selected="true"]) {
-  background-color: var(--much-lighter-secondary);
+  background-color: var(--much-lighter-primary);
 }
 .tree__content {
   border-left: none;

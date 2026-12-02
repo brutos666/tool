@@ -20,5 +20,5 @@ body {
 }
 
 [aria-selected="true"] {
-  background-color: var(--much-lighter-secondary);
+  background-color: var(--much-lighter-primary);
 }
