@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS item (
     title     TEXT,    -- Titre (max 100)
     text      TEXT,    -- Description (max 2000)
     state     TEXT,    -- Etat (max 15)
+    display   TEXT,    -- Affichage par défaut (check/sample/story/rule/sample/question/...)
     parent_id INTEGER, -- Item parent
     next_id   INTEGER -- Item suivant
 );

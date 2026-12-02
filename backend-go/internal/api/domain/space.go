@@ -55,6 +55,7 @@ type Space struct {
 	text     string
 	state    string
 	status   string
+	display  string
 	children *Spaces
 	crudMode string
 	new_id   string
@@ -85,6 +86,8 @@ func (space Space) GetState() string                  { return space.state }
 func (space *Space) SetState(state string)            { space.state = state }
 func (space Space) GetStatus() string                 { return space.status }
 func (space *Space) SetStatus(status string)          { space.status = status }
+func (space Space) GetDisplay() string                { return space.display }
+func (space *Space) SetDisplay(display string)        { space.display = display }
 func (space Space) GetCRUDMode() string               { return space.crudMode }
 func (space *Space) SetCRUDMode(crudMode string)      { space.crudMode = crudMode }
 func (space Space) IsToCreate() bool                  { return space.crudMode == CREATE }

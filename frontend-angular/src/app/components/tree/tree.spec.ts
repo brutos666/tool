@@ -17,7 +17,7 @@ describe('Tree', () => {
     }).compileComponents();
 
     const treeData = new TreeData<ItemData>(
-      new ItemData('12', 'Truc', 'Y a ce truc à faire', 'TODO', '', ''),
+      new ItemData('12', 'Truc', 'Y a ce truc à faire', 'TODO', '', '', ''),
     );
     treeSignal = signal<TreeData<ItemData>>(treeData);
     layoutDataSignal = signal<Layout>(Layout.Todo);

@@ -12,10 +12,10 @@ import (
 type spaceCmdRepository struct{}
 
 const (
-	INSERT_SQL           string = "INSERT INTO item (title, text, state, parent_id, next_id) values(:title, :text, :state, :parent_id, :next_id) RETURNING *"
+	INSERT_SQL           string = "INSERT INTO item (title, text, state, display, parent_id, next_id) values(:title, :text, :state, :display, :parent_id, :next_id) RETURNING id, title, text, state, display, parent_id, next_id"
 	UPDATE_NEXT_SQL      string = "UPDATE item SET next_id=? where id=? and coalesce(next_id, -666) !=?"
 	UPDATE_NEXT_NULL_SQL string = "UPDATE item SET next_id = null where id=? and next_id is not null"
-	UPDATE_SQL                  = "UPDATE item SET title=:title, text=:text, state=:state, parent_id=:parent_id, next_id=:next_id where id=:id"
+	UPDATE_SQL                  = "UPDATE item SET title=:title, text=:text, state=:state, display=:display, parent_id=:parent_id, next_id=:next_id where id=:id"
 	DELETE_SQL           string = "DELETE FROM item WHERE id IN (?)"
 	DELETE_ALL_SQL       string = "DELETE FROM item"
 )

@@ -16,6 +16,7 @@ type SpaceModel struct {
 	Title    string         `db:"title"`
 	Text     sql.NullString `db:"text"`
 	State    string         `db:"state"`
+	Display  string         `db:"display"`
 	ParentId int64          `db:"parent_id"`
 	NextId   sql.NullInt64  `db:"next_id"`
 }
@@ -31,8 +32,9 @@ func (spaceBdd *SpaceModel) SetId(id string) error {
 	spaceBdd.Id = intId
 	return nil
 }
-func (spaceBdd *SpaceModel) SetTitle(title string) { spaceBdd.Title = title }
-func (spaceBdd *SpaceModel) SetState(state string) { spaceBdd.State = state }
+func (spaceBdd *SpaceModel) SetTitle(title string)     { spaceBdd.Title = title }
+func (spaceBdd *SpaceModel) SetState(state string)     { spaceBdd.State = state }
+func (spaceBdd *SpaceModel) SetDisplay(display string) { spaceBdd.Display = display }
 func (spaceBdd *SpaceModel) SetText(text string) {
 	if text == "" {
 		spaceBdd.Text.Valid = false
@@ -87,6 +89,7 @@ func (spaceBdd SpaceModel) ConvertToTree() treeConverter.TreeEntity {
 		space.SetText("")
 	}
 	space.SetState(spaceBdd.State)
+	space.SetDisplay(spaceBdd.Display)
 	return space
 }
 
@@ -101,6 +104,7 @@ func ConvertSpaceToModel(space domain.Space, parentId, nextId string) *SpaceMode
 	itemModel.SetTitle(space.GetTitle())
 	itemModel.SetText(space.GetText())
 	itemModel.SetState(space.GetState())
+	itemModel.SetDisplay(space.GetDisplay())
 	err := itemModel.SetParentId(parentId)
 	if err != nil {
 		panic("Incohérence entre les données et la base de données. L'identifiant parent '" + parentId + "' de l'item (" + space.GetContext() + ") doit être renseigné et doit pouvoir être convertit en entier")

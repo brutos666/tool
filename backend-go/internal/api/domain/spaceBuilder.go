@@ -6,6 +6,7 @@ type spaceBuilder struct {
 	text     string
 	state    string
 	status   string
+	display  string
 	children *Spaces
 	crudMode string
 	newId    string
@@ -40,6 +41,11 @@ func (b spaceBuilder) WithStatus(status string) spaceBuilder {
 	return b
 }
 
+func (b spaceBuilder) WithDisplay(display string) spaceBuilder {
+	b.display = display
+	return b
+}
+
 func (b spaceBuilder) WithCrudMode(crudMode string) spaceBuilder {
 	b.crudMode = crudMode
 	return b
@@ -65,6 +71,7 @@ func (b spaceBuilder) Build() *Space {
 	space.text = b.text
 	space.state = b.state
 	space.status = b.status
+	space.display = b.display
 	space.crudMode = b.crudMode
 	if b.children == nil {
 		space.children = new(Spaces)

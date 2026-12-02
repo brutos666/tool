@@ -1,6 +1,7 @@
 package repository
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/csv"
@@ -43,7 +44,7 @@ func (repo *spaceFRepository) Write(ctx context.Context, nodeSpace domain.NodeSp
 	csvWriter.Comma = CSV_SEPARATOR
 
 	// Entête de colonnes
-	err = csvWriter.Write([]string{"ID", "NEXTID", "PARENTID", "STATE", "TEXT", "TITLE"})
+	err = csvWriter.Write([]string{"ID", "NEXTID", "PARENTID", "STATE", "DISPLAY", "TEXT", "TITLE"})
 	if err != nil {
 		return nil, err
 	}
@@ -61,13 +62,23 @@ func (repo *spaceFRepository) Write(ctx context.Context, nodeSpace domain.NodeSp
 }
 
 func convertCsvToFlatItems(sourceFile domain.FileReader) ([]FlatItem, error) {
-	csvReader := csv.NewReader(sourceFile)
+	// Lit les 3 premiers octets et ne les consomme que si ce sont ceux du BOM
+	reader := bufio.NewReader(sourceFile)
+	bom, err := reader.Peek(3)
+	if err == nil && bytes.Equal(bom, []byte("\xEF\xBB\xBF")) {
+		_, err = reader.Discard(3)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	csvReader := csv.NewReader(reader)
 	csvReader.Comma = CSV_SEPARATOR
-	csvReader.FieldsPerRecord = 6
 	csvReader.ReuseRecord = true
 
 	// Lecture de la 1ere ligne qui définit les noms des colonnes
 	firstLine, err := csvReader.Read()
+
 	if errors.Is(err, io.EOF) {
 		return nil, domainMessage.Errorf("Le fichier est vide")
 	}
@@ -90,13 +101,22 @@ func convertCsvToFlatItems(sourceFile domain.FileReader) ([]FlatItem, error) {
 
 func convertLineToSpaceModel(positionByName map[string]int, line []string, lineNumber int) FlatItem {
 	flatItem := new(FlatItem)
-	flatItem.SetId(line[positionByName["ID"]])
-	flatItem.SetTitle(line[positionByName["TITLE"]])
-	flatItem.SetText(line[positionByName["TEXT"]])
-	flatItem.SetState(line[positionByName["STATE"]])
-	flatItem.SetParentId(line[positionByName["PARENTID"]])
-	flatItem.SetNextId(line[positionByName["NEXTID"]])
+	flatItem.SetId(getLineValue(line, positionByName, "ID"))
+	flatItem.SetTitle(getLineValue(line, positionByName, "TITLE"))
+	flatItem.SetText(getLineValue(line, positionByName, "TEXT"))
+	flatItem.SetState(getLineValue(line, positionByName, "STATE"))
+	flatItem.SetDisplay(getLineValue(line, positionByName, "DISPLAY"))
+	flatItem.SetParentId(getLineValue(line, positionByName, "PARENTID"))
+	flatItem.SetNextId(getLineValue(line, positionByName, "NEXTID"))
 	return *flatItem
+}
+
+func getLineValue(line []string, positionByName map[string]int, field string) string {
+	value, ok := positionByName[field]
+	if ok {
+		return line[value]
+	}
+	return ""
 }
 
 func convertToPosition(firstLine []string) map[string]int {
@@ -137,8 +157,8 @@ func getCsvLine(space domain.Space, parentPath []string, index int, noNext bool)
 	if !noNext {
 		nextIdPath = append(parentPath, strconv.Itoa(index+1))
 	}
-	// "ID";"NEXTID";"PARENTID";"STATE";"TEXT";"TITLE"
-	return []string{pipeJoin(idPath), pipeJoin(nextIdPath), pipeJoin(parentPath), space.GetState(), space.GetText(), space.GetTitle()}
+	// "ID";"NEXTID";"PARENTID";"STATE";"DISPLAY";"TEXT";"TITLE"
+	return []string{pipeJoin(idPath), pipeJoin(nextIdPath), pipeJoin(parentPath), space.GetState(), space.GetDisplay(), space.GetText(), space.GetTitle()}
 }
 
 func pipeJoin(path []string) string {

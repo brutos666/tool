@@ -12,6 +12,7 @@ export class ItemData extends Data {
     private title: string,
     private text: string,
     private state: string,
+    private display: string,
     private status: string,
     private CRUDMode: string,
   ) {
@@ -20,6 +21,7 @@ export class ItemData extends Data {
       id,
       title,
       text,
+      display,
       done: state === 'DONE',
       indeterminate: false,
       new: CRUDMode === 'CREATE',
@@ -40,6 +42,9 @@ export class ItemData extends Data {
   }
   getState(): string {
     return this.updates.done() ? 'DONE' : 'TODO';
+  }
+  getDisplay(): string {
+    return this.updates.display();
   }
   getStatus(): string {
     return this.status;
@@ -72,6 +77,7 @@ export class ItemData extends Data {
       this.title != this.getTitle() ||
       this.text != this.getText() ||
       this.state != this.getState() ||
+      this.display != this.getDisplay() ||
       this.updates.moved() ||
       this.CRUDMode === 'UPDATE'
     );
@@ -103,6 +109,7 @@ export class ItemData extends Data {
       title: this.getTitle(),
       text: this.getText(),
       state: this.getState(),
+      display: this.getDisplay(),
       status: this.getStatus(),
       CRUDMode: this.getCRUDMode(),
     };
@@ -114,12 +121,14 @@ export class ItemData extends Data {
       this.title,
       this.text,
       this.state,
+      this.display,
       this.status,
       this.CRUDMode,
     );
     const newUpdates = itemData.getItemForm();
     newUpdates.text.set(this.updates.text());
     newUpdates.title.set(this.updates.title());
+    newUpdates.display.set(this.updates.display());
     newUpdates.done.set(this.updates.done());
     newUpdates.new.set(this.updates.new());
     newUpdates.moved.set(this.updates.moved());

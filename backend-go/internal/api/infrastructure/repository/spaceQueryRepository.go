@@ -10,13 +10,13 @@ import (
 )
 
 const (
-	SELECT_ALL  string = "SELECT id, title, text, state, parent_id, next_id FROM item"
+	SELECT_ALL  string = "SELECT id, title, text, state, display, parent_id, next_id FROM item"
 	SELECT_TREE string = "WITH RECURSIVE tree AS (" +
-		"SELECT id, title, text, state, parent_id, next_id, 1 AS niveau FROM item WHERE id = ? " +
+		"SELECT id, title, text, state, display, parent_id, next_id, 1 AS niveau FROM item WHERE id = ? " +
 		"UNION ALL " +
-		"SELECT n.id, n.title, n.text, n.state, n.parent_id, n.next_id, a.niveau + 1 FROM item n " +
+		"SELECT n.id, n.title, n.text, n.state, n.display, n.parent_id, n.next_id, a.niveau + 1 FROM item n " +
 		"JOIN tree a ON n.parent_id = a.id)" +
-		"SELECT id, title, text, state, parent_id, next_id FROM tree"
+		"SELECT id, title, text, state, display, parent_id, next_id FROM tree"
 )
 
 type spaceQryRepository struct{}

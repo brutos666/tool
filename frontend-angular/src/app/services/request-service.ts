@@ -115,7 +115,15 @@ function convertToTreeData(
   giveIdCall: Function,
 ): TreeData<ItemData> {
   const treeData = new TreeData(
-    new ItemData(json.id, json.title, json.text, json.state, json.status, json.CRUDMode),
+    new ItemData(
+      json.id,
+      json.title,
+      json.text,
+      json.state,
+      json.display,
+      json.status,
+      json.CRUDMode,
+    ),
   );
   const treeItemId = giveIdCall();
   treeData.setTreeItemId(treeItemId);

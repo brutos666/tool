@@ -15,7 +15,7 @@ type LoadAction = 'replaceAll' | 'insertCurrent' | 'append';
 export class ItemService {
   private requestService = inject(RequestService);
 
-  static rootItemData = new ItemData('-1', 'Travail à faire', '', '', '', '');
+  static rootItemData = new ItemData('-1', 'Travail à faire', '', '', '', '', '');
   private http = inject(HttpClient);
   private rootItemSubject = new BehaviorSubject<TreeData<ItemData>>(
     new TreeData<ItemData>(ItemService.rootItemData),
@@ -392,7 +392,7 @@ export class ItemService {
   }
 
   private createNewItem(parentId: string) {
-    const treeData = new TreeData(new ItemData('', '', '', 'TODO', '', ''));
+    const treeData = new TreeData(new ItemData('', '', '', 'TODO', '', '', ''));
     treeData.getContent().markAsNew();
     treeData.setTreeItemId(this.giveTreeItemId());
     treeData.setParentTreeItemId(parentId);
@@ -439,6 +439,7 @@ function convertToTreeItemData(treeData: TreeData<ItemData>): TreeItemData {
   treeItemData.title = itemData.getTitle();
   treeItemData.text = itemData.getText();
   treeItemData.state = itemData.getState();
+  treeItemData.display = itemData.getDisplay();
   treeItemData.status = itemData.getStatus();
   treeItemData.CRUDMode = itemData.getCRUDMode();
   treeItemData.children = treeData.getChildren().map((child) => convertToTreeItemData(child));
