@@ -112,9 +112,6 @@ export class ManualNavigation
   }
 
   registerChild(navigable: Navigable) {
-    if (navigable.getElement().hasAttribute('popover-directive')) {
-      return;
-    }
     this.mustGiveFocus = this.containFocus;
     this.navigables = this.navigables.concat(navigable);
     this.needSort = true;
@@ -221,6 +218,9 @@ export class ManualNavigation
   }
 
   override isFocusable(): boolean {
+    if (this.getElement().closest('[popover]')) {
+      return false;
+    }
     const components = this.navigables;
     if (components.length) {
       return components[this.getFocusIndex()].isFocusable();
