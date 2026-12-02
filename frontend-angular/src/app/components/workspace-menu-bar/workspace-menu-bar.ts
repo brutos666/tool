@@ -101,7 +101,7 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   }
 
   async askBeforeOpen() {
-    if (!this.infosService.currentFile().mustBeExport()) {
+    if (!this.infosService.currentFile()?.mustBeExport()) {
       this.open();
       return;
     }
