@@ -35,8 +35,6 @@ export class WorkspaceTodoList {
   placeHolderService = inject(PlaceHolderService);
   private itemService = inject(ItemService);
 
-  private currentItem = this.itemService.currentItemSignal;
-
   treeData = input.required<TreeData<ItemData>>();
 
   mainLayout: Layout = Layout.Todo;
@@ -49,7 +47,7 @@ export class WorkspaceTodoList {
   );
 
   doAddItem() {
-    const currentItem = this.currentItem();
+    const currentItem = this.treeData();
     if (currentItem) {
       this.itemService.addChildItem(currentItem);
     }

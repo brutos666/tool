@@ -7,7 +7,11 @@
   @let currentTreeData = currentItem();
   @if (currentTreeData) {
   <workspace-main-toolbar [treeData]="currentTreeData"></workspace-main-toolbar>
+  @if (this.viewService.selected() === 'Check') {
   <workspace-todo-list [treeData]="currentTreeData"></workspace-todo-list>
+  } @else {
+  <workspace-example-mapping [treeData]="currentTreeData"></workspace-example-mapping>
+  }
   } @else {
   <p class="working-space__empty-state" [innerHTML]="emptyStateMain"></p>
   }

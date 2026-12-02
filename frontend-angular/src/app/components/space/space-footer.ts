@@ -2,6 +2,6 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'space-footer',
-  template: `<ng-content>space-footer</ng-content>`,
+  template: '<ng-content></ng-content>',
 })
 export class SpaceFooter {}

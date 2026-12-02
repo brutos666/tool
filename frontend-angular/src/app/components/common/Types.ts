@@ -34,4 +34,4 @@ function getViews() {
   ];
 }
 
-export { Layout, Right, View, getViews, getLabelView };
+export { Layout, Right, View, getViews };

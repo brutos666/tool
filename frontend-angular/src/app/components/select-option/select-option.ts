@@ -55,7 +55,7 @@ export class SelectOption extends NodeElement {
   }
 
   onClickDefault(event: MouseEvent, id: string) {
-    this.default.set(id);
+    this.default.set(this.default() === id ? '' : id);
     event.stopPropagation();
   }
 }

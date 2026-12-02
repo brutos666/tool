@@ -10,6 +10,8 @@ import { WorkspaceMenuBar } from '../workspace-menu-bar/workspace-menu-bar';
 import { WorkspaceMainToolbar } from '../workspace-main-toolbar/workspace-main-toolbar';
 import { WorkspaceNav } from '../workspace-nav/workspace-nav';
 import { WorkspaceTodoList } from '../workspace-todo-list/workspace-todo-list';
+import { ViewService } from '../../services/view-service.js';
+import { WorkspaceExampleMapping } from '../workspace-example-mapping/workspace-example-mapping';
 
 @Component({
   imports: [
@@ -19,6 +21,7 @@ import { WorkspaceTodoList } from '../workspace-todo-list/workspace-todo-list';
     WorkspaceMainToolbar,
     WorkspaceNav,
     WorkspaceTodoList,
+    WorkspaceExampleMapping,
   ],
   standalone: true,
   selector: 'working-space',
@@ -34,6 +37,7 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
   name = 'WorkingSpace';
 
   placeHolderService = inject(PlaceHolderService);
+  viewService = inject(ViewService);
   private itemService = inject(ItemService);
   currentItem = this.itemService.currentItemSignal;
 

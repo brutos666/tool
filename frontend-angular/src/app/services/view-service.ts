@@ -4,6 +4,9 @@ import { getViews, View } from '../components/common/Types.js';
 @Service()
 export class ViewService {
   options = getViews();
-  default = signal<View>(View.CheckList);
   selected = signal<View>(View.CheckList);
+
+  setSelected(display: string) {
+    this.selected.set(display as View);
+  }
 }

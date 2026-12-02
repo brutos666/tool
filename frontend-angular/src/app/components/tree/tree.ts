@@ -6,8 +6,9 @@ import { NoFocusableButton } from '../action-button/no-focusable-button.js';
 import { TreeContent } from '../tree-content/tree-content';
 import { TreeNavigation } from '../../directives/tree-navigation.js';
 import { ItemData } from '../../data/item-data.js';
-import { Layout } from '../common/Types.js';
+import { Layout, View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
+import { ViewService } from '../../services/view-service.js';
 
 @Component({
   imports: [NoFocusableButton, TreeContent],
@@ -29,6 +30,7 @@ import { ItemService } from '../../services/item-service.js';
 export class Tree extends NodeElement implements OnInit {
   treeNavigation = inject(TreeNavigation);
   itemService = inject(ItemService);
+  private viewService = inject(ViewService);
 
   toggleIcon!: Button;
   treeData = input.required<TreeData<ItemData>>();
@@ -74,5 +76,11 @@ export class Tree extends NodeElement implements OnInit {
       treeList.classList.add('hidden');
     }
     this.toggleComponent?.rotate90(open);
+  }
+
+  onSelected() {
+    this.itemService.setCurrentItem(this.treeData());
+    const display = this.treeData().getContent().getDisplay();
+    this.viewService.setSelected(display.length ? display : (View.CheckList as string));
   }
 }
