@@ -52,4 +52,9 @@ export class TrapNavigation extends MoveNavigation {
     }
     return super.giveNext(index, direction, nbItems);
   }
+
+  override onMouseDown(event: MouseEvent): void {
+    super.onMouseDown(event);
+    event.stopPropagation();
+  }
 }

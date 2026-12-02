@@ -112,6 +112,9 @@ export class ManualNavigation
   }
 
   registerChild(navigable: Navigable) {
+    if (navigable.getElement().hasAttribute('popover-directive')) {
+      return;
+    }
     this.mustGiveFocus = this.containFocus;
     this.navigables = this.navigables.concat(navigable);
     this.needSort = true;
@@ -179,7 +182,6 @@ export class ManualNavigation
       return;
     }
     this.changeCurrentIndex(index);
-    this.navigables[index].changeTabAccess(true);
     this.giveFocus();
   }
   /** Modifie l'élément courant sans perdre le focus */
@@ -193,10 +195,12 @@ export class ManualNavigation
   }
   /** Désactive l'élément accessible via la touche Tab et modifie l'élément courant (sans donner le focus) */
   changeCurrentIndex(index: number): void {
-    if (this.getFocusIndex() !== index) {
-      this.navigables[this.getFocusIndex()]?.changeTabAccess(false);
-      this.setCurrentIndex(index);
+    if (this.getFocusIndex() === index) {
+      return;
     }
+    this.navigables[this.getFocusIndex()]?.changeTabAccess(false);
+    this.navigables[index].changeTabAccess(true);
+    this.setCurrentIndex(index);
   }
   /** Positionne l'élément courant */
   setCurrentIndex(index: number) {
@@ -218,9 +222,6 @@ export class ManualNavigation
   }
 
   override isFocusable(): boolean {
-    if (this.getElement().closest('[popover]')) {
-      return false;
-    }
     const components = this.navigables;
     if (components.length) {
       return components[this.getFocusIndex()].isFocusable();

@@ -48,7 +48,10 @@ export class SelectOption extends NodeElement {
     return this.options().find((option) => option.id === this.selected())?.label || '';
   }
 
-  select(event: Event, id: string) {
+  onClick(id: string) {
+    this.selected.set(id);
+  }
+  onEnter(event: Event, id: string) {
     this.selected.set(id);
     this.opened.set(false);
     event.stopPropagation();

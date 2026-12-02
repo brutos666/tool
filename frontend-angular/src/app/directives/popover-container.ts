@@ -59,13 +59,11 @@ export class PopOverContainer implements AfterViewInit {
     this.show.set(show);
     if (show) {
       this.placePopup();
-      this.trapNavigation.getParentNavigation()?.stopNavigation();
       this.trapNavigation.setFocusIndex(this.focusIndex());
       this.trapNavigation.giveFocus();
       setInert(this.el.nativeElement);
       return;
     }
-    this.trapNavigation.getParentNavigation()?.startNavigation();
     removeInert(this.el.nativeElement);
     this.anchor()?.focus();
   }
