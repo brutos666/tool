@@ -6,7 +6,7 @@
 <main #mainSpace class="working-space__main">
   @let currentTreeData = currentItem();
   @if (currentTreeData) {
-  <workspace-main-toolbar></workspace-main-toolbar>
+  <workspace-main-toolbar [treeData]="currentTreeData"></workspace-main-toolbar>
   <workspace-todo-list [treeData]="currentTreeData"></workspace-todo-list>
   } @else {
   <p class="working-space__empty-state" [innerHTML]="emptyStateMain"></p>

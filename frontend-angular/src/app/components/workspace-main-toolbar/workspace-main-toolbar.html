@@ -1,5 +1,5 @@
 <toolbar class="working-space__toolbar" [buttons]="mainButtons" [toolbarType]="'menu'" [label]="mainLabel">
-  <select-option [options]="this.viewService.options" [(default)]="this.viewService.default"
+  <select-option [options]="this.viewService.options" [(default)]="itemForm().display"
     [(selected)]="this.viewService.selected" label="Sélection de la visualisation"></select-option>
 </toolbar>
 

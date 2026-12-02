@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
@@ -11,6 +11,8 @@ import { ActionDialog } from '../action-dialog/action-dialog';
 import { Field } from '../field/field';
 import { NodeElement } from '../common/NodeElement.js';
 import { PopOverContainer } from '../../directives/popover-container';
+import { TreeData } from '../../data/tree-data.js';
+import { ItemData } from '../../data/item-data.js';
 
 @Component({
   imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer],
@@ -24,7 +26,9 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
   private fileService = inject(FILE_SERVICE);
   viewService = inject(ViewService);
 
-  currentItem = this.itemService.currentItemSignal;
+  treeData = input.required<TreeData<ItemData>>();
+  itemForm = computed(() => this.treeData().getContent().getItemForm());
+
   anchor = signal<HTMLElement | undefined>(undefined);
   show = signal<boolean>(false);
   fileName = signal<string>('');
@@ -103,7 +107,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     }
   }
   askBeforeExport() {
-    const currentItem = this.currentItem();
+    const currentItem = this.treeData();
     if (!currentItem) {
       return;
     }
@@ -116,7 +120,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     this.show.set(true);
   }
   async exportCurrent() {
-    const currentItem = this.currentItem();
+    const currentItem = this.treeData();
     if (!currentItem) {
       return;
     }
