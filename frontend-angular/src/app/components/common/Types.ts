@@ -13,4 +13,25 @@ enum Right {
   delete,
 }
 
-export { Layout, Right };
+enum View {
+  CheckList = 'Check',
+  ExampleMapping = 'Example',
+}
+function getLabelView(view: View) {
+  switch (view) {
+    case View.CheckList:
+      return 'Check-list';
+    case View.ExampleMapping:
+      return 'Example mapping';
+    default:
+      return '';
+  }
+}
+function getViews() {
+  return [
+    { id: View.CheckList, label: getLabelView(View.CheckList) },
+    { id: View.ExampleMapping, label: getLabelView(View.ExampleMapping) },
+  ];
+}
+
+export { Layout, Right, View, getViews, getLabelView };

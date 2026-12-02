@@ -6,6 +6,12 @@ export class SvgUtilities {
       case 'cross':
         svgHtml = getCrossIcon();
         break;
+      case 'check':
+        svgHtml = getCheckCircleIcon();
+        break;
+      case 'circle':
+        svgHtml = getCircleIcon();
+        break;
       case 'plus':
         svgHtml = getPlusIcon();
         break;
@@ -17,6 +23,12 @@ export class SvgUtilities {
         break;
       case 'move':
         svgHtml = getMoveIcon();
+        break;
+      case 'eye':
+        svgHtml = getEyeIcon();
+        break;
+      case 'settings':
+        svgHtml = getSettingsIcon();
         break;
       case 'reorder':
         svgHtml = getReorderIcon();
@@ -54,6 +66,9 @@ export class SvgUtilities {
       case 'info':
         svgHtml = getInfoIcon();
         break;
+      case 'message':
+        svgHtml = getMessageIcon();
+        break;
       case 'folder':
         svgHtml = getFolderIcon();
         break;
@@ -68,6 +83,17 @@ function getCrossIcon() {
   return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="supprimer">
     <line x1="17" y1="7" x2="7" y2="17"></line>
     <line x1="7" y1="7" x2="17" y2="17"></line>
+  </svg>`;
+}
+function getCheckCircleIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="décocher">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+  </svg>`;
+}
+function getCircleIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="cocher">
+    <circle cx="12" cy="12" r="10"></circle>
   </svg>`;
 }
 /** plus */
@@ -176,6 +202,12 @@ function getInfoIcon() {
   </svg>`;
 }
 
+function getMessageIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="afficher les messages">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>`;
+}
+
 function getFolderIcon() {
   return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="sélectionner un fichier">
     <path d="M11 21H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h5l2 3h9a2 2 0 0 1 2 2v2M19 15v6M16 18h6"/>
@@ -187,5 +219,19 @@ function getArrowDownPlusIcon() {
   <path d="M4 13l4 4 4-4" />
   <path d="M14 3M18 21v-6M15 18h6"/>
 </svg>`;
+}
+
+function getEyeIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="voir">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+    <circle cx="12" cy="12" r="3"></circle>
+  </svg>`;
+}
+
+function getSettingsIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="paramètres">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>`;
 }
 export default SvgUtilities;

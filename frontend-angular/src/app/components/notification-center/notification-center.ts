@@ -46,6 +46,6 @@ export class NotificationCenter {
     'infoButton',
     "Afficher l'aide'",
     "Affiche les messages d'aide à l'utilisation de l'interface",
-    'info',
+    'message',
   );
 }

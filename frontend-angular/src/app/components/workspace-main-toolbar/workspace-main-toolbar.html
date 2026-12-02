@@ -1,4 +1,7 @@
-<toolbar class="working-space__toolbar" [buttons]="mainButtons" [toolbarType]="'menu'" [label]="mainLabel"></toolbar>
+<toolbar class="working-space__toolbar" [buttons]="mainButtons" [toolbarType]="'menu'" [label]="mainLabel">
+  <select-option [options]="this.viewService.options" [(default)]="this.viewService.default"
+    [(selected)]="this.viewService.selected" label="Sélection de la visualisation"></select-option>
+</toolbar>
 
 <action-dialog popover-directive [anchor]="anchor()" [(show)]="this.show" id="mainBarDialog" [doCallback]="action"
   title="Options pour l'export" [message]="message" [focusIndex]="3" [actionType]="'form'">

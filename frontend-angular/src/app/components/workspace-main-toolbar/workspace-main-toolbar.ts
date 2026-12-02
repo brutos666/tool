@@ -5,13 +5,15 @@ import { ItemService } from '../../services/item-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
 import { InfosService } from '../../services/infos-service.js';
 import { environment } from '../../config/environment.js';
+import { SelectOption } from '../select-option/select-option';
+import { ViewService } from '../../services/view-service.js';
 import { ActionDialog } from '../action-dialog/action-dialog';
 import { Field } from '../field/field';
 import { NodeElement } from '../common/NodeElement.js';
 import { PopOverContainer } from '../../directives/popover-container';
 
 @Component({
-  imports: [Toolbar, ActionDialog, Field, PopOverContainer],
+  imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer],
   selector: 'workspace-main-toolbar',
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
@@ -20,6 +22,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
   private fileService = inject(FILE_SERVICE);
+  viewService = inject(ViewService);
 
   currentItem = this.itemService.currentItemSignal;
   anchor = signal<HTMLElement | undefined>(undefined);
