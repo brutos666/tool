@@ -1,1 +1,7 @@
 <menu-bar class="working-space__menu" [label]="label" [menuItems]="menuItems"></menu-bar>
+<action-dialog popover-directive [anchor]="anchor()" [(show)]="this.show" id="menuBarDialog" [doCallback]="action"
+  [title]="title" [message]="message" [focusIndex]="focusIndex" [actionType]="actionType">
+  @if (showFileName) {
+  <field id="inputFileName" label="Nom du fichier" [(value)]="fileName"></field>
+  }
+</action-dialog>

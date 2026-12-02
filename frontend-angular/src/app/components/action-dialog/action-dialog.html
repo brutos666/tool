@@ -1,20 +1,20 @@
 <div class="dialog">
   <header class="header">
     <h3 id="dialog_label">{{title()}}</h3>
-    <button focusable popup-over-hide-directive target="actionDialog" class="close" [data]="closeButton"
-      [buttonType]="'icon'" [tooltip]="closeButton.description"></button>
+    <button focusable popup-over-hide-directive [target]="id()" class="close" [data]="closeButton" [buttonType]="'icon'"
+      [tooltip]="closeButton.description"></button>
   </header>
   <div id="dialog_desc" class="description" [innerHTML]="message()"></div>
   <ng-content></ng-content>
   <footer>
     <ul class="buttons">
       <li>
-        <button focusable popup-over-hide-directive target="actionDialog" [data]="cancelButton" [buttonType]="'ghost'"
+        <button focusable popup-over-hide-directive [target]="id()" [data]="cancelButton" [buttonType]="'ghost'"
           [tooltip]="cancelButton.description">
         </button>
       </li>
       <li>
-        <button focusable popup-over-hide-directive target="actionDialog" [data]="okButton()" [buttonType]="'primary'"
+        <button focusable popup-over-hide-directive [target]="id()" [data]="okButton()" [buttonType]="'primary'"
           [tooltip]="okButton().description">
         </button>
       </li>

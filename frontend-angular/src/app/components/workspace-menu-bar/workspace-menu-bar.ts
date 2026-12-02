@@ -1,24 +1,36 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { MenuBar } from '../menu-bar/menu-bar.js';
 import { environment } from '../../config/environment.js';
 import { ItemService } from '../../services/item-service.js';
 import { InfosService } from '../../services/infos-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
-import { PopupService } from '../../services/popup-service.js';
+import { ActionDialog } from '../action-dialog/action-dialog';
+import { PopOverContainer } from '../../directives/popover-container';
+import { Field } from '../field/field';
+import { NodeElement } from '../common/NodeElement.js';
 
 @Component({
-  imports: [MenuBar],
+  imports: [MenuBar, ActionDialog, PopOverContainer, Field],
   selector: 'workspace-menu-bar',
   templateUrl: './workspace-menu-bar.html',
 })
-export class WorkspaceMenuBar implements OnInit {
+export class WorkspaceMenuBar extends NodeElement implements OnInit {
   private itemService = inject(ItemService);
   private infosService = inject(InfosService);
-  private popupService = inject(PopupService);
   private fileService = inject(FILE_SERVICE);
 
   rootItem = this.itemService.rootItem;
+  anchor = signal<HTMLElement>(this.getElement());
+  show = signal<boolean>(false);
+  fileName = signal<string>('');
+  // confirmation action (confirm) / saisie de valeur avant action (form)
+  actionType: 'confirm' | 'form' = 'confirm';
+  showFileName: boolean = false;
+  action: Function = () => {};
+  title: string = 'Confirmation';
+  message: string = 'Vous êtes vraiment sûr de vouloir faire ce truc insensé ?';
+  focusIndex = 0;
 
   label: string = 'Menu des commandes';
   menuItems: Array<Button> = [];
@@ -89,23 +101,26 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   async askBeforeOpen() {
+    if (!this.infosService.currentFile().mustBeExport()) {
+      this.open();
+      return;
+    }
+    const openButton = this.getElement().querySelector<HTMLElement>('#open');
+    if (openButton) {
+      this.anchor.set(openButton);
+    }
+    this.title = 'Confirmation ouverture';
+    this.message = `<p>Les tâches ci-dessous seront perdues.</p><p>Êtes-vous sûr de vouloir ouvrir un nouveau fichier ?</p>`;
+    this.action = this.open.bind(this);
+    this.actionType = 'confirm';
+    this.showFileName = false;
+    this.focusIndex = 1;
+    this.show.set(true);
+  }
+  async open() {
     const file = await this.fileService.pick('*.txt;*.csv');
     if (!file) return;
 
-    if (!this.infosService.currentFile().mustBeExport()) {
-      this.open(file);
-      return;
-    }
-
-    this.popupService.title = 'Confirmation ouverture';
-    this.popupService.message = `<p>Les tâches ci-dessous seront perdues.</p><p>Êtes-vous sûr de vouloir ouvrir le fichier "${file.name}"?</p>`;
-    this.popupService.action = this.open.bind(this, file);
-    this.popupService.actionType = 'confirm';
-    this.popupService.showFileName = false;
-    this.popupService.focusIndex = 1;
-    this.popupService.show.set(true);
-  }
-  open(file: File) {
     this.itemService
       .openFile(file)
       .then(() => this.infosService.registerFile(file.name))
@@ -136,15 +151,18 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   askBeforeExport() {
+    const exportButton = this.getElement().querySelector<HTMLElement>('#exportAll');
+    if (exportButton) {
+      this.anchor.set(exportButton);
+    }
     this.proposeFileName();
-    this.popupService.showFileName = true;
-    this.popupService.title = "Options pour l'export";
-    this.popupService.message =
-      'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
-    this.popupService.actionType = 'form';
-    this.popupService.action = this.exportAll.bind(this);
-    this.popupService.focusIndex = 3;
-    this.popupService.show.set(true);
+    this.showFileName = true;
+    this.title = "Options pour l'export";
+    this.message = 'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
+    this.actionType = 'form';
+    this.action = this.exportAll.bind(this);
+    this.focusIndex = 3;
+    this.show.set(true);
   }
   // Version desktop uniquement
   saveAs() {
@@ -154,8 +172,8 @@ export class WorkspaceMenuBar implements OnInit {
 
   async exportAll() {
     this.itemService
-      .exportItem(this.rootItem(), this.popupService.fileName())
-      .then((blob) => this.fileService.saveAs(this.popupService.fileName(), blob))
+      .exportItem(this.rootItem(), this.fileName())
+      .then((blob) => this.fileService.saveAs(this.fileName(), blob))
       .then((fileName) => this.infosService.registerFile(fileName))
       .catch(() => {
         /* Les erreurs doivent toutes avoir été interceptées et affichées */
@@ -170,7 +188,7 @@ export class WorkspaceMenuBar implements OnInit {
   }
 
   private proposeFileName() {
-    this.popupService.fileName.set(
+    this.fileName.set(
       this.infosService.currentFileName() || this.itemService.proposeFileName(this.rootItem()),
     );
   }

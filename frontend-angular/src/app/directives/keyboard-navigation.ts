@@ -51,6 +51,13 @@ export class KeyboardNavigation extends ManualNavigation {
   }
 
   onKeyDown(event: KeyboardEvent) {
+    const target = event.target as HTMLElement;
+    if (
+      !['Tab', 'Escape'].includes(event.key) &&
+      target.closest('input, textarea, [contenteditable="true"]')
+    )
+      return;
+
     let modifierKey = event.ctrlKey ? 'Ctrl+' : '';
     if (event.shiftKey) {
       modifierKey += 'Shift+';

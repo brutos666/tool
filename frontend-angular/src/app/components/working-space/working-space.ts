@@ -10,9 +10,6 @@ import { WorkspaceMenuBar } from '../workspace-menu-bar/workspace-menu-bar';
 import { WorkspaceMainToolbar } from '../workspace-main-toolbar/workspace-main-toolbar';
 import { WorkspaceNav } from '../workspace-nav/workspace-nav';
 import { WorkspaceTodoList } from '../workspace-todo-list/workspace-todo-list';
-import { ActionDialog } from '../action-dialog/action-dialog.js';
-import { PopupService } from '../../services/popup-service.js';
-import { Field } from '../field/field';
 
 @Component({
   imports: [
@@ -22,8 +19,6 @@ import { Field } from '../field/field';
     WorkspaceMainToolbar,
     WorkspaceNav,
     WorkspaceTodoList,
-    Field,
-    ActionDialog,
   ],
   standalone: true,
   selector: 'working-space',
@@ -40,7 +35,6 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
 
   placeHolderService = inject(PlaceHolderService);
   private itemService = inject(ItemService);
-  popupService = inject(PopupService);
   currentItem = this.itemService.currentItemSignal;
 
   emptyStateMain = Help.NO_TREE_SELECTED;

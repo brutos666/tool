@@ -1,25 +1,37 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { FILE_SERVICE } from '../../services/file-service.js';
-import { PopupService } from '../../services/popup-service.js';
 import { InfosService } from '../../services/infos-service.js';
 import { environment } from '../../config/environment.js';
+import { ActionDialog } from '../action-dialog/action-dialog';
+import { Field } from '../field/field';
+import { NodeElement } from '../common/NodeElement.js';
+import { PopOverContainer } from '../../directives/popover-container';
 
 @Component({
-  imports: [Toolbar],
+  imports: [Toolbar, ActionDialog, Field, PopOverContainer],
   selector: 'workspace-main-toolbar',
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
 })
-export class WorkspaceMainToolbar implements OnInit {
+export class WorkspaceMainToolbar extends NodeElement implements OnInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
   private fileService = inject(FILE_SERVICE);
-  private popupService = inject(PopupService);
 
   currentItem = this.itemService.currentItemSignal;
+  anchor = signal<HTMLElement | undefined>(undefined);
+  show = signal<boolean>(false);
+  fileName = signal<string>('');
+  // confirmation action (confirm) / saisie de valeur avant action (form)
+  actionType: 'confirm' | 'form' = 'form';
+  showFileName: boolean = true;
+  action: Function = () => {};
+  title: string = "Options pour l'export";
+  message: string = 'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
+  focusIndex = 3;
 
   // NOTE : je ne sais pas encore quel terme utilisé pour définir les tâches qui s'affichent à droite
   private mainView = 'la vue courante';
@@ -92,24 +104,21 @@ export class WorkspaceMainToolbar implements OnInit {
     if (!currentItem) {
       return;
     }
-    this.popupService.fileName.set(this.itemService.proposeFileName(currentItem));
-
-    this.popupService.showFileName = true;
-    this.popupService.title = "Options pour l'export";
-    this.popupService.message =
-      'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
-    this.popupService.actionType = 'form';
-    this.popupService.action = this.exportCurrent.bind(this);
-    this.popupService.focusIndex = 3;
-    this.popupService.show.set(true);
+    const exportButton = this.getElement().querySelector<HTMLElement>('#uploadCurrent');
+    if (exportButton) {
+      this.anchor.set(exportButton);
+    }
+    this.fileName.set(this.itemService.proposeFileName(currentItem));
+    this.action = this.exportCurrent.bind(this);
+    this.show.set(true);
   }
   async exportCurrent() {
     const currentItem = this.currentItem();
     if (!currentItem) {
       return;
     }
-    const blob = await this.itemService.exportItem(currentItem, this.popupService.fileName());
-    return this.fileService.saveAs(this.popupService.fileName(), blob);
+    const blob = await this.itemService.exportItem(currentItem, this.fileName());
+    return this.fileService.saveAs(this.fileName(), blob);
   }
   async importCurrent() {
     const file = await this.fileService.pick('*.txt;*.csv');

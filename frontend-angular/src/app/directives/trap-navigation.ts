@@ -1,4 +1,4 @@
-import { Directive } from '@angular/core';
+import { Directive, model } from '@angular/core';
 import { Navigable } from '../components/common/Navigable.js';
 import { Navigate } from '../components/common/Navigate.js';
 import { MoveNavigation } from './move-navigation.js';
@@ -12,6 +12,7 @@ import { MoveNavigation } from './move-navigation.js';
 })
 export class TrapNavigation extends MoveNavigation {
   override name = 'TrapNavigation';
+  override navEnabled = model<boolean>(true);
 
   override interceptKeys(): String[] {
     return [

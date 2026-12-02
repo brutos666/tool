@@ -1,1 +1,6 @@
 <toolbar class="working-space__toolbar" [buttons]="mainButtons" [toolbarType]="'menu'" [label]="mainLabel"></toolbar>
+
+<action-dialog popover-directive [anchor]="anchor()" [(show)]="this.show" id="mainBarDialog" [doCallback]="action"
+  title="Options pour l'export" [message]="message" [focusIndex]="3" [actionType]="'form'">
+  <field id="inputFileName" label="Nom du fichier" [(value)]="fileName"></field>
+</action-dialog>
