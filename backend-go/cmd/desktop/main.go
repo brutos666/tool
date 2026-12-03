@@ -22,6 +22,9 @@ var assets embed.FS
 //go:embed schema-sqlite.sql
 var schemaSQLite string
 
+//go:embed version.txt
+var version string
+
 func main() {
 	app := application.New(application.Options{
 		Name:        "TasksForBrutos",

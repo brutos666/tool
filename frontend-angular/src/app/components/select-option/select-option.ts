@@ -31,7 +31,7 @@ export class SelectOption extends NodeElement {
     read: ElementRef<HTMLElement>,
   });
 
-  openSelectButton = computed(() => new Button('selectButton', this.label(), this.label(), 'info'));
+  openSelectButton = computed(() => new Button('selectButton', this.label(), this.label(), ''));
 
   defaultButton = new Button(
     'defaultButton',

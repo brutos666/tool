@@ -1,12 +1,16 @@
 <div class="dialog">
   <header class="header">
-    <h3 id="dialog_label">{{title()}}</h3>
     <button focusable popup-over-hide-directive [target]="id()" class="close" [data]="closeButton" [buttonType]="'icon'"
       [tooltip]="closeButton.description"></button>
+    @if (actionType() === 'infos') {
+    <icon class="icon" name="logo"></icon>
+    }
+    <h3 id="dialog_label">{{title()}}</h3>
   </header>
   <div id="dialog_desc" class="description" [innerHTML]="message()"></div>
   <ng-content></ng-content>
   <footer>
+    @if (actionType() !== 'infos') {
     <ul class="buttons">
       <li>
         <button focusable popup-over-hide-directive [target]="id()" [data]="cancelButton" [buttonType]="'ghost'"
@@ -19,5 +23,6 @@
         </button>
       </li>
     </ul>
+    }
   </footer>
 </div>

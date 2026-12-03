@@ -170,10 +170,14 @@ export class ManualNavigation
     }
   }
   private getNavigableIndex(element: Element): number {
-    return this.navigables.findIndex((navigable) => navigable.getElement().contains(element));
+    return this.navigables.findIndex(
+      (navigable) => navigable.getElement().contains(element) || navigable.getElement() === element,
+    );
   }
   private getNavigableWithElement(element: Element): number {
-    return this.navigables.findIndex((navigable) => element.contains(navigable.getElement()));
+    return this.navigables.findIndex((navigable) =>
+      element.contains(navigable.getElement() || navigable.getElement() === element),
+    );
   }
 
   /** Modifie l'élément courant, le rend accessible via la touche Tab et lui donne le focus */

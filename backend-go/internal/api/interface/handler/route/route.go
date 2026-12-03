@@ -16,5 +16,5 @@ const (
 	FILE_REGISTER_SAVED string = "/api/file/registerLastSaved"
 	STOP                string = "/stop"
 	START               string = "/start"
-	TEST                string = "/test"
+	VERSION             string = "/api/version"
 )

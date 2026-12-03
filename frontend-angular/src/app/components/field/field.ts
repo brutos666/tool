@@ -12,12 +12,15 @@ import { NodeElement } from '../common/NodeElement.js';
 import { LabelInput } from '../label-input/label-input.js';
 
 @Component({
-  imports: [LabelInput],
+  imports: [LabelInput, Focusable],
   selector: 'field',
   styleUrl: './field.scss',
   templateUrl: './field.html',
   hostDirectives: [Focusable],
   providers: [{ provide: NodeElement, useExisting: Field }],
+  host: {
+    '[class.label-left]': 'showLabel()',
+  },
 })
 export class Field extends NodeElement implements AfterViewInit {
   private focusable = inject(Focusable, { self: true });
@@ -26,6 +29,7 @@ export class Field extends NodeElement implements AfterViewInit {
   id = input.required<string>();
   label = input.required<string>();
   showLabel = input<boolean>(true);
+  readOnly = input<boolean>(false);
 
   value = model<string>('');
 

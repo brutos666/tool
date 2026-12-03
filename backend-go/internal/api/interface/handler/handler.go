@@ -4,6 +4,8 @@ package handler
 import (
 	"context"
 	"net/http"
+	"os"
+	"strings"
 
 	"goTool/internal/api/domain"
 	"goTool/internal/api/generic"
@@ -17,8 +19,10 @@ const (
 	SERVER_IS_STOPPING   = "Serveur en cours d'arrêt : la requête ne peut pas être exécutée"
 )
 
-var srvService ServerService
-var dataAccessService generic.DataAccessService
+var (
+	srvService        ServerService
+	dataAccessService generic.DataAccessService
+)
 
 type ServerService interface {
 	ServerStart()
@@ -53,6 +57,16 @@ func StopApp(ctx context.Context) (*responseMessage.Message, error) {
 	srvService.ServerStop()
 	message := responseMessage.NewMessage(SERVER_ABOUT_TO_STOP, http.StatusOK)
 	return message, nil
+}
+
+func ReadVersion(ctx context.Context) (*domain.Infos, error) {
+	version, err := os.ReadFile("version.txt")
+	if err != nil {
+		return nil, err
+	}
+	infos := domain.Infos{}
+	infos.SetVersion(strings.TrimSpace(string(version)))
+	return &infos, nil
 }
 
 func stopServerIfPanic() {

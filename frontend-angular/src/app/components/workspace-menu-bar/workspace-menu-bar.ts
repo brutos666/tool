@@ -9,9 +9,10 @@ import { ActionDialog } from '../action-dialog/action-dialog';
 import { PopOverContainer } from '../../directives/popover-container';
 import { Field } from '../field/field';
 import { NodeElement } from '../common/NodeElement.js';
+import { Focusable } from '../../directives/focusable';
 
 @Component({
-  imports: [MenuBar, ActionDialog, PopOverContainer, Field],
+  imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable],
   selector: 'workspace-menu-bar',
   templateUrl: './workspace-menu-bar.html',
 })
@@ -34,6 +35,11 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
 
   label: string = 'Menu des commandes';
   menuItems: Array<Button> = [];
+
+  infoService = inject(InfosService);
+  infosOpened = signal<boolean>(false);
+  openVersionAnchor = signal<HTMLElement | undefined>(undefined);
+
   ngOnInit(): void {
     this.menuItems.push(
       new Button(
@@ -92,6 +98,15 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
         'Recharger les tâches',
         'refresh',
         this.loadAll.bind(this),
+      ),
+    );
+    this.menuItems.push(
+      new Button(
+        'infosButton',
+        'Informations',
+        "Affiche la version de l'application",
+        'info',
+        this.searchAppInfos.bind(this),
       ),
     );
   }
@@ -185,6 +200,14 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
     if (!file) return;
 
     this.itemService.importAllItems(file);
+  }
+
+  searchAppInfos() {
+    const openVersionButton = this.getElement().querySelector<HTMLElement>('#infosButton');
+    if (openVersionButton) {
+      this.openVersionAnchor.set(openVersionButton);
+    }
+    this.infoService.readVersion().then(() => this.infosOpened.set(true));
   }
 
   private proposeFileName() {

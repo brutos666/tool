@@ -9,6 +9,9 @@ export class SvgUtilities {
       case 'check':
         svgHtml = getCheckCircleIcon();
         break;
+      case 'logo':
+        svgHtml = getCheckSquareIcon();
+        break;
       case 'circle':
         svgHtml = getCircleIcon();
         break;
@@ -89,6 +92,12 @@ function getCheckCircleIcon() {
   return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="décocher">
     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
     <polyline points="22 4 12 14.01 9 11.01"></polyline>
+  </svg>`;
+}
+function getCheckSquareIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="TasksForBrutos">
+    <polyline points="9 11 12 14 22 4"></polyline>
+    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path> 
   </svg>`;
 }
 function getCircleIcon() {

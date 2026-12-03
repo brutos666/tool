@@ -77,16 +77,22 @@ export class PopOverContainer implements AfterViewInit {
     const popup = this.el.nativeElement;
 
     this.renderer.setStyle(popup, 'position', 'fixed');
-    this.renderer.setStyle(popup, 'left', `${a.left}px`);
     this.renderer.setStyle(popup, 'minWidth', `${a.width}px`);
     this.renderer.setStyle(popup, 'margin', 'var(--medium-margin) 0 0 0');
 
-    // Mesure après affichage pour connaître la hauteur réelle
     popup.showPopover?.();
+
     const p = popup.getBoundingClientRect();
+    const margin = 8;
+
+    // Décalage horizontal si le popup dépasse à droite
+    const left = Math.max(margin, Math.min(a.left, window.innerWidth - p.width - margin));
+
+    // Positionnement vertical
     const spaceBelow = window.innerHeight - a.bottom;
     const openTop = this.side() === 'top' || (spaceBelow < p.height && a.top > p.height);
 
+    this.renderer.setStyle(popup, 'left', `${left}px`);
     this.renderer.setStyle(popup, 'top', openTop ? `${a.top - p.height}px` : `${a.bottom}px`);
   }
 }

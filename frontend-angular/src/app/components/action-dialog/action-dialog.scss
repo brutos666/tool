@@ -1,7 +1,15 @@
 .header {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.icon {
+  --icon-size: 48px;
 }
 .dialog {
   min-width: 320px;

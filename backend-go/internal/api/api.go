@@ -72,6 +72,7 @@ func Serve() *http.ServeMux {
 	// Routes : les transformations des paramètres des requêtes et du retour sont faites dans la partie interface
 	handler.HandleGetRoute(route.START, handler.AsNoDataAccessCall(handler.VerifyIfStarted))
 	handler.HandleGetRoute(route.STOP, handler.AsNoDataAccessCall(handler.StopApp))
+	handler.HandleGetRoute(route.VERSION, handler.AsNoDataAccessCall(handler.ReadVersion))
 
 	handler.HandleGetRoute(route.FILE_INFOS, handler.AsDataAccessCall(appService.GiveInfos, bddService.READ))
 	handler.HandlePostRoute(route.FILE_REGISTER, handler.AsParamDataAccessCall(appService.RegisterFile, bddService.WRITE))

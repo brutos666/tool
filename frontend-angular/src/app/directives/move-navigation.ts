@@ -64,7 +64,10 @@ export class MoveNavigation extends KeyboardNavigation {
     if (selectedIndex === -1 || selectedIndex === nbItems) {
       return -1;
     }
-    if (components[selectedIndex].isFocusable()) {
+    if (
+      components[selectedIndex].isFocusable() ||
+      !components.some((component) => component.isFocusable())
+    ) {
       return selectedIndex;
     }
     return this.getNextIndex(components, selectedIndex, key);

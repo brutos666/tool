@@ -79,6 +79,8 @@ func GetResponseMapper(output any) ResponseMapper {
 		convertToWebResult = func(domainParam any) any { return ConvertFilesToWebResult(domainParam.([]*domain.File)) }
 	case *domain.File:
 		convertToWebResult = func(domainParam any) any { return ConvertFileToWebResult(domainParam.(*domain.File)) }
+	case *domain.Infos:
+		convertToWebResult = func(domainParam any) any { return ConvertInfosToWebResult(domainParam.(*domain.Infos)) }
 	case *responseMessage.Message:
 		convertToWebResult = func(domainParam any) any {
 			return ConvertHttpMessageToWebResult(domainParam.(*responseMessage.Message))
