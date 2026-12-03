@@ -1,0 +1,15 @@
+services:
+  vanilla:
+    build:
+      context: ./frontend-vanilla-tool
+      target: prod
+    image: tool-vanilla:prod
+    ports:
+      - "8081:8081"
+
+    # environment:
+    #   - BACKEND_URL=http://[back]:[backPort]
+    # depends_on:
+    #  - back
+    # networks: [internal]
+
