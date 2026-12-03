@@ -22,6 +22,7 @@ RUN go install github.com/go-delve/delve/cmd/dlv@v1.27.2
 
 COPY *.sql .
 COPY ./config.dev.properties ./config.properties
+RUN echo "développement" > version.txt
 COPY --parents ./**/*.go ./
 
 # -gcflags="all=-N -l" désactive les optimisation qui empêchent le débogage
@@ -63,6 +64,7 @@ COPY --from=build /go-tool /go-tool
 # Faire un volume avec docker compose pour externaliser le fichier de configuration
 COPY *.sql .
 COPY config.properties .
+COPY ../VERSION ./version.txt
 
 ENV LISTEN_ADDR=:8090
 EXPOSE 8090

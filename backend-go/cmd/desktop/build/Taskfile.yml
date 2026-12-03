@@ -42,7 +42,7 @@ tasks:
           OBFUSCATED:
             ref: .OBFUSCATED
     cmds:
-      - npm run build:dev-wails -q
+      - npm run build:prod-wails -q
 
   generate:bindings:
     summary: Generate Wails bindings
@@ -85,6 +85,26 @@ tasks:
     cmds:
       - cp ../../schema-sqlite.sql .
 
+  copy:version:
+    summary: Copie la version
+    run: once
+    sources:
+      - ../../../VERSION
+    generates:
+      - version.txt
+    cmds:
+      - cp ../../../VERSION ./version.txt
+
+  dev:copy:version:
+    summary: écrit la version "développement" dans le fichier de version
+    run: once
+    sources:
+      - ../../../VERSION
+    generates:
+      - version.txt
+    cmds:
+      - echo "développement" > ./version.txt
+
   dev:frontend:
     summary: Runs the frontend in development mode
     deps:
@@ -119,6 +139,7 @@ tasks:
       # Pass the server,production tags so binding generation analyses the same
       # build the Docker image compiles, not the default-tag build.
       - task: copy:schema
+      - task: dev:copy:version
       - task: build:frontend
         vars:
           BUILD_FLAGS: "-tags server,production"

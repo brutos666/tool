@@ -36,6 +36,7 @@ tasks:
     deps:
       - task: common:go:mod:tidy
       - task: common:copy:schema
+      - task: common:copy:version
       - task: common:build:frontend
         vars:
           BUILD_FLAGS:
@@ -69,6 +70,7 @@ tasks:
     internal: true
     deps:
       - task: common:copy:schema
+      - task: common:copy:version
       - task: common:build:frontend
         vars:
           OBFUSCATED:

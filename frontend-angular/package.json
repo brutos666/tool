@@ -7,6 +7,7 @@
     "build": "ng build",
     "start:dev-wails": "ng serve --configuration dev-wails",
     "build:dev-wails": "ng build --configuration dev-wails",
+    "build:prod-wails": "ng build --configuration prod-wails",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
