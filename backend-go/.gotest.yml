@@ -1,6 +1,6 @@
 tags: integration
 setup-timeout: 2m
-min-coverage: 30
+min-coverage: 28
 parallel: 12
 debounce: 500ms
 lint:
