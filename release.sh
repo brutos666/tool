@@ -148,6 +148,7 @@ cmd_publish() {
   git checkout -q "$DEV_BRANCH"
   run git merge --no-ff -m "chore: retour de release v$new dans $DEV_BRANCH" "$rel"
   run git push "$REMOTE" "$DEV_BRANCH"
+  run git pull
   info "v$new publiée."
 
   # Suppression branche release
