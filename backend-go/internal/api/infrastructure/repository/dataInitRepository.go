@@ -35,7 +35,7 @@ func (repo *dataInitRepository) Init(ctx context.Context) (err error) {
 }
 
 func doLaunchScript(ctx context.Context, dataBase bddService.WriteCommands, filepath string) error {
-	nbRows, err := dataBase.LaunchSQLScript(ctx, filepath)
+	nbRows, err := dataBase.Exec(ctx, filepath)
 	if err != nil {
 		return err
 	}

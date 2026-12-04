@@ -40,7 +40,7 @@ func main() {
 
 	handler.InitServerService(&services.HttpSrvService{})
 
-	api.StartDesktop()
+	api.StartDesktop(version, schemaSQLite)
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:      "TasksForBrutos : organiser le travail à faire",

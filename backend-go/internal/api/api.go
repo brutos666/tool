@@ -25,8 +25,8 @@ func setEnv(env string, dest *string) {
 	}
 }
 
-func StartDesktop() {
-	config.LoadDesktopConfig()
+func StartDesktop(version string, schemaSQLite string) {
+	config.LoadDesktopConfig(version, schemaSQLite)
 	start()
 }
 
