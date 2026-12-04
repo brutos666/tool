@@ -10,6 +10,7 @@ REMOTE="origin"
 VERSION_FILE="VERSION"
 CHANGELOG="CHANGELOG.md"
 GO_DIR="backend-go"
+GO_DESKTOP_DIR="backend-go/cmd/desktop"
 JAVA_DIR="backend-tool"
 ANGULAR_DIR="frontend-angular"
 VANILLA_DIR="frontend-vanilla-tool"
@@ -62,6 +63,18 @@ set_version() {
   (cd "$ANGULAR_DIR" && run npm version "$1" --no-git-tag-version --allow-same-version)
   (cd "$VANILLA_DIR" && run npm version "$1" --no-git-tag-version --allow-same-version)
   (cd "$JAVA_DIR" && run mvn -q versions:set -DnewVersion="$1" -DgenerateBackupPoms=false)
+  (cd "$GO_DESKTOP_DIR" && run sed -i.bak -E 's/^(  version:).*/\1 "'"$1"'" # The application version/' build/config.yml \
+   && run sed -i.bak -E 's/^(version:).*/version: "'"$1"'"/' build/linux/nfpm/nfpm.yaml \
+   && run rm -f build/config.yml.bak build/linux/nfpm/nfpm.yaml.bak)
+
+  local j="$GO_DESKTOP_DIR/build/windows/info.json"
+  if (( DRY_RUN )); then
+    echo "   [dry-run] $j : ProductVersion=$1, file_version=$1.0"
+  else
+    jq --arg v "$1" --arg f "$1.0" \
+      '.fixed.file_version = $f | .info["0409"].ProductVersion = $v' \
+      "$j" > "$j.tmp" && mv "$j.tmp" "$j"
+  fi
 }
 
 release_notes() {  # génère la section changelog depuis les commits
@@ -97,7 +110,7 @@ cmd_start() {
   git show-ref -q --verify "refs/heads/$rel" && die "La branche $rel existe déjà."
 
   run_tests                                  # tests avant toute modification
-  run git checkout -b "$rel"
+  git checkout -b "$rel"
   set_version "$new"
   write_changelog "$new"
   run git add -A
@@ -116,7 +129,9 @@ cmd_publish() {
   git show-ref -q --verify "refs/remotes/$REMOTE/$rel" || die "$rel introuvable sur $REMOTE."
 
   git checkout -q "$rel"
-  notes="$(awk 'NR>1 && /^## /{exit} {print}' "$CHANGELOG")"
+  notes="$(awk 'NR==1{next} /^## v/{exit} {print}' CHANGELOG.md)"
+  
+  confirm "Merger $rel dans $PROD_BRANCH et publier v$new ?"
 
   if git show-ref -q --verify "refs/remotes/$REMOTE/$PROD_BRANCH"; then
     git checkout -q -B "$PROD_BRANCH" "$REMOTE/$PROD_BRANCH"
@@ -124,8 +139,7 @@ cmd_publish() {
     git checkout -q -b "$PROD_BRANCH" "$DEV_BRANCH"   # première mise en prod
   fi
 
-  confirm "Merger $rel dans $PROD_BRANCH et publier v$new ?"
-  run git merge --no-ff -m "release: v$new" "$rel"
+  run git merge --no-ff -m "chore(release): v$new" "$rel"
   run git tag -a "v$new" -m "Version $new"
   run git push "$REMOTE" "$PROD_BRANCH" "v$new"
   run gh release create "v$new" --title "v$new" --notes "$notes"
@@ -135,6 +149,10 @@ cmd_publish() {
   run git merge --no-ff -m "chore: retour de release v$new dans $DEV_BRANCH" "$rel"
   run git push "$REMOTE" "$DEV_BRANCH"
   info "v$new publiée."
+
+  # Suppression branche release
+  run git push "$REMOTE" --delete "$rel"
+  run git branch -D "$rel"
 }
 
 cmd_rollback() {
@@ -144,8 +162,9 @@ cmd_rollback() {
   run git push "$REMOTE" ":refs/tags/v$new" || true
   run git tag -d "v$new" || true
   run gh release delete "v$new" --yes || true
-  git checkout -q "$PROD_BRANCH"
-  m="$(git log --merges --format=%H --grep="^release: v$new$" -n1)"
+  git fetch -q "$REMOTE"
+  git checkout -q -B "$PROD_BRANCH" "$REMOTE/$PROD_BRANCH"
+  m="$(git log --merges --format=%H --grep="^chore(release): v$new$" -n1)"
   [[ -n "$m" ]] || die "Merge de v$new introuvable sur $PROD_BRANCH."
   run git revert -m 1 --no-edit "$m"
   run git push "$REMOTE" "$PROD_BRANCH"
