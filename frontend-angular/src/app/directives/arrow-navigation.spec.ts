@@ -13,9 +13,9 @@ import { FocusableButton } from '../components/action-button/focusable-button';
     <header>
       <element id="id0" aria-label="Pas de focus">Element non focusable</element>
     </header>
-    <button focusable [data]="btnDataFocus1" [buttonType]="'icon'"></button>
-    <button focusable [data]="btnDataFocus2" [buttonType]="'icon'"></button>
-    <button focusable [data]="btnDataFocus3" [buttonType]="'icon'"></button>
+    <button focusable [data]="btnDataFocus1" [buttonType]="'icon'" tooltip="Bouton 1"></button>
+    <button focusable [data]="btnDataFocus2" [buttonType]="'icon'" tooltip="Bouton 2"></button>
+    <button focusable [data]="btnDataFocus3" [buttonType]="'icon'" tooltip="Bouton 3"></button>
   </nav>`,
 })
 class Test extends Composite {

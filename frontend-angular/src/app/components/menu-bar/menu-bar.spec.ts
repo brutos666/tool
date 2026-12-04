@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuBar } from './menu-bar';
 import { inputBinding, signal, Signal } from '@angular/core';
 import { Button } from '../action-button/button.js';
+import { FILE_SERVICE } from '../../services/file-service.js';
+import { BrowserFileService } from '../../services/browser-file-service.js';
 
 describe('MenuBar', () => {
   let component: MenuBar;
@@ -17,6 +19,7 @@ describe('MenuBar', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MenuBar],
+      providers: [{ provide: FILE_SERVICE, useClass: BrowserFileService }],
     }).compileComponents();
 
     itemsDataSignal = signal<Array<Button>>(menuItems);

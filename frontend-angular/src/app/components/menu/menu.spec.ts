@@ -15,6 +15,7 @@ describe('Menu', () => {
 
   const itemsDataSignal = signal<Array<Button>>(menuItems);
   const orientationSignal = signal<'horizontal' | 'vertical'>('horizontal');
+  const labelSignal = signal<string>('Menu des actions');
 
   beforeEach(async () => {
     orientationSignal.set('horizontal');
@@ -27,6 +28,7 @@ describe('Menu', () => {
       bindings: [
         inputBinding('menuItems', itemsDataSignal),
         inputBinding('navOrientation', orientationSignal),
+        inputBinding('label', labelSignal),
       ],
     });
     component = fixture.componentInstance;

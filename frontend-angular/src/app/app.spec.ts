@@ -3,6 +3,8 @@ import { App } from './app';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { WorkingSpace } from './components/working-space/working-space.js';
 import { provideRouter } from '@angular/router';
+import { FILE_SERVICE } from './services/file-service.js';
+import { BrowserFileService } from './services/browser-file-service.js';
 
 let component: App;
 let fixture: ComponentFixture<App>;
@@ -11,7 +13,10 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App, WorkingSpace],
-      providers: [provideRouter([{ path: 'test', component: WorkingSpace }])],
+      providers: [
+        provideRouter([{ path: 'test', component: WorkingSpace }]),
+        { provide: FILE_SERVICE, useClass: BrowserFileService },
+      ],
     }).compileComponents();
     fixture = TestBed.createComponent(App);
     await fixture.whenStable();

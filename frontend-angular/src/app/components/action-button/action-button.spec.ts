@@ -7,6 +7,9 @@ describe('ActionButton', () => {
   let component: ActionButton;
   let fixture: ComponentFixture<ActionButton>;
   let buttonDataSignal: Signal<Button>;
+  const buttonTypeSignal = signal<'icon' | 'menu' | 'label' | 'primary' | 'ghost' | 'item-like'>(
+    'menu',
+  );
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -15,7 +18,10 @@ describe('ActionButton', () => {
 
     buttonDataSignal = signal<Button>(new Button('id', 'Libellé', 'Description', '+'));
     fixture = TestBed.createComponent(ActionButton, {
-      bindings: [inputBinding('data', buttonDataSignal)],
+      bindings: [
+        inputBinding('data', buttonDataSignal),
+        inputBinding('buttonType', buttonTypeSignal),
+      ],
     });
     component = fixture.componentInstance;
     await fixture.whenStable();

@@ -7,6 +7,7 @@ describe('Toolbar', () => {
   let component: Toolbar;
   let fixture: ComponentFixture<Toolbar>;
   let buttonsDataSignal: Signal<Array<Button>>;
+  const labelSignal = signal<string>('Menu des actions');
   const buttons: Array<Button> = [];
   buttons.push(new Button('id1', 'Action 1', 'Description 1', 'plus'));
   buttons.push(new Button('id2', 'Action 2', 'Description 2', 'plus'));
@@ -20,7 +21,7 @@ describe('Toolbar', () => {
     buttonsDataSignal = signal<Array<Button>>(buttons);
 
     fixture = TestBed.createComponent(Toolbar, {
-      bindings: [inputBinding('buttons', buttonsDataSignal)],
+      bindings: [inputBinding('buttons', buttonsDataSignal), inputBinding('label', labelSignal)],
     });
     component = fixture.componentInstance;
     await fixture.whenStable();
