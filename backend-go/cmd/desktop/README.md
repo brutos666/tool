@@ -13,10 +13,12 @@ wails3 dev
 wails3 build
 # Construction du paquet linux si on est sur une distribution Linux
 wails3 package
+
 # Construction du paquet Windows en utilisant docker
-task setup:docker
-wails3 build GOOS=windows
-wails3 package GOOS=window
+# Prérequis Linux pour packager Windows
+sudo apt install nsis
+# Packaging Windows
+wails3 package GOOS=windows
 
 ## Compilation rapide partie Go (embarque le front et le fichier SQL)
 go build -o wails-tool .
