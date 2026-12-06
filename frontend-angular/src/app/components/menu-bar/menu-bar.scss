@@ -1,11 +1,12 @@
 :host {
-  height: 4em;
+  min-height: 4em;
   list-style-type: none;
   display: flex;
   align-items: center;
   background-color: var(--color-bg-surface);
   padding-left: var(--global-padding);
-  gap:var(--global-gap)
+  gap:var(--global-gap);
+  flex-wrap: wrap;
 }
 .menu__file {
   flex-grow:1;

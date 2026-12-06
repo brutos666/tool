@@ -1,13 +1,14 @@
 :host {
   display: flex;
   flex-direction: column;
-  height: 100%;
   margin: var(--global-margin);
-  gap: var(--global-gap)
+  gap: var(--global-gap);
+  min-height: 0;
 }
 
 header {
-  min-height: 0;
+  display: flex;
+  flex-direction: column;
   font-size: var(--big-font-size);
   font-weight: bold;
 }

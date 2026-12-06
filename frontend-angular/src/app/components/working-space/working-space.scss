@@ -17,7 +17,8 @@
   grid-row: 2;
   grid-column: 1;
   width: var(--item-width);
-  height: calc(100% - 4px);
+  height: 100%;
+  display: flex;
   overflow: hidden;
 }
 .working-space__splitter {
@@ -31,6 +32,8 @@
   grid-column: 3;
   height: calc(100% - 4px);
   width: calc(100% - 4px);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 .working-space__empty-state {
