@@ -1,4 +1,13 @@
-import { Component, effect, inject, input, model, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  effect,
+  inject,
+  input,
+  model,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { TreeData } from '../../data/tree-data.js';
 import { NodeElement } from '../common/NodeElement.js';
@@ -27,7 +36,7 @@ import { ViewService } from '../../services/view-service.js';
     'aria-label': 'Arbre',
   },
 })
-export class Tree extends NodeElement implements OnInit {
+export class Tree extends NodeElement implements OnInit, AfterViewInit {
   treeNavigation = inject(TreeNavigation);
   itemService = inject(ItemService);
   private viewService = inject(ViewService);
@@ -53,6 +62,8 @@ export class Tree extends NodeElement implements OnInit {
       'node',
       this.onOpenClose.bind(this),
     );
+  }
+  ngAfterViewInit(): void {
     // Pour les TODO liste, on ouvre directement tous les arbres pour un niveau
     if (this.isRoot() && this.layoutData() === Layout.Todo) {
       this.onOpenClose();
