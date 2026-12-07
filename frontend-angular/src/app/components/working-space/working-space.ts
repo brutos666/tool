@@ -70,8 +70,14 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
   onPointerMove(event: PointerEvent) {
     const workingSpace = this.getElement();
     const navSpace = this.navSpaceRef.nativeElement;
-    const offset = workingSpace.getBoundingClientRect().left;
-    navSpace.style.width = `${event.clientX - offset}px`;
+    const layout = workingSpace.getAttribute('layout');
+    // Nav est à droite : largeur nav = largeur totale - position souris
+    // Nav est à gauche : largeur nav = position souris
+    const width =
+      layout === '2'
+        ? workingSpace.getBoundingClientRect().width - event.clientX
+        : event.clientX - workingSpace.getBoundingClientRect().left;
+    navSpace.style.width = `${width}px`;
   }
   onPointerUp() {
     const splitter = this.splitterRef.nativeElement;

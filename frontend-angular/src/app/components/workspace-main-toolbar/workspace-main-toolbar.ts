@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { AfterViewInit, Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
@@ -20,7 +20,7 @@ import { ItemData } from '../../data/item-data.js';
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
 })
-export class WorkspaceMainToolbar extends NodeElement implements OnInit {
+export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterViewInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
   private fileService = inject(FILE_SERVICE);
@@ -45,6 +45,57 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
 
   mainButtons: Array<Button> = [];
   mainLabel: string = 'Menu des commandes de la vue';
+  layoutButtons: Array<Button> = [
+    new Button(
+      'layout1',
+      'Menu en haut - Panneau latéral à gauche',
+      'Affiche le menu en haut et le panneau latéral à gauche',
+      'layout1',
+      this.displayLayout.bind(this, '1'),
+    ),
+    new Button(
+      'layout2',
+      'Menu en haut - Panneau latéral à droite',
+      'Affiche le menu en haut et le panneau latéral à droite',
+      'layout2',
+      this.displayLayout.bind(this, '2'),
+    ),
+    new Button(
+      'layout3',
+      'Menu en haut',
+      'Affiche le menu en haut et cache le panneau latéral',
+      'layout3',
+      this.displayLayout.bind(this, '3'),
+    ),
+    new Button(
+      'layout4',
+      'Menu en bas',
+      'Affiche le menu en bas et cache le panneau latéral',
+      'layout4',
+      this.displayLayout.bind(this, '4'),
+    ),
+    new Button(
+      'layout5',
+      'Panneau latéral à gauche',
+      'Cache le menu et affiche le panneau latéral à gauche',
+      'layout5',
+      this.displayLayout.bind(this, '5'),
+    ),
+    new Button(
+      'layout6',
+      'Panneau latéral à droite',
+      'Cache le menu et affiche le panneau latéral à droite',
+      'layout6',
+      this.displayLayout.bind(this, '6'),
+    ),
+    new Button(
+      'layout7',
+      'Plein écran',
+      'Cache le menu et le panneau latéral',
+      'layout7',
+      this.displayLayout.bind(this, '7'),
+    ),
+  ];
 
   ngOnInit(): void {
     this.mainButtons.push(
@@ -84,6 +135,11 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
       ),
     );
   }
+
+  ngAfterViewInit(): void {
+    this.displayLayout('1');
+  }
+
   loadCurrent() {
     this.itemService.loadCurrentItem();
   }
@@ -132,5 +188,18 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     if (!file) return;
 
     this.itemService.importCurrentItem(file);
+  }
+
+  displayLayout(layout: string) {
+    const workingSpace = this.getElement().closest('.working-space');
+    if (!workingSpace) {
+      return;
+    }
+    const oldLayout = workingSpace.getAttribute('layout');
+    if (oldLayout) {
+      this.getElement().querySelector(`#layout${oldLayout}`)?.setAttribute('aria-pressed', 'false');
+    }
+    workingSpace.setAttribute('layout', layout);
+    this.getElement().querySelector(`#layout${layout}`)?.setAttribute('aria-pressed', 'true');
   }
 }

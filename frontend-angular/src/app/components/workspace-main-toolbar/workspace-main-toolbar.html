@@ -2,6 +2,9 @@
   <select-option [options]="this.viewService.options" [(default)]="itemForm().display"
     [(selected)]="this.viewService.selected" label="Sélection de la visualisation"></select-option>
 </toolbar>
+<toolbar class="working-space__layout-toolbar" [buttons]="layoutButtons" [toolbarType]="'menu'"
+  label="Choix disposition">
+</toolbar>
 
 <action-dialog popover-directive [anchor]="anchor()" [(show)]="this.show" id="mainBarDialog" [doCallback]="action"
   title="Options pour l'export" [message]="message" [focusIndex]="3" [actionType]="'form'">
