@@ -14,6 +14,7 @@ import { Focusable } from '../../directives/focusable';
 @Component({
   imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable],
   selector: 'workspace-menu-bar',
+  styleUrl: './workspace-menu-bar.scss',
   templateUrl: './workspace-menu-bar.html',
 })
 export class WorkspaceMenuBar extends NodeElement implements OnInit {
