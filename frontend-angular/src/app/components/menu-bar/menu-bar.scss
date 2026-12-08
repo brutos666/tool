@@ -6,7 +6,7 @@
   background-color: var(--color-bg-surface);
   padding-left: var(--global-padding);
   gap:var(--global-gap);
-  flex-wrap: wrap;
+  border-radius: var(--border-radius);
 }
 .menu__file {
   flex-grow:1;

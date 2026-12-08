@@ -2,8 +2,8 @@
   @if (this.itemService.isModified() ) {
   <span class="dot"></span>
   }
-  <p>{{this.infosService.currentFileName()}}</p>
+  <p class="file__name">{{this.infosService.currentFileName()}}</p>
   @if (this.currentMustBeExport()) {
-  <p class="update">* {{this.lastModification()}}</p>
+  <p class="file__update">- Modifié {{this.lastModification()}}</p>
   }
 </div>
