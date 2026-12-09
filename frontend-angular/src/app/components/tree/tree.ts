@@ -18,6 +18,7 @@ import { ItemData } from '../../data/item-data.js';
 import { Layout, View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { ViewService } from '../../services/view-service.js';
+import { LayoutService } from '../../services/layout-service.js';
 
 @Component({
   imports: [NoFocusableButton, TreeContent],
@@ -39,6 +40,7 @@ import { ViewService } from '../../services/view-service.js';
 export class Tree extends NodeElement implements OnInit, AfterViewInit {
   treeNavigation = inject(TreeNavigation);
   itemService = inject(ItemService);
+  private layoutService = inject(LayoutService);
   private viewService = inject(ViewService);
 
   toggleIcon!: Button;
@@ -93,5 +95,6 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
     this.itemService.setCurrentItem(this.treeData());
     const display = this.treeData().getContent().getDisplay();
     this.viewService.setSelected(display.length ? display : (View.CheckList as string));
+    this.layoutService.hideNavigation();
   }
 }

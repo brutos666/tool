@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { Space } from '../space/space';
 import { SpaceHeader } from '../space/space-header';
@@ -29,6 +29,8 @@ import { FocusableButton } from '../action-button/focusable-button';
 export class WorkspaceNav {
   placeHolderService = inject(PlaceHolderService);
   private itemService = inject(ItemService);
+
+  showNav = signal<boolean>(true);
 
   rootItem = this.itemService.rootItem;
 

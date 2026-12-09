@@ -1,5 +1,8 @@
 <space>
-  <space-header>Navigation</space-header>
+  <space-header class="header">
+    <ng-content></ng-content>
+    Navigation
+  </space-header>
   <space-body>
     <tree-list display-place-holder-directive [overId]="this.placeHolderService.overId()"
       [position]="this.placeHolderService.position()" [dataList]="rootItem().getChildren()" [orientation]="'vertical'"

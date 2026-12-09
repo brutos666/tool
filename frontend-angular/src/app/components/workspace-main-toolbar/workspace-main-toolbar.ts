@@ -13,6 +13,7 @@ import { NodeElement } from '../common/NodeElement.js';
 import { PopOverContainer } from '../../directives/popover-container';
 import { TreeData } from '../../data/tree-data.js';
 import { ItemData } from '../../data/item-data.js';
+import { LayoutService } from '../../services/layout-service.js';
 
 @Component({
   imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer],
@@ -23,6 +24,7 @@ import { ItemData } from '../../data/item-data.js';
 export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterViewInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
+  private layoutService = inject(LayoutService);
   private fileService = inject(FILE_SERVICE);
   viewService = inject(ViewService);
 
@@ -135,9 +137,11 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
       ),
     );
   }
-
   ngAfterViewInit(): void {
-    this.displayLayout('1');
+    const currentLayout = this.layoutService.getLayout();
+    this.getElement()
+      .querySelector(`#layout${currentLayout}`)
+      ?.setAttribute('aria-pressed', 'true');
   }
 
   loadCurrent() {
@@ -199,7 +203,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
     if (oldLayout) {
       this.getElement().querySelector(`#layout${oldLayout}`)?.setAttribute('aria-pressed', 'false');
     }
-    workingSpace.setAttribute('layout', layout);
     this.getElement().querySelector(`#layout${layout}`)?.setAttribute('aria-pressed', 'true');
+    this.layoutService.setLayout(layout);
   }
 }

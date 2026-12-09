@@ -39,6 +39,7 @@ export class TextInput extends NodeElement implements AfterViewInit {
   label = input.required<string>();
   value = model<string>('');
   placeholder = input<string>('');
+  inputValue: string = '';
   empty = signal<boolean>(false);
 
   safeValue = computed(() => this.sanitizer.sanitize(SecurityContext.HTML, this.value()) || '');
@@ -64,18 +65,18 @@ export class TextInput extends NodeElement implements AfterViewInit {
   enter() {
     const input = this.input();
     this.inside = true;
-    input.nativeElement.innerText = input.nativeElement.innerHTML;
+    this.inputValue = input.nativeElement.innerHTML;
+    input.nativeElement.innerText = this.inputValue;
   }
   change() {
     const input = this.input();
-    const text = input.nativeElement.innerText.replace(/\s+/g, ' ').trim();
-    this.empty.set(text.length === 0);
+    this.inputValue = input.nativeElement.innerText.replace(/\s+/g, ' ').trim();
+    this.empty.set(this.inputValue.length === 0);
   }
   exit() {
     const input = this.input();
     this.inside = false;
-    const safeValue =
-      this.sanitizer.sanitize(SecurityContext.HTML, input.nativeElement.innerText) || '';
+    const safeValue = this.sanitizer.sanitize(SecurityContext.HTML, this.inputValue) || '';
     input.nativeElement.innerHTML = safeValue;
     this.value.set(input.nativeElement.innerHTML);
   }
