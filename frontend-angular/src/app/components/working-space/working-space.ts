@@ -1,5 +1,7 @@
 import {
+  afterRenderEffect,
   Component,
+  computed,
   effect,
   ElementRef,
   inject,
@@ -65,6 +67,35 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
   layoutService = inject(LayoutService);
   private itemService = inject(ItemService);
 
+  navWidth: number | undefined = undefined;
+
+  orderedZones = computed(() => {
+    const popupNavigation = this.layoutService.isPopupNavigation();
+    if (popupNavigation) {
+      return ['menu', 'popupNav', 'main'];
+    }
+    const layout = this.layoutService.getLayout();
+    switch (layout) {
+      case '1':
+        return ['menu', 'nav', 'splitter', 'main'];
+      case '2':
+        return ['menu', 'main', 'splitter', 'nav'];
+      case '3':
+        return ['menu', 'main'];
+      case '4':
+        return ['main', 'menu'];
+      case '5':
+        return ['nav', 'splitter', 'main'];
+      case '6':
+        return ['main', 'splitter', 'nav'];
+      case '7':
+        return ['main'];
+      default:
+        break;
+    }
+    return [];
+  });
+
   minSpaceWidth = signal<number>(900);
 
   buttonHideNav = new Button(
@@ -120,14 +151,13 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
   onPointerMove(event: PointerEvent) {
     const workingSpace = this.getElement();
     const navSpace = this.navSpaceRef.nativeElement;
-    const layout = workingSpace.getAttribute('layout');
+    const layout = this.layoutService.getLayout();
     // Nav est à droite : largeur nav = largeur totale - position souris
     // Nav est à gauche : largeur nav = position souris
-    const width =
-      layout === '2'
-        ? workingSpace.getBoundingClientRect().width - event.clientX
-        : event.clientX - workingSpace.getBoundingClientRect().left;
-    navSpace.style.width = `${width}px`;
+    this.navWidth = ['2', '6'].includes(layout)
+      ? workingSpace.getBoundingClientRect().width - event.clientX
+      : event.clientX - workingSpace.getBoundingClientRect().left;
+    navSpace.style.width = `${this.navWidth}px`;
   }
   onPointerUp() {
     const splitter = this.splitterRef.nativeElement;

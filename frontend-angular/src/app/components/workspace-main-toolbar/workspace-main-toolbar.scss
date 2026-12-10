@@ -9,6 +9,7 @@
   background-color: var(--color-bg-surface);
   border-radius: var(--border-radius);
 }
-[layout="navHide"] :host .working-space__layout-toolbar {
+[layout="navHide"] :host .working-space__layout-toolbar,
+[layout="navFront"] :host .working-space__layout-toolbar {
   display:none;
 }

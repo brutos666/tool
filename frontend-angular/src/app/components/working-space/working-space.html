@@ -1,23 +1,35 @@
+@for (zone of orderedZones(); track $index) {
+@switch (zone) {
+@case ('menu') {
 <div class="working-space__menu">
   <button focusable class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu"
     [tooltip]="buttonShowNav.description"></button>
   <workspace-menu-bar></workspace-menu-bar>
 </div>
-
-@if (this.layoutService.isPopupNavigation()) {
-@let popupOpen = this.layoutService.isPanelNavigationOpen();
-<aside #navSpace class="working-space__aside" [class.working-space__nav--open]="popupOpen" aria-current="true">
+}
+@case ('nav') {
+@if (navWidth) {
+<aside #navSpace class="working-space__aside" aria-current="true" [style.width.px]="navWidth">
+  <workspace-nav></workspace-nav>
+</aside>
+} @else {
+<aside #navSpace class="working-space__aside" aria-current="true"><workspace-nav></workspace-nav>
+</aside>
+}
+}
+@case ('popupNav') {
+<aside #navSpace class="working-space__aside"
+  [class.working-space__nav--open]="this.layoutService.isPanelNavigationOpen()" aria-current="true">
   <workspace-nav>
     <button focusable class="working-space__hide-nav" [data]="buttonHideNav" buttonType="menu"
       [tooltip]="buttonHideNav.description"></button>
   </workspace-nav>
 </aside>
-} @else {
-<aside #navSpace class="working-space__aside" aria-current="true"><workspace-nav></workspace-nav></aside>
 }
-
+@case ('splitter') {
 <div #splitter class="working-space__splitter" (pointerdown)="onPointerDown($event)">&nbsp;</div>
-
+}
+@case ('main') {
 <main #mainSpace class="working-space__main">
   @let currentTreeData = currentItem();
   @if (currentTreeData) {
@@ -31,5 +43,8 @@
   <p class="working-space__empty-state" [innerHTML]="emptyStateMain"></p>
   }
 </main>
+}
+}
+}
 
 <notification-center arrow-navigation-directive [navOrientation]="'vertical'"></notification-center>
