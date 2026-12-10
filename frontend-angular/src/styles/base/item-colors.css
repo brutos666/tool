@@ -1,7 +1,6 @@
 /** Couleur des post it **/
 .item--color {
   --color-post-it: var(--color-classic);
-  --darker-post-it-color: oklch(from var(--color-post-it) l c h / calc(c + 0.2));
 }
 .story--color {
   --color-post-it: var(--color-story);
@@ -26,7 +25,6 @@
   --status-color: var(--color-deleted);
 }
 .item--post-it {
-  --status-color: var(--color-text-on-post-it);
   --darker-post-it-color: oklch(from var(--color-post-it) calc(l + 0) calc(c + 0.45) calc(h + 0));
 }
 

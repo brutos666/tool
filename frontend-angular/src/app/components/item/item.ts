@@ -43,10 +43,6 @@ export class Item extends NodeElement {
 
   crudModeData = computed(() => this.itemData().getCRUDMode());
 
-  @ViewChild('done') doneComponent!: TextInput;
-  @ViewChild('title') titleComponent!: TextInput;
-  @ViewChild('text') textComponent!: TextInput;
-
   addIntoAction = new Button(
     `addInto${this.itemId}`,
     'Ajouter',
@@ -111,14 +107,8 @@ export class Item extends NodeElement {
     this.itemService.undoToDelete(treeData);
   }
 
-  isPostIt(layout: Layout) {
-    return [Layout.Story, Layout.Rules, Layout.Sample, Layout.Question].includes(layout);
-  }
   hasDone(layout: Layout) {
-    return this.isPostIt(layout) || [Layout.Todo].includes(layout);
-  }
-  hasText(layout: Layout) {
-    return this.isPostIt(layout);
+    return [Layout.Todo].includes(layout);
   }
   hasFooterToolbar(layout: Layout) {
     return layout === Layout.Title || layout === Layout.Todo;
@@ -126,12 +116,6 @@ export class Item extends NodeElement {
   getRights(layout: Layout): Right[] {
     if (this.title()) {
       return [Right.update];
-    }
-    if (this.isPostIt(layout)) {
-      if (layout === Layout.Story) {
-        return [Right.update];
-      }
-      return [Right.update, Right.delete];
     }
     return [Right.create, Right.update, Right.delete];
   }
@@ -156,9 +140,6 @@ export class Item extends NodeElement {
     }
   }
   getClassForLayout(layout: Layout) {
-    if (this.isPostIt(layout)) {
-      return 'item--post-it';
-    }
     switch (layout) {
       case Layout.Todo:
         return 'item--todo';

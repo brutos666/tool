@@ -1,0 +1,121 @@
+:host {
+  padding: var(--global-padding);
+  position: relative;
+}
+.item__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.checkbox__label {
+  display: none;
+}
+.item__title {
+  flex: 1;
+}
+.item__text {
+  align-self: stretch;
+  flex: 1;
+}
+.item__title,
+.item__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.item.item--status-orphan,
+.item.item--status-next-not-found,
+.item.item--status-total-orphan,
+.item.item--status-loop {
+  border: var(--color-error) solid 1px;
+}
+
+.item.item--crud-created .item__header::before,
+.item.item--crud-updated .item__header::before,
+.item.item--crud-deleted .item__header::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--status-color);
+  border: 2px solid var(--color-text-on-post-it);
+  margin: var(--small-margin);
+}
+
+.item--post-it {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  resize: both;
+  min-height: var(--post-it-height);
+}
+
+/* Aspect général */
+.item--post-it {
+  background-color: var(--color-post-it);
+  color: var(--color-text-on-post-it);
+  box-shadow:-7px 7px 6px var(--color-box-shadow), 8px 10px 8px var(--color-box-shadow);
+}
+
+.item--post-it .item__header {
+  background-color: oklch(from var(--color-post-it) calc(l * 0.5) c h / 0.2);
+}
+
+/* Positionnement */
+.item--post-it {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Redimensionnement */
+/*
+.item--post-it {
+  container-type: inline-size;
+}
+
+.item--post-it .item__checkbox .checkbox__input {
+  --checkbox-width: clamp(0.5rem, 8cqi, 2rem);
+}
+
+.item--post-it .item__checkbox .checkbox__input {
+  margin: min(0.5cqi, 1rem) min(3cqi, 1rem) min(3cqi, 2rem) min(3cqi, 1rem);
+}
+
+.item--post-it .item__title,
+.item--post-it .item__text {
+  font-size: clamp(0.6rem, 8cqi, 2rem);
+  line-height: clamp(0.7rem, 10cqi, 2.2rem);
+  margin: min(0.5cqi, 1rem) min(3cqi, 1rem) min(3cqi, 2rem) min(3cqi, 1rem);
+}
+
+.item.item--post-it.item--crud-created .item::before,
+.item.item--post-it.item--crud-updated .item::before {
+  font-size: clamp(0.4rem, 12cqi, 2rem);
+  line-height: clamp(0.4rem, 15cqi, 2rem);
+}
+*/
+/** faire disparaître des éléments lorsque le post it devient petit **/
+/*
+@container (inline-size < 7cqi) {
+  .item.item--post-it .item__checkbox .checkbox__input {
+    display: none;
+  }
+}
+
+@container (inline-size < 6cqi) {
+  .item.item--post-it .item__title {
+    white-space: pre-wrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-weight: 500;
+  }
+
+  .item.item--post-it .item__text {
+    display: none;
+  }
+}
+  */

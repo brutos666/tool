@@ -33,13 +33,4 @@
       }
     </toolbar>
   </header>
-  @if (this.hasText(layout)) {
-  <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
-    [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"
-    [placeholder]="'Saisir le détail'">
-  </text-input>
-  }
-  @if (this.hasFooterToolbar(layout)) {
-  <footer class="item__footer"></footer>
-  }
 </article>

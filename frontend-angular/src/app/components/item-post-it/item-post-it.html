@@ -1,0 +1,18 @@
+<article
+  class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
+  <header class="item__header">
+    <check-box #done [id]="itemForm().id + '-done'" label="Effectué/non effectué" [checked]="itemForm().done()"
+      (checkedChange)="itemForm().done.set($event)" [indeterminate]="itemForm().indeterminate()"
+      (indeterminateChange)="itemForm().indeterminate.set($event)" [disabled]="itemForm().deleted()">
+    </check-box>
+    <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
+      [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
+      [placeholder]="'Saisir le titre'">
+    </text-input>
+  </header>
+  <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
+    [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"
+    [placeholder]="'Saisir le détail'">
+  </text-input>
+</article>
+<footer class="item__footer"></footer>
