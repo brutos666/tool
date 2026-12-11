@@ -62,6 +62,8 @@ export class InfoTooltip implements OnDestroy, OnInit {
     this.element.addEventListener('mouseleave', this.onLeaveElement);
   }
   ngOnDestroy(): void {
+    clearTimeout(this.timerId);
+    clearTimeout(this.timerHideId);
     this.hideTooltip();
     this.element.removeEventListener('focus', this.onEnterOnElement);
     this.element.removeEventListener('blur', this.onLeaveElement);
@@ -94,16 +96,15 @@ export class InfoTooltip implements OnDestroy, OnInit {
     this.tooltipEl = this.ref.location.nativeElement;
 
     this.appRef.attachView(this.ref.hostView);
-    this.element.classList.add('relative-position');
-    this.element.appendChild(this.ref.location.nativeElement);
+    document.body.appendChild(this.ref.location.nativeElement);
     this.ref.changeDetectorRef.detectChanges();
 
     this.place();
+    this.tooltipEl?.classList.add('tooltip--show');
   }
 
   private hideTooltip() {
     if (!this.ref) return;
-    this.element.classList.remove('relative-position');
 
     if (this.tooltipEl) {
       this.tooltipEl = undefined;
@@ -124,6 +125,9 @@ export class InfoTooltip implements OnDestroy, OnInit {
     const parentRect = this.element.getBoundingClientRect();
     this.tooltipEl.style.width = `${parentRect.width}px`;
     this.tooltipEl.style.height = `${parentRect.height}px`;
+    this.tooltipEl.style.top = `${parentRect.top}px`;
+    this.tooltipEl.style.left = `${parentRect.left}px`;
+    this.tooltipEl.style.position = 'fixed';
 
     const tip = this.tooltipEl.querySelector('.tip') as HTMLElement;
     this.tooltipEl.classList.remove(
@@ -140,6 +144,5 @@ export class InfoTooltip implements OnDestroy, OnInit {
     if (positionH) {
       this.tooltipEl.classList.add(`position-${positionH}`);
     }
-    this.tooltipEl.classList.add('tooltip--show');
   }
 }

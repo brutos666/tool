@@ -3,6 +3,7 @@
   --arrow-size: 20px;
   position: fixed;
   z-index: 9999;
+  pointer-events: none;
 }
 .halo {
   position: absolute;
@@ -51,18 +52,6 @@
 
 .arrow, .line {
   background: var(--color-text);
-}
-.halo,
-.tip,
-.arrow,
-.line,
-.text,
-:host.tooltip--show .halo,
-:host.tooltip--show .tip,
-:host.tooltip--show .arrow,
-:host.tooltip--show .line,
-:host.tooltip--show .text {
-  pointer-events: none;
 }
 
 .text {

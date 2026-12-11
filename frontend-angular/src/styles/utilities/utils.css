@@ -28,10 +28,6 @@
   display: none !important;
 }
 
-.relative-position {
-  position: relative;
-}
-
 .popup {
   background: var(--color-bg-elevated);
   border: solid 1px var(--color-primary);
