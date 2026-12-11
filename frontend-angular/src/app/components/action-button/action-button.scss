@@ -71,6 +71,9 @@
   background-color: var(--color-primary-hover);
 }
 
+:host > * {
+  pointer-events: none;
+}
 :host.rotate90 icon {
   transform: rotate(90deg);
 }
