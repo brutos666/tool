@@ -117,6 +117,9 @@ export class Item extends NodeElement {
     if (this.title()) {
       return [Right.update];
     }
+    if (layout === Layout.Story) {
+      return [Right.update, Right.delete];
+    }
     return [Right.create, Right.update, Right.delete];
   }
 

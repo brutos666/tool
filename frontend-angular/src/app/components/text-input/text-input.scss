@@ -3,7 +3,6 @@
 }
 :host.empty .input[contenteditable][data-placeholder]::before {
   content: attr(data-placeholder);
-  position: absolute;
-  color: #888;
+  opacity: 0.4;
   pointer-events: none;
 }

@@ -1,14 +1,34 @@
 <article
   class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
   <header class="item__header">
-    <check-box #done [id]="itemForm().id + '-done'" label="Effectué/non effectué" [checked]="itemForm().done()"
-      (checkedChange)="itemForm().done.set($event)" [indeterminate]="itemForm().indeterminate()"
-      (indeterminateChange)="itemForm().indeterminate.set($event)" [disabled]="itemForm().deleted()">
+    <check-box class="item__checkbox" #done [id]="itemForm().id + '-done'" label="Effectué/non effectué"
+      [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
+      [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
+      [disabled]="itemForm().deleted()">
     </check-box>
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
       [placeholder]="'Saisir le titre'">
     </text-input>
+    <toolbar class="item__toolbar" [buttons]="[]" aria-controls="itemArticle" class="item__toolbar"
+      label="Barre d'outils de la tâche">
+      @if (showAddUnder()) {
+      <button focusable class="item__button-add" [data]="addUnderAction" [buttonType]="'icon'"
+        [tooltip]="addUnderAction.description"
+        (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
+        (mouseleave)="placeHolderService.removePlaceHolder()"
+        (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
+        (blur)="placeHolderService.removePlaceHolder()">
+      </button>
+      }
+      @if (showDelete()) {
+      <button focusable [data]="deleteAction" [buttonType]="'icon'" [tooltip]="deleteAction.description"></button>
+      }
+      @if (showUndoDelete()) {
+      <button focusable [data]="undoToDeleteAction" [buttonType]="'icon'"
+        [tooltip]="undoToDeleteAction.description"></button>
+      }
+    </toolbar>
   </header>
   <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
     [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"

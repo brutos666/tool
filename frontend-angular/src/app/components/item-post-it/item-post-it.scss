@@ -1,7 +1,3 @@
-:host {
-  padding: var(--global-padding);
-  position: relative;
-}
 .item__header {
   display: flex;
   flex-direction: row;
@@ -70,16 +66,13 @@
 }
 
 /* Redimensionnement */
-/*
 .item--post-it {
   container-type: inline-size;
-}
-
-.item--post-it .item__checkbox .checkbox__input {
+  --icon-size: clamp(0.5rem, 10cqi, 2rem);
   --checkbox-width: clamp(0.5rem, 8cqi, 2rem);
 }
 
-.item--post-it .item__checkbox .checkbox__input {
+.item--post-it .item__checkbox {
   margin: min(0.5cqi, 1rem) min(3cqi, 1rem) min(3cqi, 2rem) min(3cqi, 1rem);
 }
 
@@ -95,16 +88,17 @@
   font-size: clamp(0.4rem, 12cqi, 2rem);
   line-height: clamp(0.4rem, 15cqi, 2rem);
 }
-*/
 /** faire disparaître des éléments lorsque le post it devient petit **/
-/*
-@container (inline-size < 7cqi) {
-  .item.item--post-it .item__checkbox .checkbox__input {
+@container (inline-size < 8cqi) {
+  .item.item--post-it .item__checkbox {
     display: none;
+  }
+  .item.item--post-it .item__button-add {
+      display: none;
   }
 }
 
-@container (inline-size < 6cqi) {
+@container (inline-size < 7cqi) {
   .item.item--post-it .item__title {
     white-space: pre-wrap;
     word-break: normal;
@@ -114,8 +108,7 @@
     font-weight: 500;
   }
 
-  .item.item--post-it .item__text {
+  .item--post-it .item__text {
     display: none;
   }
 }
-  */

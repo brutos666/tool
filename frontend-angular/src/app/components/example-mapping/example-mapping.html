@@ -1,0 +1,48 @@
+<table display-place-holder-directive [overId]="this.placeHolderService.overId()"
+  [position]="this.placeHolderService.position()" class="sample-mapping__table" role="table"
+  [style.--number-of-columns]="treeData().getChildren().length + 1">
+  <thead>
+    <tr class="sample-mapping__row">
+      <th [attr.colspan]="treeData().getChildren().length + 1">
+        <div class="sample-mapping__story-item">
+          <cell class="sample-mapping__story-cell">
+            <item-post-it class="sample-mapping__story-post-it" [treeData]="treeData()"
+              [layoutData]="storyLayout"></item-post-it>
+          </cell>
+        </div>
+      </th>
+      <th class="sample-mapping__spacer"></th>
+      <th class="sample-mapping__story-type"><span class="sample-mapping--type">Story</span></th>
+    </tr>
+    <tr id="spaceRules" class="sample-mapping__row" aria-orientation="horizontal">
+      @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+      <th class="sample-mapping__rule">
+        <div class="sample-mapping__rule-item" aria-orientation="horizontal">
+          <cell [attr.over-id]=child.getTreeItemId()>
+            <item-post-it class="sample-mapping__rule-post-it" [treeData]="child"
+              [layoutData]="ruleLayout"></item-post-it>
+          </cell>
+        </div>
+      </th>
+      }
+      <th class="sample-mapping__add-rule">
+        <button focusable [data]="addRuleButton" [buttonType]="'item-like'"
+          [tooltip]="addRuleButton.description"></button>
+      </th>
+      <th class="sample-mapping__spacer"></th>
+      <th class="sample-mapping__rules-type"><span class="sample-mapping--type">Rules</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr id="spaceSamples" class="sample-mapping__row">
+      @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+      <td class="sample-mapping__samples">
+        <samples [treeData]="child"></samples>
+      </td>
+      }
+      <td class="sample-mapping__samples-empty sample-mapping__samples"></td>
+      <td class="sample-mapping__spacer"></td>
+      <td class="sample-mapping__samples-type"><span class="sample-mapping--type">Samples / Questions</span></td>
+    </tr>
+  </tbody>
+</table>

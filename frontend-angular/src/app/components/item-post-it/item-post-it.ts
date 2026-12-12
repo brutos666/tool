@@ -3,14 +3,14 @@ import { Item } from '../item/item.js';
 import { CheckBox } from '../check-box/check-box';
 import { TextInput } from '../text-input/text-input';
 import { Layout } from '../common/Types.js';
-import { EnterTabNavigation } from '../../directives/enter-tab-navigation.js';
+import { Toolbar } from '../toolbar/toolbar';
+import { FocusableButton } from '../action-button/focusable-button';
 
 @Component({
-  imports: [CheckBox, TextInput],
+  imports: [CheckBox, TextInput, Toolbar, FocusableButton],
   selector: 'item-post-it',
   styleUrl: './item-post-it.scss',
   templateUrl: './item-post-it.html',
-  hostDirectives: [EnterTabNavigation],
 })
 export class ItemPostIt extends Item {
   /**
