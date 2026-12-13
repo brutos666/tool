@@ -1,11 +1,8 @@
 import {
-  afterRenderEffect,
   Component,
   computed,
-  effect,
   ElementRef,
   inject,
-  model,
   OnDestroy,
   signal,
   ViewChild,
@@ -67,11 +64,15 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
 
   navWidth: number | undefined = undefined;
 
+  navHidden = computed(() => ['3', '4', '7'].includes(this.layoutService.getLayout()));
+  menuHidden = computed(() => ['5', '6', '7'].includes(this.layoutService.getLayout()));
+
   orderedZones = computed(() => {
     const popupNavigation = this.layoutService.isPopupNavigation();
     if (popupNavigation) {
-      return ['menu', 'popupNav', 'main'];
+      return ['menu', 'nav', 'main'];
     }
+    // Pour des raisons de performance, tous les espaces sont conservés. Ils seront juste déplacés ici et rendus non visibles par l'ajout de la classe hidden
     const layout = this.layoutService.getLayout();
     switch (layout) {
       case '1':
@@ -79,15 +80,15 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
       case '2':
         return ['menu', 'main', 'splitter', 'nav'];
       case '3':
-        return ['menu', 'main'];
+        return ['menu', 'main', /** non visible */ 'nav'];
       case '4':
-        return ['main', 'menu'];
+        return ['main', 'menu', /** non visible */ 'nav'];
       case '5':
-        return ['nav', 'splitter', 'main'];
+        return ['nav', 'splitter', 'main', /** non visible */ 'menu'];
       case '6':
-        return ['main', 'splitter', 'nav'];
+        return ['main', 'splitter', 'nav', /** non visible */ 'menu'];
       case '7':
-        return ['main'];
+        return ['main', /** non visible */ 'nav', 'menu'];
       default:
         break;
     }

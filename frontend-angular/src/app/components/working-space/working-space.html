@@ -1,28 +1,21 @@
-@for (zone of orderedZones(); track $index) {
+@for (zone of orderedZones(); track zone) {
 @switch (zone) {
 @case ('menu') {
-<div class="working-space__menu">
+<div class="working-space__menu" [class.hidden]="menuHidden()">
   <button focusable class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu"
     [tooltip]="buttonShowNav.description"></button>
   <workspace-menu-bar></workspace-menu-bar>
 </div>
 }
 @case ('nav') {
-@if (navWidth) {
-<aside #navSpace class="working-space__aside" aria-current="true" [style.width.px]="navWidth">
-  <workspace-nav></workspace-nav>
-</aside>
-} @else {
-<aside #navSpace class="working-space__aside" aria-current="true"><workspace-nav></workspace-nav>
-</aside>
-}
-}
-@case ('popupNav') {
 <aside #navSpace class="working-space__aside"
-  [class.working-space__nav--open]="this.layoutService.isPanelNavigationOpen()" aria-current="true">
+  [class.working-space__nav--open]="this.layoutService.isPopupNavigation() && this.layoutService.isPanelNavigationOpen()"
+  aria-current="true" [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth">
   <workspace-nav>
+    @if (this.layoutService.isPopupNavigation()) {
     <button focusable class="working-space__hide-nav" [data]="buttonHideNav" buttonType="menu"
       [tooltip]="buttonHideNav.description"></button>
+    }
   </workspace-nav>
 </aside>
 }
