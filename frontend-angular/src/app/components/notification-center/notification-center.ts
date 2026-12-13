@@ -20,8 +20,10 @@ import { ShowPopupButton } from '../../directives/show-popup-button';
   selector: 'notification-center',
   styleUrl: './notification-center.scss',
   templateUrl: './notification-center.html',
+  hostDirectives: [ArrowNavigation],
   host: {
     'aria-label': 'Centre de notification',
+    'aria-orientation': 'vertical',
   },
 })
 export class NotificationCenter {

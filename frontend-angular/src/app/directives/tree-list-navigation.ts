@@ -13,18 +13,15 @@ import { WithPositionedTooltip } from '../components/common/WithPositionedToolti
     { provide: Navigate, useExisting: TreeListNavigation },
     { provide: WithPositionedTooltip, useExisting: TreeListNavigation },
   ],
-  host: {
-    '[attr.aria-orientation]': 'navOrientation()',
-  },
 })
 export class TreeListNavigation extends MoveNavigation {
   override name = 'TreeListNavigation';
 
-  navOrientation = input<'horizontal' | 'vertical'>('vertical');
   override helpMessage = computed(() => {
     if (this.navEnabled()) {
-      this.tooltipPosition = this.navOrientation() === 'horizontal' ? 'right' : 'bottom';
-      return this.navOrientation() === 'horizontal'
+      const orientation = this.getOrientation();
+      this.tooltipPosition = orientation === 'horizontal' ? 'right' : 'bottom';
+      return orientation === 'horizontal'
         ? Help.TREE_LIST_NAVIGATION_HORIZONTAL
         : Help.TREE_LIST_NAVIGATION_VERTICAL;
     }
@@ -40,7 +37,7 @@ export class TreeListNavigation extends MoveNavigation {
 
   override interceptKeys() {
     const keys = [...super.interceptKeys()];
-    const orientation = this.navOrientation();
+    const orientation = this.getOrientation();
     if (orientation === 'vertical') {
       keys.push('ArrowUp');
       keys.push('ArrowDown');

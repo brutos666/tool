@@ -16,7 +16,7 @@ export class Focusable implements Navigable {
   protected mustGiveFocus: boolean = false;
   protected containFocus: boolean = false;
 
-  private element = inject(ElementRef).nativeElement;
+  protected element = inject(ElementRef).nativeElement;
 
   // Remonte les parents jusqu'au parent répondant au provider ManualNavigation
   private parentNav = inject(Navigate, { skipSelf: true, optional: true });

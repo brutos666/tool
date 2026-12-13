@@ -13,7 +13,7 @@ import { Help } from '../common/HelpMessage.js';
   selector: 'tree-list',
   styleUrl: './tree-list.scss',
   templateUrl: './tree-list.html',
-  hostDirectives: [{ directive: TreeListNavigation, inputs: ['navOrientation: orientation'] }],
+  hostDirectives: [TreeListNavigation],
   host: {
     '[attr.aria-orientation]': 'orientation()',
     role: 'group',

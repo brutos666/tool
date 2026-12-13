@@ -17,6 +17,14 @@ import { WithPositionedTooltip } from '../components/common/WithPositionedToolti
   },
 })
 export class MoveNavigation extends KeyboardNavigation {
+  getOrientation(): 'horizontal' | 'vertical' {
+    const elementWithOrientation = this.getElement().closest('[aria-orientation]');
+    if (!elementWithOrientation) {
+      return 'horizontal';
+    }
+    return elementWithOrientation.getAttribute('aria-orientation') as 'horizontal' | 'vertical';
+  }
+
   override onMouseDown(event: MouseEvent) {
     // Ignorer les clicks sur des boutons pour la sélections
     if (this.selectable() && !(event.target as Element).closest('button')) {

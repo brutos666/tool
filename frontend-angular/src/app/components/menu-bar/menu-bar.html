@@ -4,10 +4,10 @@
     [data]="burgerItemData" [buttonType]="'menu'" [tooltip]="burgerItemData.description"></button>
 </li>
 <menu-content popover-directive [(show)]="menuOpened" [anchor]="this.openButton()?.nativeElement" #menu id="menuContent"
-  class="menu__content" [navOrientation]="'vertical'" [menuItems]="menuItems()" [label]="label()">
+  class="menu__content" aria-orientation="vertical" [menuItems]="menuItems()" [label]="label()">
 </menu-content>
 } @else {
-<menu-content #menu class="menu__content" [navOrientation]="'horizontal'" [menuItems]="menuItems()" [label]="label()">
+<menu-content #menu class="menu__content" aria-orientation="horizontal" [menuItems]="menuItems()" [label]="label()">
 </menu-content>
 }
 <file-infos class="menu__file"></file-infos>

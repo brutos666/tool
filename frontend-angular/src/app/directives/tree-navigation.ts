@@ -17,7 +17,6 @@ import {
 })
 export class TreeNavigation extends MoveNavigation {
   override name = 'TreeNavigation';
-  navOrientation = input<'horizontal' | 'vertical'>('vertical');
   openState = signal<boolean>(false);
   override helpMessage = computed(
     () => (this.navigateInRoot() && this.navEnabled() && Help.TREE_NAVIGATION) || '',
@@ -59,7 +58,7 @@ export class TreeNavigation extends MoveNavigation {
 
   override interceptKeys() {
     const keys = [...super.interceptKeys(), 'ArrowLeft', 'ArrowRight'];
-    const orientation = this.navOrientation();
+    const orientation = this.getOrientation();
     if (orientation === 'vertical') {
       keys.push('ArrowUp');
       keys.push('ArrowDown');

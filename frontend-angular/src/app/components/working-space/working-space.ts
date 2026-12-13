@@ -14,7 +14,6 @@ import { ItemService } from '../../services/item-service.js';
 import { RootNavigation } from '../../directives/root-navigation.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { NotificationCenter } from '../notification-center/notification-center';
-import { ArrowNavigation } from '../../directives/arrow-navigation';
 import { Help } from '../common/HelpMessage.js';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { WorkspaceMenuBar } from '../workspace-menu-bar/workspace-menu-bar';
@@ -31,7 +30,6 @@ import { EnoughSpace } from '../../directives/enough-space';
 @Component({
   imports: [
     NotificationCenter,
-    ArrowNavigation,
     WorkspaceMenuBar,
     WorkspaceMainToolbar,
     WorkspaceNav,

@@ -60,13 +60,11 @@ export class DisplayPlaceHolder implements OnDestroy {
       return;
     }
     this.overElement = overElement;
-    const withOrientation = this.overElement.closest('[aria-orientation]');
-    const orientation = withOrientation?.getAttribute('aria-orientation') || 'vertical';
 
     this.ref = createComponent(PlaceHolder, { environmentInjector: this.envInjector });
     this.ref.setInput('overId', overId);
     this.ref.setInput('position', position);
-    this.ref.setInput('direction', orientation === 'vertical' ? 'column' : 'row');
+    this.ref.setInput('direction', this.getOrientation() === 'vertical' ? 'column' : 'row');
 
     this.appRef.attachView(this.ref.hostView);
     if (position === 'before') {
@@ -85,5 +83,13 @@ export class DisplayPlaceHolder implements OnDestroy {
     this.appRef.detachView(this.ref.hostView);
     this.ref.destroy();
     this.ref = null;
+  }
+
+  private getOrientation(): 'horizontal' | 'vertical' {
+    const elementWithOrientation = this.overElement.closest('[aria-orientation]');
+    if (!elementWithOrientation) {
+      return 'horizontal';
+    }
+    return elementWithOrientation.getAttribute('aria-orientation') as 'horizontal' | 'vertical';
   }
 }
