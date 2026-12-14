@@ -33,7 +33,7 @@ import { TooltipService } from '../services/tooltip-service.js';
   host: {
     '[attr.index-focus]': 'getFocusIndex()',
     '[attr.tooltip]': 'helpMessage()',
-    '(mousedown)': 'onMouseDown($event)',
+    '(click)': 'onClick($event)',
   },
 })
 export class ManualNavigation
@@ -152,7 +152,7 @@ export class ManualNavigation
     });
   }
 
-  onMouseDown(event: MouseEvent) {
+  onClick(event: MouseEvent) {
     if (!event.target || !(event.target instanceof Element)) {
       return;
     }
@@ -164,11 +164,16 @@ export class ManualNavigation
     const index = this.getNavigableIndex(event.target);
     if (index > -1) {
       this.changeCurrentIndex(index);
-    } else {
-      this.giveFocusIndex(this.getNavigableWithElement(event.target));
-      event.preventDefault();
+      return;
     }
+    let navigableIndex = this.getNavigableWithElement(event.target);
+    if (navigableIndex === -1) {
+      // Recherche du plus proche
+      navigableIndex = this.getNavigableNearElement(event.target);
+    }
+    this.giveFocusIndex(navigableIndex);
   }
+
   private getNavigableIndex(element: Element): number {
     return this.navigables.findIndex(
       (navigable) => navigable.getElement().contains(element) || navigable.getElement() === element,
@@ -178,6 +183,30 @@ export class ManualNavigation
     return this.navigables.findIndex((navigable) =>
       element.contains(navigable.getElement() || navigable.getElement() === element),
     );
+  }
+  private getNavigableNearElement(element: Element): number {
+    let prev = element.previousElementSibling;
+    while (prev) {
+      const index = this.getNavigableWithElement(prev);
+      if (index !== -1) {
+        return index;
+      }
+      prev = prev.previousElementSibling;
+    }
+    let next = element.nextElementSibling;
+    while (next) {
+      const index = this.getNavigableWithElement(next);
+      if (index !== -1) {
+        return index;
+      }
+      next = next.nextElementSibling;
+    }
+    // Rechercher pour le parent
+    const parent = element.parentElement;
+    if (parent) {
+      return this.getNavigableNearElement(parent);
+    }
+    return -1;
   }
 
   /** Modifie l'élément courant, le rend accessible via la touche Tab et lui donne le focus */

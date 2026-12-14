@@ -25,12 +25,12 @@ export class MoveNavigation extends KeyboardNavigation {
     return elementWithOrientation.getAttribute('aria-orientation') as 'horizontal' | 'vertical';
   }
 
-  override onMouseDown(event: MouseEvent) {
+  override onClick(event: MouseEvent) {
     // Ignorer les clicks sur des boutons pour la sélections
     if (this.selectable() && !(event.target as Element).closest('button')) {
       this.selected.set(true);
     }
-    super.onMouseDown(event);
+    super.onClick(event);
   }
 
   override interceptKeys(): String[] {

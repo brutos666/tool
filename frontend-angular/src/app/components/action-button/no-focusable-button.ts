@@ -24,4 +24,12 @@ export class NoFocusableButton extends ActionButton {
       event.preventDefault();
     }
   }
+
+  override onClick(event: MouseEvent): void {
+    super.onClick(event);
+    if (this.buttonType() === 'icon') {
+      // Certains boutons ne doivent pas faire perdre le focus courant car ils peuvent agir sur l'élément qui a le focus.
+      event.preventDefault();
+    }
+  }
 }
