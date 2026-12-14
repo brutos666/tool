@@ -1,4 +1,4 @@
-<table display-place-holder-directive [overId]="this.placeHolderService.overId()"
+<table display-place-holder-directive [overId]="this.placeHolderService.overId()" table-navigation-directive
   [position]="this.placeHolderService.position()" class="sample-mapping__table" role="table"
   [style.--number-of-columns]="treeData().getChildren().length + 1">
   <thead>
@@ -26,23 +26,44 @@
       </th>
       }
       <th class="sample-mapping__add-rule">
-        <button focusable [data]="addRuleButton" [buttonType]="'item-like'"
-          [tooltip]="addRuleButton.description"></button>
+        <cell>
+          <button focusable [data]="addRuleButton" [buttonType]="'item-like'"
+            [tooltip]="addRuleButton.description"></button>
+        </cell>
       </th>
       <th class="sample-mapping__spacer"></th>
       <th class="sample-mapping__rules-type"><span class="sample-mapping--type">Rules</span></th>
     </tr>
   </thead>
   <tbody>
+    @for (row of samples(); track $index) {
     <tr id="spaceSamples" class="sample-mapping__row">
-      @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+      @for (cell of row; track $index) {
+      @if (cell === 0) {
+      <td class="sample-mapping__samples"></td>
+      } @else if (cell === 'sampleButton') {
+      <td class="sample-mapping__samples sample-mapping__add-sample">
+        <cell>
+          @let sampleButton = getSampleButton($index);
+          <button focusable [data]="sampleButton" [buttonType]="'item-like'"
+            [tooltip]="sampleButton.description"></button>
+        </cell>
+      </td>
+      } @else {
       <td class="sample-mapping__samples">
-        <samples [treeData]="child"></samples>
+        <cell [attr.over-id]=cell.getTreeItemId()>
+          <item-post-it focusable-directive [treeData]="cell" [layoutData]="sampleLayout"></item-post-it>
+        </cell>
       </td>
       }
-      <td class="sample-mapping__samples-empty sample-mapping__samples"></td>
+      }
       <td class="sample-mapping__spacer"></td>
-      <td class="sample-mapping__samples-type"><span class="sample-mapping--type">Samples / Questions</span></td>
+      @if ($index === 0) {
+      <td class="sample-mapping__samples-type" [attr.rowspan]="samples().length + 1"><span
+          class="sample-mapping--type">Samples / Questions</span>
+      </td>
+      }
     </tr>
+    }
   </tbody>
 </table>

@@ -34,4 +34,10 @@ export class Help {
     <li><strong>Home (↖, Fn + flèche gauche)</strong> : aller sur le premier</li>
     <li><strong>End (Fin, Fn + flèche droite)</strong> : aller sur sur le dernier</li>
   </ul>`;
+
+  static TABLE_NAVIGATION = String.raw`<ul>
+    <li><strong>← ↑ ↓ →</strong> : se déplacer</li>
+    <li><strong>Home (↖, Fn + flèche gauche)</strong> : aller sur le premier</li>
+    <li><strong>End (Fin, Fn + flèche droite)</strong> : aller sur sur le dernier</li>
+  </ul>`;
 }

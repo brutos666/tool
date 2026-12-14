@@ -4,7 +4,7 @@
 }
 
 .sample-mapping__row {
-  --space-for-all-post-it: calc(100cqi - 46px);
+  --space-for-all-post-it: calc(100cqi - var(--space-table-default-border) * 8 - 44px);
   --space-table-default-border: 1px;
   --space-around-post-it: calc((var(--global-padding) + var(--space-table-default-border)) * 2);
   --space-for-one-post-it: calc(var(--space-for-all-post-it) / var(--number-of-columns) - var(--space-around-post-it));
@@ -20,22 +20,11 @@
   min-width: max(var(--default-post-it-width), calc(var(--post-it-width) * 1.2));
   min-height: max(var(--default-post-it-height), calc(var(--post-it-height) * 1.2));
 }
-.sample-mapping__story-post-it {
-  margin: 0 auto;
-  width: var(--post-it-width);
-}
-.sample-mapping__rule {
-  min-width: calc(var(--post-it-width) + 2 * var(--global-padding));
-}
-.sample-mapping__samples {
+item-post-it {
   min-width: var(--post-it-width);
 }
-.sample-mapping__add-rule {
-  display: flex;
+.item-like-button {
   min-width: var(--post-it-width);
-  padding: var(--global-padding);
-}
-.sample-mapping__add-rule .item-like-button {
   min-height: var(--post-it-height);
   flex: 1;
 }
@@ -50,21 +39,14 @@
 
 .sample-mapping__table {
   display: block;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
+  width: 100%;
+  height: 100%;
 }
 
-.sample-mapping__table {
-  position: relative;
-  left: 2px;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-}
 .sample-mapping__story-item {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  position: relative;
 }
 .sample-mapping__story-cell {
   flex-grow: 0;
@@ -80,7 +62,7 @@
   padding: 0;
 }
 
-.sample-mapping__add-rule .item-like-button {
+.item-like-button {
   box-shadow:
     -7px 7px 6px var(--color-box-shadow),
     8px 10px 8px var(--color-box-shadow);
@@ -93,7 +75,7 @@
   right: 0;
   background-color: var(--color-bg-surface);
   z-index: 1;
-  padding: var(--medium-padding);
+  padding: var(--small-padding);
   justify-self: end;
 }
 
@@ -117,12 +99,4 @@
   font-weight: bold;
   font-size: 1.5em;
   cursor: default;
-}
-
-/* Encadrer la table si un element a le focus ou du drag&drop */
-.sample-mapping__table:has(*:focus) {
-  border: 1px solid var(--color-border-focus);
-}
-.sample-mapping__table:focus-visible {
-  border: 2px solid var(--color-border-focus);
 }
