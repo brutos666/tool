@@ -1,5 +1,6 @@
 import {
   afterRenderEffect,
+  computed,
   Directive,
   effect,
   ElementRef,
@@ -32,7 +33,7 @@ import { TooltipService } from '../services/tooltip-service.js';
   ],
   host: {
     '[attr.index-focus]': 'getFocusIndex()',
-    '[attr.tooltip]': 'helpMessage()',
+    '[attr.tooltip]': 'helpTip()',
     '(click)': 'onClick($event)',
   },
 })
@@ -47,6 +48,9 @@ export class ManualNavigation
   protected tooltipService = inject(TooltipService);
 
   protected helpMessage: Signal<string> = signal<string>('');
+  private helpTip = computed(
+    () => this.helpMessage() + (this.selectable() ? Help.SELECT_NAVIGATION : ''),
+  );
 
   showTooltip = signal<boolean>(false);
   tooltip: string = '';
@@ -65,13 +69,13 @@ export class ManualNavigation
   constructor() {
     super();
     effect(() => {
-      const show = this.tooltipService.showNavigateHelp();
-      if (!this.containFocus) {
+      this.tooltip = this.helpTip();
+      const needHelp = this.tooltipService.showNavigateHelp();
+      if (!needHelp || !this.isFocused() || !this.tooltip.length) {
+        this.showTooltip.set(false);
         return;
       }
-      this.tooltip =
-        this.helpMessage() + (this.selectable() && this.isFocused() ? Help.SELECT_NAVIGATION : '');
-      this.showTooltip.set(show);
+      this.showTooltip.set(true);
     });
     afterRenderEffect({
       // Déclencher à la mise à jour d'un signal après mise à jour du DOM
