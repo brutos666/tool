@@ -6,10 +6,10 @@ import { FocusableButton } from '../action-button/focusable-button';
 import { PopupButton } from '../../directives/popover-toggle.js';
 import { PopOverContainer } from '../../directives/popover-container';
 import { NodeElement } from '../common/NodeElement.js';
-import { ShowPopupButton } from '../../directives/show-popup-button';
+import { HideButton } from '../../directives/hide-button';
 
 @Component({
-  imports: [Focusable, Icon, FocusableButton, PopupButton, PopOverContainer, ShowPopupButton],
+  imports: [Focusable, Icon, FocusableButton, PopupButton, PopOverContainer, HideButton],
   selector: 'select-option',
   standalone: true,
   styleUrl: './select-option.scss',
@@ -46,6 +46,9 @@ export class SelectOption extends NodeElement {
 
   getSelectedLabel() {
     return this.options().find((option) => option.id === this.selected())?.label || '';
+  }
+  getSelectedIndex() {
+    return this.options().findIndex((option) => option.id === this.selected()) * 2 || 0;
   }
 
   onClick(id: string) {

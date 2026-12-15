@@ -3,7 +3,7 @@
 @case ('menu') {
 <div class="working-space__menu" [class.hidden]="menuHidden()">
   <button focusable class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu"
-    [tooltip]="buttonShowNav.description"></button>
+    [tooltip]="buttonShowNav.description" [aria-pressed]="this.layoutService.isPanelNavigationOpen()"></button>
   <workspace-menu-bar></workspace-menu-bar>
 </div>
 }

@@ -1,13 +1,14 @@
-<button focusable popover-toggle-directive target="choices" [(opened)]="opened" #openButton [data]="openSelectButton()"
-  [tooltip]="openSelectButton().description" [buttonType]="'menu'">
+<button focusable popover-toggle-directive target="choices" [(opened)]="opened" #openButton class="open-button"
+  [data]="openSelectButton()" [tooltip]="openSelectButton().description" [buttonType]="'menu'">
   <span class="check">{{ this.selected() === this.default() ? '✓' : '' }}</span>
   {{ this.getSelectedLabel() }}
+  <icon name="chevronDown"></icon>
 </button>
 
-<div popover-directive [(show)]="opened" [anchor]="this.openButton().nativeElement" class="list" id="choices"
-  role="listbox">
+<div popover-directive [(show)]="opened" [anchor]="this.openButton().nativeElement" [focusIndex]="getSelectedIndex()"
+  class="list" id="choices" role="listbox">
   @for (option of options(); track option.id) {
-  <li focusable-directive show-popup-button-directive [(show)]="opened" target="choices" class="element" role="option"
+  <li focusable-directive hide-button-directive [(show)]="opened" target="choices" class="element" role="option"
     [attr.aria-selected]="option.id === this.selected()" (click)="onClick( option.id)"
     (keydown.enter)="onEnter($event, option.id)">
     {{ option.label }}

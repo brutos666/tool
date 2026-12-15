@@ -23,8 +23,8 @@
 }
 
 :host(.drag-button),
-:host(.icon-button),
-:host(.menu-button) {
+:host(.icon-button):not([aria-selected="true"], [aria-pressed="true"]),
+:host(.menu-button):not([aria-selected="true"], [aria-pressed="true"]) {
   border: none;
   background-color:transparent;
 }
