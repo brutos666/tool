@@ -43,13 +43,12 @@ export class PopOverContainer {
       if (!popup) {
         return;
       }
-
       const anchor = this.anchor();
-      if (anchor) {
-        this.placePopup(anchor);
-      }
       const show = this.show();
-      if (show) {
+      if (show && popup.classList.contains('hidden')) {
+        if (anchor) {
+          this.placePopup(anchor);
+        }
         // Afficher avant de donner le focus
         popup.classList.remove('hidden');
         this.trapNavigation.setFocusIndex(this.focusIndex());
@@ -57,8 +56,10 @@ export class PopOverContainer {
         setInert(popup);
         return;
       }
-      removeInert(popup);
-      this.anchor()?.focus();
+      if (!show) {
+        removeInert(popup);
+        anchor?.focus();
+      }
     });
   }
 
