@@ -8,7 +8,7 @@
 </div>
 }
 @case ('nav') {
-<aside #navSpace class="working-space__aside"
+<aside #navSpace class="working-space__aside" [class.hidden]="navHidden()"
   [class.working-space__nav--open]="this.layoutService.isPopupNavigation() && this.layoutService.isPanelNavigationOpen()"
   aria-current="true" [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth">
   <workspace-nav>
