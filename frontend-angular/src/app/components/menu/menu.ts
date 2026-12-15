@@ -27,15 +27,6 @@ export class Menu extends NodeElement implements AfterViewInit {
     if (menu) {
       this.width = menu.clientWidth;
     }
-    const menuElement = this.getElement();
-    if (menuElement.getAttribute('popover')) {
-      // Indiquer aux boutons de fermer automatiquement la fenêtre
-      this.actionButtons.forEach((actionButton) => {
-        const element = actionButton.getElement() as HTMLButtonElement;
-        element.popoverTargetElement = menuElement;
-        element.popoverTargetAction = 'hide';
-      });
-    }
   }
 
   getInitialWidth() {
