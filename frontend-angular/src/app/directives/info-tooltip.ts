@@ -60,6 +60,7 @@ export class InfoTooltip implements OnDestroy, OnInit {
     this.element.addEventListener('blur', this.onLeaveElement);
     this.element.addEventListener('mouseover', this.onEnterOnElement);
     this.element.addEventListener('mouseleave', this.onLeaveElement);
+    this.element.addEventListener('click', this.onLeaveElement);
   }
   ngOnDestroy(): void {
     clearTimeout(this.timerId);
@@ -69,6 +70,7 @@ export class InfoTooltip implements OnDestroy, OnInit {
     this.element.removeEventListener('blur', this.onLeaveElement);
     this.element.removeEventListener('mouseover', this.onEnterOnElement);
     this.element.removeEventListener('mouseleave', this.onLeaveElement);
+    this.element.removeEventListener('click', this.onLeaveElement);
   }
 
   private showAfterDelay() {
