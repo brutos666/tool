@@ -1,3 +1,4 @@
+/** La majorité des icônes viennent du site https://iconsvg.xyz/  */
 export class SvgUtilities {
   // eslint-disable-next-line complexity
   static getIcon(name: string): string {
@@ -20,6 +21,9 @@ export class SvgUtilities {
         break;
       case 'arrowDownPlus':
         svgHtml = getArrowDownPlusIcon();
+        break;
+      case 'chevronDown':
+        svgHtml = getChevronDownIcon();
         break;
       case 'burger':
         svgHtml = getBurgerIcon();
@@ -249,6 +253,11 @@ function getArrowDownPlusIcon() {
   <path d="M4 13l4 4 4-4" />
   <path d="M14 3M18 21v-6M15 18h6"/>
 </svg>`;
+}
+function getChevronDownIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="ouvre la liste déroulante">
+    <path d="M6 9l6 6 6-6"/>
+  </svg>`;
 }
 
 function getEyeIcon() {

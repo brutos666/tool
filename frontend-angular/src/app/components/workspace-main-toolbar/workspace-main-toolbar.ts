@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
@@ -14,14 +14,15 @@ import { PopOverContainer } from '../../directives/popover-container';
 import { TreeData } from '../../data/tree-data.js';
 import { ItemData } from '../../data/item-data.js';
 import { LayoutService } from '../../services/layout-service.js';
+import { SelectButton } from '../select-button/select-button';
 
 @Component({
-  imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer],
+  imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer, SelectButton],
   selector: 'workspace-main-toolbar',
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
 })
-export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterViewInit {
+export class WorkspaceMainToolbar extends NodeElement implements OnInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
   private layoutService = inject(LayoutService);
@@ -30,6 +31,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
 
   treeData = input.required<TreeData<ItemData>>();
   itemForm = computed(() => this.treeData().getContent().getItemForm());
+  selectedLayoutId = computed(() => `layout${this.layoutService.getLayout()}`);
 
   anchor = signal<HTMLElement | undefined>(undefined);
   show = signal<boolean>(false);
@@ -53,50 +55,38 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
       'Menu en haut - Panneau latéral à gauche',
       'Affiche le menu en haut et le panneau latéral à gauche',
       'layout1',
-      this.displayLayout.bind(this, '1'),
     ),
     new Button(
       'layout2',
       'Menu en haut - Panneau latéral à droite',
       'Affiche le menu en haut et le panneau latéral à droite',
       'layout2',
-      this.displayLayout.bind(this, '2'),
     ),
     new Button(
       'layout3',
       'Menu en haut',
       'Affiche le menu en haut et cache le panneau latéral',
       'layout3',
-      this.displayLayout.bind(this, '3'),
     ),
     new Button(
       'layout4',
       'Menu en bas',
       'Affiche le menu en bas et cache le panneau latéral',
       'layout4',
-      this.displayLayout.bind(this, '4'),
     ),
     new Button(
       'layout5',
       'Panneau latéral à gauche',
       'Cache le menu et affiche le panneau latéral à gauche',
       'layout5',
-      this.displayLayout.bind(this, '5'),
     ),
     new Button(
       'layout6',
       'Panneau latéral à droite',
       'Cache le menu et affiche le panneau latéral à droite',
       'layout6',
-      this.displayLayout.bind(this, '6'),
     ),
-    new Button(
-      'layout7',
-      'Plein écran',
-      'Cache le menu et le panneau latéral',
-      'layout7',
-      this.displayLayout.bind(this, '7'),
-    ),
+    new Button('layout7', 'Plein écran', 'Cache le menu et le panneau latéral', 'layout7'),
   ];
 
   ngOnInit(): void {
@@ -136,12 +126,6 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
         this.loadCurrent.bind(this),
       ),
     );
-  }
-  ngAfterViewInit(): void {
-    const currentLayout = this.layoutService.getLayout();
-    this.getElement()
-      .querySelector(`#layout${currentLayout}`)
-      ?.setAttribute('aria-pressed', 'true');
   }
 
   loadCurrent() {
@@ -194,16 +178,8 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit, AfterVi
     this.itemService.importCurrentItem(file);
   }
 
-  displayLayout(layout: string) {
-    const workingSpace = this.getElement().closest('.working-space');
-    if (!workingSpace) {
-      return;
-    }
-    const oldLayout = workingSpace.getAttribute('layout');
-    if (oldLayout) {
-      this.getElement().querySelector(`#layout${oldLayout}`)?.setAttribute('aria-pressed', 'false');
-    }
-    this.getElement().querySelector(`#layout${layout}`)?.setAttribute('aria-pressed', 'true');
+  onLayoutChange(layoutId: string) {
+    const layout = layoutId.substring(layoutId.length - 1);
     this.layoutService.setLayout(layout);
   }
 }

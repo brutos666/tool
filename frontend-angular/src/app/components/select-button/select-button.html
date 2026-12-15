@@ -1,0 +1,14 @@
+<button focusable popover-toggle-directive target="buttonChoices" [(opened)]="opened" #openButton class="open-button"
+  [data]="getSelectedButton()" [tooltip]="getSelectedButton().description" [buttonType]="'menu'">
+  <icon name="chevronDown"></icon>
+</button>
+
+<div popover-directive [(show)]="opened" [anchor]="this.openButton().nativeElement" [focusIndex]="getSelectedIndex()"
+  class="list" id="buttonChoices" role="listbox">
+  @for (button of buttons(); track button.id) {
+  <button focusable hide-button-directive [(show)]="opened" target="choices" class="element" [data]="button"
+    [tooltip]="button.description" [buttonType]="'icon'" [attr.aria-selected]="button.id === this.selected()"
+    (click)="onClick(button.id)" (keydown.enter)="onEnter($event, button.id)">
+  </button>
+  }
+</div>
