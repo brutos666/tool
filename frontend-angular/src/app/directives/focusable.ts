@@ -48,6 +48,7 @@ export class Focusable implements Navigable {
   }
   focusChanged(focused: boolean) {
     this.containFocus = focused;
+    this.element.setAttribute('containFocus', focused);
   }
   isFocused(): boolean {
     return document.activeElement === this.getElement();
@@ -60,7 +61,7 @@ export class Focusable implements Navigable {
   /** Rend l'élément courant accessible via la touche Tab */
   changeTabAccess(access: boolean) {
     if (!access) {
-      this.containFocus = false;
+      this.focusChanged(false);
     }
     this.accessible = access;
     this.applyTabAccess();
