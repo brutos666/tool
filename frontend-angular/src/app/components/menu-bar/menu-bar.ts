@@ -11,15 +11,14 @@ import {
 import { Button } from '../action-button/button';
 import { Menu } from '../menu/menu.js';
 import { MenuOrientation } from '../../directives/menu-orientation.js';
-import { PopupButton } from '../../directives/popover-toggle';
 import { PopOverContainer } from '../../directives/popover-container';
 import { FocusableButton } from '../action-button/focusable-button';
 import { FileInfos } from '../file-infos/file-infos';
 import { ShowPopupButton } from '../../directives/show-popup-button';
-import { ShowButton } from '../../directives/show-button';
+import { HideButton } from '../../directives/hide-button';
 
 @Component({
-  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, ShowPopupButton, ShowButton],
+  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, ShowPopupButton, HideButton],
   selector: 'menu-bar',
   styleUrl: './menu-bar.scss',
   templateUrl: './menu-bar.html',

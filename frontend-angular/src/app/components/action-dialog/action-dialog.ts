@@ -4,10 +4,10 @@ import { Button } from '../action-button/button.js';
 import { InfoTooltip } from '../../directives/info-tooltip';
 import { Navigable } from '../common/Navigable.js';
 import { Icon } from '../icon/icon';
-import { ShowButton } from '../../directives/show-button';
+import { HideButton } from '../../directives/hide-button';
 
 @Component({
-  imports: [FocusableButton, InfoTooltip, Icon, ShowButton],
+  imports: [FocusableButton, InfoTooltip, Icon, HideButton],
   selector: 'action-dialog',
   styleUrl: './action-dialog.scss',
   templateUrl: './action-dialog.html',

@@ -7,7 +7,7 @@
   #menu id="menuContent" class="menu__content" aria-orientation="vertical" [menuItems]="[]" [label]="label()">
   @for (item of menuItems(); track item.label) {
   <li class="menu__element">
-    <button focusable show-button-directive [(show)]="menuOpened" target="menuContent" [data]="item"
+    <button focusable hide-button-directive [(show)]="menuOpened" target="menuContent" [data]="item"
       [buttonType]="'menu'" [role]="'menuitem'" [tooltip]="item.description"></button>
   </li>
   }
