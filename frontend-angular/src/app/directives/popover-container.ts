@@ -12,75 +12,79 @@ import { TrapNavigation } from './trap-navigation.js';
 
 export type PopupSide = 'bottom' | 'top';
 
+// Cette directive n'utilise plus le popover natif car les tooltips ne pouvaient pas s'afficher par dessus.
 @Directive({
   selector: '[popover-directive]',
   exportAs: 'popoverDirective',
   hostDirectives: [TrapNavigation],
   host: {
-    '[attr.popover]': 'popover()',
-    '(toggle)': 'showHide($event)',
+    '[class.hidden]': '!show()',
+    '[class.popup]': 'show()',
+    '(keydown.escape)': 'onKeydownEscape($event)',
+    '(body:click)': 'onBodyClick($event)',
   },
 })
-export class PopOverContainer implements AfterViewInit {
+export class PopOverContainer {
   name = 'PopOverContainer';
 
   show = model.required<boolean>();
   anchor = input<HTMLElement>();
   origin = input<string>();
-  popover = input<'manual' | 'auto'>('auto');
   side = input<PopupSide>('bottom');
   focusIndex = input<number>(0);
 
-  private el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private renderer = inject(Renderer2);
   private trapNavigation = inject(TrapNavigation, { self: true });
 
   constructor() {
     effect(() => {
-      const popup = this.el.nativeElement;
+      const popup = this.element;
       if (!popup) {
         return;
       }
-      const isOpen = popup.matches(':popover-open');
-      const show = this.show();
-      if (show && !isOpen) {
-        popup.showPopover();
-      } else if (!show && isOpen) {
-        popup.hidePopover();
+
+      const anchor = this.anchor();
+      if (anchor) {
+        this.placePopup(anchor);
       }
+      const show = this.show();
+      if (show) {
+        // Afficher avant de donner le focus
+        popup.classList.remove('hidden');
+        this.trapNavigation.setFocusIndex(this.focusIndex());
+        this.trapNavigation.giveFocus();
+        setInert(popup);
+        return;
+      }
+      removeInert(popup);
+      this.anchor()?.focus();
     });
   }
-  ngAfterViewInit(): void {
-    this.el.nativeElement.classList.add('popup');
+
+  onKeydownEscape(event: Event) {
+    this.show.set(false);
+    event.preventDefault();
+    event.stopPropagation();
   }
 
-  showHide(event: ToggleEvent) {
-    const show = event.newState === 'open';
-    this.show.set(show);
-    if (show) {
-      this.placePopup();
-      this.trapNavigation.setFocusIndex(this.focusIndex());
-      this.trapNavigation.giveFocus();
-      setInert(this.el.nativeElement);
+  onBodyClick(event: PointerEvent) {
+    if (event.target && this.element.contains(event.target as Element)) {
       return;
     }
-    removeInert(this.el.nativeElement);
-    this.anchor()?.focus();
+    this.show.set(false);
   }
 
-  placePopup() {
+  placePopup(anchor: HTMLElement) {
     const show = this.show();
-    const anchor = this.anchor();
-    if (!anchor || !show) return;
+    if (!show) return;
 
     const a = anchor.getBoundingClientRect();
-    const popup = this.el.nativeElement;
+    const popup = this.element;
 
     this.renderer.setStyle(popup, 'position', 'fixed');
     this.renderer.setStyle(popup, 'minWidth', `${a.width}px`);
     this.renderer.setStyle(popup, 'margin', 'var(--medium-margin) 0 0 0');
-
-    popup.showPopover?.();
 
     const p = popup.getBoundingClientRect();
     const margin = 8;

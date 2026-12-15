@@ -5,11 +5,11 @@ import { Button } from '../action-button/button.js';
 import { FocusableButton } from '../action-button/focusable-button';
 import { PopupButton } from '../../directives/popover-toggle.js';
 import { PopOverContainer } from '../../directives/popover-container';
-import { PopupOverHide } from '../../directives/popover-hide';
 import { NodeElement } from '../common/NodeElement.js';
+import { ShowPopupButton } from '../../directives/show-popup-button';
 
 @Component({
-  imports: [Focusable, Icon, FocusableButton, PopupButton, PopOverContainer, PopupOverHide],
+  imports: [Focusable, Icon, FocusableButton, PopupButton, PopOverContainer, ShowPopupButton],
   selector: 'select-option',
   standalone: true,
   styleUrl: './select-option.scss',

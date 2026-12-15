@@ -138,6 +138,7 @@ export class ManualNavigation
     this.toggleForReload.set(!this.toggleForReload());
   }
   private sortNavigables(navigables: Navigable[]) {
+    this.needSort = false;
     if (navigables.length <= 1) {
       return navigables;
     }
@@ -231,6 +232,9 @@ export class ManualNavigation
     if (this.getFocusIndex() === index) {
       return;
     }
+    if (this.needSort) {
+      this.sortNavigables(this.navigables);
+    }
     this.navigables[this.getFocusIndex()]?.changeTabAccess(false);
     this.navigables[index].changeTabAccess(true);
     this.setCurrentIndex(index);
@@ -244,7 +248,6 @@ export class ManualNavigation
   override applyTabAccess() {
     if (this.needSort) {
       this.sortNavigables(this.navigables);
-      this.needSort = false;
     }
     if (this.navigableToFocus) {
       this.changeCurrentIndex(this.navigables.indexOf(this.navigableToFocus));

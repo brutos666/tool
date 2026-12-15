@@ -3,7 +3,6 @@
   <li class="menu__element">
     <button focusable [data]="item" [buttonType]="'menu'" [role]="'menuitem'" [tooltip]="item.description"></button>
   </li>
-  } @empty {
-  No tabs available.
   }
+  <ng-content></ng-content>
 </menu>

@@ -1,13 +1,13 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { FocusableButton } from '../action-button/focusable-button';
 import { Button } from '../action-button/button.js';
 import { InfoTooltip } from '../../directives/info-tooltip';
 import { Navigable } from '../common/Navigable.js';
-import { PopupOverHide } from '../../directives/popover-hide';
 import { Icon } from '../icon/icon';
+import { ShowButton } from '../../directives/show-button';
 
 @Component({
-  imports: [FocusableButton, InfoTooltip, PopupOverHide, Icon],
+  imports: [FocusableButton, InfoTooltip, Icon, ShowButton],
   selector: 'action-dialog',
   styleUrl: './action-dialog.scss',
   templateUrl: './action-dialog.html',
@@ -24,6 +24,8 @@ export class ActionDialog {
   id = input.required<string>();
   title = input.required<string>();
   message = input.required<string>();
+  show = model.required<boolean>();
+
   actionType = input.required<'confirm' | 'form' | 'infos'>();
   doCallback = input<Function>();
 

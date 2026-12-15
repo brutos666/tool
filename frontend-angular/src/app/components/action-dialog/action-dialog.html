@@ -1,7 +1,7 @@
 <div class="dialog">
   <header class="header">
-    <button focusable popup-over-hide-directive [target]="id()" class="close" [data]="closeButton" [buttonType]="'icon'"
-      [tooltip]="closeButton.description"></button>
+    <button focusable show-button-directive [target]="id()" [(show)]="show" class="close" [data]="closeButton"
+      [buttonType]="'icon'" [tooltip]="closeButton.description"></button>
     @if (actionType() === 'infos') {
     <icon class="icon" name="logo"></icon>
     }
@@ -13,13 +13,13 @@
     @if (actionType() !== 'infos') {
     <ul class="buttons">
       <li>
-        <button focusable popup-over-hide-directive [target]="id()" [data]="cancelButton" [buttonType]="'ghost'"
-          [tooltip]="cancelButton.description">
+        <button focusable show-button-directive [target]="id()" [(show)]="show" [data]="cancelButton"
+          [buttonType]="'ghost'" [tooltip]="cancelButton.description">
         </button>
       </li>
       <li>
-        <button focusable popup-over-hide-directive [target]="id()" [data]="okButton()" [buttonType]="'primary'"
-          [tooltip]="okButton().description">
+        <button focusable show-button-directive [target]="id()" [(show)]="show" [data]="okButton()"
+          [buttonType]="'primary'" [tooltip]="okButton().description">
         </button>
       </li>
     </ul>

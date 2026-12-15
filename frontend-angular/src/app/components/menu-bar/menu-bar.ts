@@ -15,9 +15,11 @@ import { PopupButton } from '../../directives/popover-toggle';
 import { PopOverContainer } from '../../directives/popover-container';
 import { FocusableButton } from '../action-button/focusable-button';
 import { FileInfos } from '../file-infos/file-infos';
+import { ShowPopupButton } from '../../directives/show-popup-button';
+import { ShowButton } from '../../directives/show-button';
 
 @Component({
-  imports: [Menu, PopupButton, PopOverContainer, FocusableButton, FileInfos],
+  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, ShowPopupButton, ShowButton],
   selector: 'menu-bar',
   styleUrl: './menu-bar.scss',
   templateUrl: './menu-bar.html',
@@ -34,7 +36,7 @@ export class MenuBar {
   label = input.required<string>();
   menuOpened = signal<boolean>(false);
 
-  openButton = viewChild(PopupButton, {
+  burgerButton = viewChild(ShowPopupButton, {
     read: ElementRef<HTMLElement>,
   });
 
