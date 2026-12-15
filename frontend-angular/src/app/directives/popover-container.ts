@@ -1,13 +1,4 @@
-import {
-  AfterViewInit,
-  Directive,
-  effect,
-  ElementRef,
-  inject,
-  input,
-  model,
-  Renderer2,
-} from '@angular/core';
+import { Directive, effect, ElementRef, inject, input, model, Renderer2 } from '@angular/core';
 import { TrapNavigation } from './trap-navigation.js';
 
 export type PopupSide = 'bottom' | 'top';
@@ -18,8 +9,8 @@ export type PopupSide = 'bottom' | 'top';
   exportAs: 'popoverDirective',
   hostDirectives: [TrapNavigation],
   host: {
-    '[class.hidden]': '!show()',
-    '[class.popup]': 'show()',
+    '[class.popup]': 'true',
+    '[class.popup--opened]': 'show()',
     '(keydown.escape)': 'onKeydownEscape($event)',
     '(body:click)': 'onBodyClick($event)',
   },
@@ -45,21 +36,22 @@ export class PopOverContainer {
       }
       const anchor = this.anchor();
       const show = this.show();
-      if (show && popup.classList.contains('hidden')) {
+      if (show && !popup.classList.contains('popup--opened')) {
+        // Afficher avant de donner le focus
+        popup.classList.add('popup--opened');
         if (anchor) {
           this.placePopup(anchor);
         }
-        // Afficher avant de donner le focus
-        popup.classList.remove('hidden');
         this.trapNavigation.setFocusIndex(this.focusIndex());
         this.trapNavigation.giveFocus();
-        setInert(popup);
+        setInert(popup, true);
         return;
       }
-      if (!show) {
-        removeInert(popup);
-        anchor?.focus();
+      if (show) {
+        return;
       }
+      setInert(popup, false);
+      anchor?.focus();
     });
   }
 
@@ -85,7 +77,7 @@ export class PopOverContainer {
 
     this.renderer.setStyle(popup, 'position', 'fixed');
     this.renderer.setStyle(popup, 'minWidth', `${a.width}px`);
-    this.renderer.setStyle(popup, 'margin', 'var(--medium-margin) 0 0 0');
+    this.renderer.setStyle(popup, 'margin', 'var(--small-margin) 0 0 0');
 
     const p = popup.getBoundingClientRect();
     const margin = 8;
@@ -101,21 +93,14 @@ export class PopOverContainer {
     this.renderer.setStyle(popup, 'top', openTop ? `${a.top - p.height}px` : `${a.bottom}px`);
   }
 }
-function setInert(exclude: HTMLElement) {
+
+function setInert(exclude: HTMLElement, inert: boolean) {
   const parent = exclude.parentElement;
   if (!parent) {
     return;
   }
   Array.from(parent.children)
     .filter((child) => child !== exclude)
-    .forEach((child) => child.setAttribute('inert', ''));
-  setInert(parent);
-}
-function removeInert(element: HTMLElement) {
-  element.removeAttribute('inert');
-  Array.from(element.children).forEach((child) => child.removeAttribute('inert'));
-  const parentElement = element.parentElement;
-  if (parentElement) {
-    removeInert(parentElement);
-  }
+    .forEach((child) => (inert ? child.setAttribute('inert', '') : child.removeAttribute('inert')));
+  setInert(parent, inert);
 }
