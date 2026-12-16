@@ -1,3 +1,6 @@
+export type ButtonType = 'icon' | 'menu' | 'label' | 'primary' | 'ghost' | 'item-like';
+export type ButtonRole = 'button' | 'menuitem';
+
 enum Layout {
   Todo,
   Title,
@@ -34,4 +37,4 @@ function getViews() {
   ];
 }
 
-export { Layout, Right, View, getViews };
+export { Layout, Right, Mode, View, getViews };

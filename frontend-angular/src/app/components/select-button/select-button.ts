@@ -33,6 +33,7 @@ export class SelectButton extends NodeElement {
   label = input<string>('Sélectionner');
   buttons = input<Button[]>([]);
   selected = model<string>('');
+  hideLabels = input<boolean>(false);
 
   openButton = viewChild.required(PopupButton, {
     read: ElementRef<HTMLElement>,

@@ -1,5 +1,6 @@
 <button focusable popover-toggle-directive target="choices" [(opened)]="opened" popupRole="listbox" #openButton
-  class="open-button" [data]="openSelectButton()" [tooltip]="openSelectButton().description" [buttonType]="'menu'">
+  class="open-button" [data]="openSelectButton()" [tooltip]="openSelectButton().description" [buttonType]="'menu'"
+  [hideLabel]="true">
   <span class="check">{{ this.selected() === this.default() ? '✓' : '' }}</span>
   {{ this.getSelectedLabel() }}
   <icon name="chevronDown"></icon>
