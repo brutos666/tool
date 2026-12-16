@@ -9,7 +9,7 @@
     }
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
-      [placeholder]="'Saisir le titre'">
+      [placeholder]="'Ex. Liste des courses'">
     </text-input>
 
     <toolbar [buttons]="[]" aria-controls="itemArticle" class="item__toolbar" label="Barre d'outils de la tâche">
