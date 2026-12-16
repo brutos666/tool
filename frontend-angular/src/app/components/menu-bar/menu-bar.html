@@ -1,7 +1,7 @@
 @if (menuOrientation.orientation() === 'vertical') {
 <li class="menu__element">
-  <button focusable show-popup-button-directive target="menuContent" [(show)]="menuOpened" #burgerItem
-    [data]="burgerItemData" [buttonType]="'menu'" [tooltip]="burgerItemData.description"></button>
+  <button focusable popover-toggle-directive target="menuContent" [(opened)]="menuOpened" popupRole="menu" #burgerItem
+    [data]="burgerItemData" [buttonType]="'menu'" [hideLabel]=true [tooltip]="burgerItemData.description"></button>
 </li>
 <menu-content id="menuContent" popover-directive [(show)]="menuOpened" [anchor]="this.burgerButton()?.nativeElement"
   #menu id="menuContent" class="menu__content" aria-orientation="vertical" [menuItems]="[]" [label]="label()">

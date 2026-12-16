@@ -7,15 +7,23 @@ import { PopOverContainer } from '../../directives/popover-container.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { Icon } from '../icon/icon';
 import { HideButton } from '../../directives/hide-button';
+import { InfoTooltip } from '../../directives/info-tooltip';
 
 @Component({
-  imports: [Focusable, FocusableButton, PopupButton, PopOverContainer, Icon, HideButton],
+  imports: [
+    Focusable,
+    FocusableButton,
+    PopupButton,
+    PopOverContainer,
+    Icon,
+    HideButton,
+    InfoTooltip,
+  ],
   selector: 'select-button',
   standalone: true,
   styleUrl: './select-button.scss',
   templateUrl: './select-button.html',
   host: {
-    role: 'menu',
     '[aria-label]': 'label()',
     '[attr.opened]': 'opened()',
   },

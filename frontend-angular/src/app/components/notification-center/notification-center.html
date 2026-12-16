@@ -1,4 +1,4 @@
-<div class="notification__center">
+<div class="notification__center" role="region" aria-label="Liste des notifications">
   @if (show()) {
   @for (notification of notifications(); track notification.getId()) {
   <notification enter-tab-directive [data]="notification"></notification>
@@ -18,9 +18,9 @@
 </div>
 
 <toolbar class="notification__buttons" [buttons]="[]" label="Barre d'outil des notifications">
-  <button focusable show-popup-button-directive target="actions" [(show)]="show" [data]="notificationButton"
-    [buttonType]="'menu'" [tooltip]="notificationButton.description">
+  <button focusable popover-toggle-directive target="actions" [(opened)]="show" [data]="notificationButton"
+    [buttonType]="'menu'" [hideLabel]=true [tooltip]="notificationButton.description">
   </button>
-  <button focusable show-popup-button-directive target="notificationHelp" [(show)]="showHelp" [data]="infoButton"
-    [buttonType]="'menu'" [tooltip]="infoButton.description"></button>
+  <button focusable popover-toggle-directive target="notificationHelp" [(opened)]="showHelp" [data]="infoButton"
+    [buttonType]="'menu'" [hideLabel]=true [tooltip]="infoButton.description"></button>
 </toolbar>

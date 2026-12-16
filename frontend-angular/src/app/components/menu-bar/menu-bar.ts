@@ -14,11 +14,11 @@ import { MenuOrientation } from '../../directives/menu-orientation.js';
 import { PopOverContainer } from '../../directives/popover-container';
 import { FocusableButton } from '../action-button/focusable-button';
 import { FileInfos } from '../file-infos/file-infos';
-import { ShowPopupButton } from '../../directives/show-popup-button';
 import { HideButton } from '../../directives/hide-button';
+import { PopupButton } from '../../directives/popover-toggle';
 
 @Component({
-  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, ShowPopupButton, HideButton],
+  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, HideButton, PopupButton],
   selector: 'menu-bar',
   styleUrl: './menu-bar.scss',
   templateUrl: './menu-bar.html',
@@ -35,7 +35,7 @@ export class MenuBar {
   label = input.required<string>();
   menuOpened = signal<boolean>(false);
 
-  burgerButton = viewChild(ShowPopupButton, {
+  burgerButton = viewChild(PopupButton, {
     read: ElementRef<HTMLElement>,
   });
 

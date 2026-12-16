@@ -2,19 +2,22 @@
 @switch (zone) {
 @case ('menu') {
 <div class="working-space__menu" [class.hidden]="menuHidden()">
-  <button focusable class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu"
-    [tooltip]="buttonShowNav.description" [aria-pressed]="this.layoutService.isPanelNavigationOpen()"></button>
+  <button focusable popover-toggle-directive [(opened)]="this.layoutService.panelOpened" target="nav"
+    class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu" [hideLabel]=true
+    [tooltip]="buttonShowNav.description" popupRole="dialog"></button>
   <workspace-menu-bar></workspace-menu-bar>
 </div>
 }
 @case ('nav') {
-<aside #navSpace class="working-space__aside" [class.hidden]="navHidden()"
+<aside #navSpace did="nav" class="working-space__aside" [class.hidden]="navHidden()"
   [class.working-space__nav--open]="this.layoutService.isPopupNavigation() && this.layoutService.isPanelNavigationOpen()"
-  aria-current="true" [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth">
+  [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth"
+  [attr.role]="this.layoutService.isPopupNavigation() ? 'dialog': null"
+  [aria-modal]="this.layoutService.isPopupNavigation()">
   <workspace-nav>
     @if (this.layoutService.isPopupNavigation()) {
-    <button focusable class="working-space__hide-nav" [data]="buttonHideNav" buttonType="menu"
-      [tooltip]="buttonHideNav.description"></button>
+    <button focusable hide-button-directive [(show)]="this.layoutService.panelOpened" class="working-space__hide-nav"
+      [data]="buttonHideNav" buttonType="menu" [hideLabel]=true [tooltip]="buttonHideNav.description"></button>
     }
   </workspace-nav>
 </aside>

@@ -15,6 +15,7 @@ import { Button } from '../action-button/button.js';
     '[class.show]': 'show()',
     '[class.hide]': 'hide()',
     'aria-label': 'Notification',
+    '[attr.role]': 'role()',
   },
 })
 export class Notification extends NodeElement implements AfterViewInit {
@@ -23,6 +24,7 @@ export class Notification extends NodeElement implements AfterViewInit {
   data = input.required<NotificationData>();
 
   show = computed(() => this.data().isShortLived());
+  role = computed(() => (this.data().getType() === 'error' ? 'alert' : 'status'));
   hide = signal<boolean>(false);
 
   trashButton: Button = new Button(

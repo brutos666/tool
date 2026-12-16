@@ -23,8 +23,8 @@
 }
 
 :host(.drag-button),
-:host(.icon-button):not([aria-selected="true"], [aria-pressed="true"]),
-:host(.menu-button):not([aria-selected="true"], [aria-pressed="true"]) {
+:host(.icon-button):not([aria-selected="true"], [aria-expanded="true"]),
+:host(.menu-button):not([aria-selected="true"], [aria-expanded="true"]) {
   border: none;
   background-color:transparent;
 }
@@ -63,10 +63,10 @@
 :host(.primary-button):hover {
   background-color: var(--color-primary-hover);
 }
-:host[aria-pressed="true"] {
+:host[aria-expanded="true"] {
   border: solid 1px var(--color-primary);
 }
-:host[aria-pressed="true"]:hover {
+:host[aria-expanded="true"]:hover {
   border: solid 1px var(--color-primary);
   background-color: var(--color-primary-hover);
 }

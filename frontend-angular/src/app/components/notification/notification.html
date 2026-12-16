@@ -1,5 +1,5 @@
 <span class="notification__message" [innerHtml]="data().getMessage()"></span>
-@if (!data().isShortLived()) {
+@if (!data().isShortLived() && data().getType() !== "info") {
 <button focusable class="notification__trash" [data]="trashButton" [buttonType]="'icon'"
   [tooltip]="trashButton.description"></button>
 }

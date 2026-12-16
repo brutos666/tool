@@ -1,5 +1,4 @@
-import { Directive } from '@angular/core';
-import { ShowButton } from './show-button.js';
+import { Directive, model } from '@angular/core';
 
 @Directive({
   selector: '[hide-button-directive]',
@@ -7,6 +6,7 @@ import { ShowButton } from './show-button.js';
     '(click)': 'show.set(false)',
   },
 })
-export class HideButton extends ShowButton {
-  override name = 'HideButton';
+export class HideButton {
+  name = 'HideButton';
+  show = model.required<boolean>();
 }

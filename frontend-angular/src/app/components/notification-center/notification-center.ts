@@ -6,7 +6,7 @@ import { EnterTabNavigation } from '../../directives/enter-tab-navigation.js';
 import { FocusableButton } from '../action-button/focusable-button.js';
 import { Button } from '../action-button/button.js';
 import { Toolbar } from '../toolbar/toolbar';
-import { ShowPopupButton } from '../../directives/show-popup-button';
+import { PopupButton } from '../../directives/popover-toggle';
 
 @Component({
   imports: [
@@ -14,8 +14,8 @@ import { ShowPopupButton } from '../../directives/show-popup-button';
     Notification,
     EnterTabNavigation,
     Toolbar,
-    ShowPopupButton,
     ArrowNavigation,
+    PopupButton,
   ],
   selector: 'notification-center',
   styleUrl: './notification-center.scss',

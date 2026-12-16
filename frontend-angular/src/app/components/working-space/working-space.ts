@@ -23,6 +23,8 @@ import { FocusableButton } from '../action-button/focusable-button';
 import { Button } from '../action-button/button.js';
 import { LayoutService } from '../../services/layout-service.js';
 import { EnoughSpace } from '../../directives/enough-space';
+import { PopupButton } from '../../directives/popover-toggle';
+import { HideButton } from '../../directives/hide-button';
 
 @Component({
   imports: [
@@ -33,6 +35,8 @@ import { EnoughSpace } from '../../directives/enough-space';
     WorkspaceTodoList,
     WorkspaceExampleMapping,
     FocusableButton,
+    PopupButton,
+    HideButton,
   ],
   standalone: true,
   selector: 'working-space',
@@ -102,14 +106,12 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
     'Fermer la navigation',
     'Ferme le bandeau de navigation',
     'cross',
-    this.toggleNavPanel.bind(this),
   );
   buttonShowNav = new Button(
     'openNavPopup',
     'Affiche la navigation',
     'Ouvre le bandeau de navigation',
     'layout5',
-    this.toggleNavPanel.bind(this),
   );
 
   currentItem = this.itemService.currentItemSignal;
@@ -161,9 +163,5 @@ export class WorkingSpace extends NodeElement implements OnDestroy {
   onPointerUp() {
     const splitter = this.splitterRef.nativeElement;
     splitter.removeEventListener('pointermove', this.onPointerMoveEvent);
-  }
-
-  toggleNavPanel() {
-    this.layoutService.toggleNavigation();
   }
 }
