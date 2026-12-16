@@ -13,6 +13,9 @@ import { FocusableButton } from '../action-button/focusable-button';
   templateUrl: './item-post-it.html',
 })
 export class ItemPostIt extends Item {
+  override hasDone(layout: Layout) {
+    return this.modeService.isWorkMode();
+  }
   /**
    * Retourne la classe CSS pour la couleur d'un post-it
    * @param {Layout} layout - Vue demandée

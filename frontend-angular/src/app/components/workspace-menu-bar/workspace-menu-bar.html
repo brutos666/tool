@@ -1,4 +1,7 @@
 <menu-bar class="working-space__menu" [label]="label" [menuItems]="menuItems">
+  <select-button [buttons]="modeButtons" label="Choix du mode" [selected]="this.modeService.getCurrentMode()"
+    (selectedChange)="onModeChange($event)"></select-button>
+  <file-infos class="menu__file"></file-infos>
 </menu-bar>
 <action-dialog popover-directive [anchor]="anchor()" [(show)]="this.show" id="menuBarDialog" [doCallback]="action"
   [title]="title" [message]="message" [focusIndex]="focusIndex" [actionType]="actionType">

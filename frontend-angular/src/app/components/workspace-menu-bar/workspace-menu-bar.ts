@@ -10,9 +10,15 @@ import { PopOverContainer } from '../../directives/popover-container';
 import { Field } from '../field/field';
 import { NodeElement } from '../common/NodeElement.js';
 import { Focusable } from '../../directives/focusable';
+import { FileInfos } from '../file-infos/file-infos';
+import { SelectButton } from '../select-button/select-button';
+import { ModeService } from '../../services/mode-service.js';
+import { Mode } from '../common/Types.js';
+import { NotificationService } from '../../services/notification-service.js';
+import { Notification } from '../common/NotificationMessage.js';
 
 @Component({
-  imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable],
+  imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable, FileInfos, SelectButton],
   selector: 'workspace-menu-bar',
   styleUrl: './workspace-menu-bar.scss',
   templateUrl: './workspace-menu-bar.html',
@@ -21,6 +27,7 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   private itemService = inject(ItemService);
   private infosService = inject(InfosService);
   private fileService = inject(FILE_SERVICE);
+  private notificationService = inject(NotificationService);
 
   rootItem = this.itemService.rootItem;
   anchor = signal<HTMLElement>(this.getElement());
@@ -40,6 +47,18 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   infoService = inject(InfosService);
   infosOpened = signal<boolean>(false);
   openVersionAnchor = signal<HTMLElement | undefined>(undefined);
+
+  modeService = inject(ModeService);
+  modeButtons: Array<Button> = [
+    new Button(
+      this.modeService.getModeString(Mode.write),
+      'Écrire/Étude',
+      'Mode permettant la saisie du travail à faire',
+      'pencil',
+    ),
+    new Button('reorderMode', 'Réorganiser', 'Mode permettant de déplacer les éléments', 'move'),
+    new Button('workMode', 'Réaliser', "Mode permettant la saisie de l'avancement", 'checkSquare'),
+  ];
 
   ngOnInit(): void {
     this.menuItems.push(
@@ -209,6 +228,25 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
       this.openVersionAnchor.set(openVersionButton);
     }
     this.infoService.readVersion().then(() => this.infosOpened.set(true));
+  }
+
+  onModeChange(modeId: string) {
+    let title = '';
+    let message = '';
+    if (modeId === 'workMode') {
+      this.modeService.changeMode(Mode.work);
+      title = Notification.WORK_TITLE;
+      message = Notification.WORK_MODE;
+    } else if (modeId === 'reorderMode') {
+      this.modeService.changeMode(Mode.reorder);
+      title = Notification.REORDER_TITLE;
+      message = Notification.TODO;
+    } else if (modeId === 'writeMode') {
+      this.modeService.changeMode(Mode.write);
+      title = Notification.WRITE_TITLE;
+      message = Notification.WRITE_MODE;
+    }
+    this.notificationService.setHelp('modeHelp', title, message);
   }
 
   private proposeFileName() {

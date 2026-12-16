@@ -16,6 +16,12 @@ enum Right {
   delete,
 }
 
+enum Mode {
+  write,
+  reorder,
+  work,
+}
+
 enum View {
   CheckList = 'Check',
   ExampleMapping = 'Example',

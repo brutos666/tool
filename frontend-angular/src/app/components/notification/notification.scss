@@ -1,7 +1,7 @@
 /* Style de base d'une notification */
 :host {
   background: var(--color-success);
-  color: var(--color-text);
+  color: contrast-color(var(--color-success));
   border-radius: var(--border-radius);
   box-shadow: 0 4px 12px var(--color-box-shadow);
   display: flex;
@@ -47,6 +47,7 @@
 
 :host.error {
   background: var(--color-error);
+  color: contrast-color(var(--color-error))
 }
 :host.error::before {
   content: "✗";
@@ -54,6 +55,7 @@
 
 :host.warning {
   background: var(--color-warning);
+  color: contrast-color(var(--color-warning))
 }
 :host.warning::before {
   content: "!";
@@ -61,6 +63,7 @@
 
 :host.info {
   background: var(--color-info);
+  color: contrast-color(var(--color-info))
 }
 :host.info::before {
   content: "i";

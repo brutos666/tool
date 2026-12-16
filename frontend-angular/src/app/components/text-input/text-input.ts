@@ -32,6 +32,7 @@ export class TextInput extends NodeElement implements AfterViewInit {
 
   private sanitizer = inject(DomSanitizer);
   private focusable = inject(Focusable, { self: true });
+  editable = input<boolean>(true);
 
   private input = viewChild.required<ElementRef>('input');
 

@@ -13,12 +13,11 @@ import { Menu } from '../menu/menu.js';
 import { MenuOrientation } from '../../directives/menu-orientation.js';
 import { PopOverContainer } from '../../directives/popover-container';
 import { FocusableButton } from '../action-button/focusable-button';
-import { FileInfos } from '../file-infos/file-infos';
 import { HideButton } from '../../directives/hide-button';
 import { PopupButton } from '../../directives/popover-toggle';
 
 @Component({
-  imports: [Menu, PopOverContainer, FocusableButton, FileInfos, HideButton, PopupButton],
+  imports: [Menu, PopOverContainer, FocusableButton, HideButton, PopupButton],
   selector: 'menu-bar',
   styleUrl: './menu-bar.scss',
   templateUrl: './menu-bar.html',

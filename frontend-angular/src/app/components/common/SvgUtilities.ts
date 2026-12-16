@@ -11,6 +11,7 @@ export class SvgUtilities {
         svgHtml = getCheckCircleIcon();
         break;
       case 'logo':
+      case 'checkSquare':
         svgHtml = getCheckSquareIcon();
         break;
       case 'circle':

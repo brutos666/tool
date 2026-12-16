@@ -10,6 +10,7 @@ import { NodeElement } from '../common/NodeElement.js';
 import { CheckBox } from '../check-box/check-box.js';
 import { FocusableButton } from '../action-button/focusable-button';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [TextInput, Toolbar, CheckBox, FocusableButton],
@@ -21,6 +22,7 @@ export class Item extends NodeElement {
   name = 'Item';
 
   private itemService = inject(ItemService);
+  protected modeService = inject(ModeService);
   private placeHolderService = inject(PlaceHolderService);
 
   layoutData = input.required<Layout>();
@@ -75,6 +77,13 @@ export class Item extends NodeElement {
   constructor() {
     super();
     effect(() => {
+      if (!this.modeService.isWriteMode()) {
+        this.showAddInto.set(false);
+        this.showAddUnder.set(false);
+        this.showDelete.set(false);
+        this.showUndoDelete.set(false);
+        return;
+      }
       const deleted = this.deleted();
       const readOnly = this.readOnly();
       const leaf = this.leaf();
@@ -108,7 +117,7 @@ export class Item extends NodeElement {
   }
 
   hasDone(layout: Layout) {
-    return [Layout.Todo].includes(layout);
+    return this.modeService.isWorkMode() && [Layout.Todo].includes(layout);
   }
   hasFooterToolbar(layout: Layout) {
     return layout === Layout.Title || layout === Layout.Todo;

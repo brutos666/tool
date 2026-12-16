@@ -1,11 +1,13 @@
 <article
   class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
   <header class="item__header">
+    @if (this.hasDone(layoutData())) {
     <check-box class="item__checkbox" #done [id]="itemForm().id + '-done'" label="Effectué/non effectué"
       [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
       [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
       [disabled]="itemForm().deleted()">
     </check-box>
+    }
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
       [placeholder]="'Saisir le titre'">

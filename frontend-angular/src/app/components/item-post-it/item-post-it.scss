@@ -90,9 +90,6 @@
 }
 /** faire disparaître des éléments lorsque le post it devient petit **/
 @container (inline-size < 8cqi) {
-  .item.item--post-it .item__checkbox {
-    display: none;
-  }
   .item.item--post-it .item__button-add {
       display: none;
   }
