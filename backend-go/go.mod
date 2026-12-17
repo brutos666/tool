@@ -8,6 +8,8 @@ require (
 	github.com/magiconair/properties v1.18.12
 	github.com/mvrahden/go-test v1.37.0
 	github.com/wailsapp/wails/v3 v3.1.0
+	github.com/yuin/goldmark-astquery v1.0.1
+	github.com/yuin/goldmark/v2 v2.2.0
 	modernc.org/sqlite v1.62.0
 )
 

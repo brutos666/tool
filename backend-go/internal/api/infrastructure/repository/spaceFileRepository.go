@@ -13,6 +13,7 @@ import (
 
 	"goTool/internal/api/domain"
 	"goTool/internal/api/domain/domainMessage"
+	"goTool/internal/api/infrastructure/markdown"
 )
 
 const CSV_SEPARATOR = ';'
@@ -24,6 +25,9 @@ func SpaceFile() domain.SpaceFileRepository {
 }
 
 func (repo *spaceFRepository) Load(ctx context.Context, sourceFile domain.FileReader) ([]*domain.Space, error) {
+	if strings.HasSuffix(sourceFile.FileName(), ".md") {
+		return markdown.Parse(sourceFile)
+	}
 	flatItems, err := convertCsvToFlatItems(sourceFile)
 	if err != nil {
 		return nil, err

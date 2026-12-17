@@ -19,9 +19,10 @@ type Spaces struct {
 	list []*Space
 }
 
-func (spaces Spaces) GetList() []*Space      { return spaces.list }
-func (spaces *Spaces) SetList(list []*Space) { spaces.list = list }
-func (spaces *Spaces) AddSpace(space *Space) { spaces.list = append(spaces.list, space) }
+func (spaces Spaces) GetList() []*Space        { return spaces.list }
+func (spaces *Spaces) SetList(list []*Space)   { spaces.list = list }
+func (spaces *Spaces) AddSpace(space *Space)   { spaces.list = append(spaces.list, space) }
+func (spaces *Spaces) AddSpaces(list []*Space) { spaces.list = append(spaces.list, list...) }
 func (spaces Spaces) GetDeleteIds() []string {
 	ids := make([]string, 0)
 	for index := range spaces.list {
