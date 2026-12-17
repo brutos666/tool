@@ -2,10 +2,10 @@
 <article class="item {{getClassForCRUDMode(crudModeData())}} {{getClassForLayout(layoutData())}}"
   [id]="itemForm().id + '-article'">
   <header class="item__header">
-    <check-box #done [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)" label="Effectué/non effectué"
-      [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
-      [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
-      [disabled]="itemForm().deleted()">
+    <check-box #done [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)"
+      [label]="itemForm().title() + ': ' + (itemForm().done() ? 'terminée': 'à faire')" [checked]="itemForm().done()"
+      (checkedChange)="itemForm().done.set($event)" [indeterminate]="itemForm().indeterminate()"
+      (indeterminateChange)="itemForm().indeterminate.set($event)" [disabled]="itemForm().deleted()">
     </check-box>
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"

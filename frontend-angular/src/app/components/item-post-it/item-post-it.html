@@ -2,7 +2,8 @@
   class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
   <header class="item__header">
     <check-box class="item__checkbox" [hidden]="!hasDone(layoutData())" #done [id]="itemForm().id + '-done'"
-      label="Effectué/non effectué" [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
+      [label]="itemForm().title() + ': ' + (itemForm().done() ? 'terminée': 'à faire')" [checked]="itemForm().done()"
+      [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
       [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
       [disabled]="itemForm().deleted()">
     </check-box>
