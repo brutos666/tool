@@ -1,7 +1,7 @@
 <article
   class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
   <header class="item__header">
-    <check-box class="item__checkbox" [class.hidden]="!hasDone(layoutData())" #done [id]="itemForm().id + '-done'"
+    <check-box class="item__checkbox" [hidden]="!hasDone(layoutData())" #done [id]="itemForm().id + '-done'"
       label="Effectué/non effectué" [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
       [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
       [disabled]="itemForm().deleted()">
@@ -12,16 +12,16 @@
     </text-input>
     <toolbar class="item__toolbar" [buttons]="[]" aria-controls="itemArticle" class="item__toolbar"
       label="Barre d'outils de la tâche">
-      <button focusable class="item__button-add" [class.hidden]="!showAddUnder()" [data]="addUnderAction"
+      <button focusable class="item__button-add" [hidden]="!showAddUnder()" [data]="addUnderAction"
         [buttonType]="'icon'" [tooltip]="addUnderAction.description"
         (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
         (mouseleave)="placeHolderService.removePlaceHolder()"
         (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
         (blur)="placeHolderService.removePlaceHolder()">
       </button>
-      <button focusable [class.hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
         [tooltip]="deleteAction.description"></button>
-      <button focusable [class.hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
         [tooltip]="undoToDeleteAction.description"></button>
     </toolbar>
   </header>

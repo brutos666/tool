@@ -16,7 +16,7 @@ import { LabelInput } from '../label-input/label-input.js';
   selector: 'field',
   styleUrl: './field.scss',
   templateUrl: './field.html',
-  hostDirectives: [Focusable],
+  hostDirectives: [{ directive: Focusable, inputs: ['hidden'] }],
   providers: [{ provide: NodeElement, useExisting: Field }],
   host: {
     '[class.label-left]': 'showLabel()',

@@ -1,4 +1,4 @@
-<button noFocusable #toggle class="tree__toggle" [class.hidden]="isLeaf()" [data]="toggleIcon" [buttonType]="'icon'"
+<button noFocusable #toggle class="tree__toggle" [hidden]="isLeaf()" [data]="toggleIcon" [buttonType]="'icon'"
   [tooltip]="toggleIcon.description">
   @if (treeData().childModified()) {
   <span class="dot"></span>

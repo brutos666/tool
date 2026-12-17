@@ -16,7 +16,7 @@ import { LabelInput } from '../label-input/label-input.js';
   selector: 'check-box',
   styleUrl: './check-box.scss',
   templateUrl: './check-box.html',
-  hostDirectives: [Focusable],
+  hostDirectives: [{ directive: Focusable, inputs: ['hidden'] }],
   providers: [{ provide: NodeElement, useExisting: CheckBox }],
 })
 export class CheckBox extends NodeElement implements AfterViewInit {

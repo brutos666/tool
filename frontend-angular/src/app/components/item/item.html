@@ -2,8 +2,8 @@
 <article class="item {{getClassForCRUDMode(crudModeData())}} {{getClassForLayout(layoutData())}}"
   [id]="itemForm().id + '-article'">
   <header class="item__header">
-    <check-box #done [id]="itemForm().id + '-done'" [class.hidden]="!hasDone(layout)" label="Effectué/non effectué"
-      [checked]="itemForm().done()" [class.hidden]="!hasDone(layout)" (checkedChange)="itemForm().done.set($event)"
+    <check-box #done [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)" label="Effectué/non effectué"
+      [checked]="itemForm().done()" (checkedChange)="itemForm().done.set($event)"
       [indeterminate]="itemForm().indeterminate()" (indeterminateChange)="itemForm().indeterminate.set($event)"
       [disabled]="itemForm().deleted()">
     </check-box>
@@ -14,18 +14,18 @@
 
     <toolbar [buttons]="[]" [aria-controls]="itemForm().id + '-article'" class="item__toolbar"
       label="Barre d'outils de la tâche">
-      <button focusable [class.hidden]="!showAddUnder()" [data]="addUnderAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showAddUnder()" [data]="addUnderAction" [buttonType]="'icon'"
         [tooltip]="addUnderAction.description"
         (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
         (mouseleave)="placeHolderService.removePlaceHolder()"
         (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
         (blur)="placeHolderService.removePlaceHolder()">
       </button>
-      <button focusable [class.hidden]="!showAddInto()" [data]="addIntoAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showAddInto()" [data]="addIntoAction" [buttonType]="'icon'"
         [tooltip]="addIntoAction.description"></button>
-      <button focusable [class.hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
         [tooltip]="deleteAction.description"></button>
-      <button focusable [class.hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
+      <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
         [tooltip]="undoToDeleteAction.description"></button>
     </toolbar>
   </header>

@@ -1,4 +1,13 @@
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
 import { Navigate } from '../components/common/Navigate.js';
 import { Navigable } from '../components/common/Navigable.js';
 
@@ -12,6 +21,8 @@ import { Navigable } from '../components/common/Navigable.js';
 export class Focusable implements Navigable {
   name = 'Focusable';
 
+  hidden = input<boolean>(false);
+
   protected accessible: boolean = false;
   protected mustGiveFocus: boolean = false;
   protected containFocus: boolean = false;
@@ -23,8 +34,6 @@ export class Focusable implements Navigable {
   private destroyRef = inject(DestroyRef);
 
   constructor() {
-    // S'enregistrer auprès de la navigation parente
-    this.parentNav?.registerChild(this);
     this.destroyRef.onDestroy(() => this.parentNav?.unregisterChild(this));
     afterNextRender({
       // Note : après toutes les modifications appliquées au DOM suite des changements (signal, événement)
@@ -32,7 +41,18 @@ export class Focusable implements Navigable {
         this.applyTabAccess();
       },
     });
+    effect(() => {
+      const hidden = this.hidden();
+      untracked(() => {
+        if (hidden) {
+          this.parentNav?.unregisterChild(this);
+        } else {
+          this.parentNav?.registerChild(this);
+        }
+      });
+    });
   }
+
   getParentNavigation(): Navigate | null {
     return this.parentNav;
   }

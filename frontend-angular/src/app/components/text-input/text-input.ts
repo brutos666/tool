@@ -20,7 +20,7 @@ import { Focusable } from '../../directives/focusable';
   selector: 'text-input',
   styleUrl: './text-input.scss',
   templateUrl: './text-input.html',
-  hostDirectives: [Focusable],
+  hostDirectives: [{ directive: Focusable, inputs: ['hidden'] }],
   providers: [{ provide: NodeElement, useExisting: TextInput }],
   host: {
     '[class.empty]': 'empty()',

@@ -37,6 +37,7 @@ import { LayoutService } from '../../services/layout-service.js';
     '[aria-label]': 'treeData().getContent().getTitle()',
     '[aria-selected]': 'itemService.isCurrentItem(treeData())',
     '[aria-expanded]': 'isLeaf() ? null : this.treeNavigation.openState()',
+    orientation: 'vertical',
   },
 })
 export class Tree extends NodeElement implements OnInit, AfterViewInit {

@@ -12,10 +12,11 @@ import { InfoTooltip } from '../../directives/info-tooltip.js';
   styleUrl: './action-button.scss',
   templateUrl: './action-button.html',
   standalone: true,
-  providers: [
-    { provide: NodeElement, useExisting: FocusableButton },
+  providers: [{ provide: NodeElement, useExisting: FocusableButton }],
+  hostDirectives: [
+    { directive: Focusable, inputs: ['hidden'] },
+    { directive: InfoTooltip, inputs: ['tooltip'] },
   ],
-  hostDirectives: [Focusable, { directive: InfoTooltip, inputs:['tooltip']}],
 })
 export class FocusableButton extends ActionButton {
   tooltip = input.required();
