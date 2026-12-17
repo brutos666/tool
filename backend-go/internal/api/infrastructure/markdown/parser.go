@@ -25,7 +25,7 @@ func Parse(reader domain.FileReader) ([]*domain.Space, error) {
 
 	p := parser.New()
 	doc := p.Parse(data)
-	return parseChildren(doc, data, 0)
+	return parseChildren(doc, data)
 }
 
 func newSpace(title, content string) *domain.Space {
@@ -40,7 +40,7 @@ func newSpace(title, content string) *domain.Space {
 	return space
 }
 
-func parseChildren(parent ast.Node, data []byte, level int) ([]*domain.Space, error) {
+func parseChildren(parent ast.Node, data []byte) ([]*domain.Space, error) {
 	rootSpace := newSpace("Root", "")
 	stack := utilities.Stack[*domain.Space]{}
 	stack.Push(rootSpace)
@@ -140,13 +140,4 @@ func parseList(list *ast.List, data []byte) ([]*domain.Space, error) {
 	}
 
 	return spaces, nil
-}
-
-func splitTitle(value string) (string, string) {
-	title, content, found := strings.Cut(value, ":")
-	if !found {
-		return strings.TrimSpace(value), ""
-	}
-
-	return strings.TrimSpace(title), strings.TrimSpace(content)
 }

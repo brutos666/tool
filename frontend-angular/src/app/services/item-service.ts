@@ -104,6 +104,9 @@ export class ItemService {
   }
 
   public exportItem(item: TreeData<ItemData>, fileName: string) {
+    if (fileName.endsWith('.md')) {
+      return this.convertMarkdown(item, fileName);
+    }
     return this.export(item, fileName);
   }
 
@@ -125,6 +128,11 @@ export class ItemService {
     const title = new DOMParser()
       .parseFromString(currentItem.getContent().getTitle(), 'text/html')
       .body.textContent.replaceAll(' ', '_');
+    // Si le fichier termine par une extension, ne pas en ajouter une
+    const regex = /\.[^.]+$/i;
+    if (regex.test(title)) {
+      return title;
+    }
     return `${title}.txt`;
   }
 
@@ -184,6 +192,18 @@ export class ItemService {
     const treeInfosData = this.getTreeInfoData(parentItem, treeItem);
     const requestObservable = this.http.post<Blob>(
       `/api/export/items?file=${fileName}`,
+      treeInfosData,
+      this.requestService.getFileOptions(this.exportNotificationMessage),
+    );
+    return this.requestService.get<Blob>(requestObservable);
+  }
+
+  private convertMarkdown(treeItem: TreeData<ItemData>, fileName: string) {
+    const rootItem = this.rootItemSubject.value;
+    const parentItem = rootItem.getTreeByTreeId(treeItem.getParentTreeItemId());
+    const treeInfosData = this.getTreeInfoData(parentItem, treeItem);
+    const requestObservable = this.http.post<Blob>(
+      `/api/convertMarkdown/items?file=${fileName}`,
       treeInfosData,
       this.requestService.getFileOptions(this.exportNotificationMessage),
     );

@@ -11,6 +11,7 @@ const (
 	ITEM_OPEN           string = "/api/item/open"
 	ITEM_IMPORT         string = "/api/import/items"
 	ITEM_EXPORT         string = "/api/export/items"
+	ITEM_CONVERT_MD     string = "/api/convertMarkdown/items"
 	FILE_INFOS          string = "/api/file/infos"
 	FILE_REGISTER       string = "/api/file/register"
 	FILE_REGISTER_SAVED string = "/api/file/registerLastSaved"

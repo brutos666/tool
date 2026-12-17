@@ -36,6 +36,10 @@ func (repo *spaceFRepository) Load(ctx context.Context, sourceFile domain.FileRe
 	return spaces, nil
 }
 
+func (repo *spaceFRepository) ConvertToMarkdown(ctx context.Context, nodeSpace domain.NodeSpace) (*bytes.Buffer, error) {
+	return markdown.ConvertToMarkdown(nodeSpace.GetSpace())
+}
+
 func (repo *spaceFRepository) Write(ctx context.Context, nodeSpace domain.NodeSpace) (*bytes.Buffer, error) {
 	var buf bytes.Buffer
 	// BOM UTF-8 : Excel reconnaît ainsi l'encodage (accents)
