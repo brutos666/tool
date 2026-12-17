@@ -1,4 +1,4 @@
-.tree__element {
+.tree__list {
   padding-left: var(--icon-size);
 }
 
@@ -25,18 +25,10 @@
 }
 
 /** Comportement **/
-:host.tree--leaf > .tree__toggle {
-  pointer-events: none;
-  display: none;
-}
 
 /* -- Apparence -- */
 :host > .tree__toggle {
   border-radius: 0;
-}
-/* Le bouton doit avoir le même comportement que son voisin */
-.tree__toggle:has(+ [aria-selected="true"]) {
-  background-color: var(--much-lighter-primary);
 }
 .tree__content {
   border-left: none;
@@ -59,8 +51,8 @@
 }
 
 /* Encadrer le noeud de l'arbre dont un enfant a le focus ou du drag&drop */
-.tree--node:has(> .tree__list > .tree__element > tree > .tree__content *:focus),
-.tree--node:has(> .tree__list > .tree__element > tree > .tree__content:focus) {
+.tree--node:has(> .tree__list > tree > .tree__content *:focus),
+.tree--node:has(> .tree__list > tree > .tree__content:focus) {
   outline: 1px solid var(--color-border-focus);
 }
 

@@ -86,10 +86,10 @@ export class DisplayPlaceHolder implements OnDestroy {
   }
 
   private getOrientation(): 'horizontal' | 'vertical' {
-    const elementWithOrientation = this.overElement.closest('[aria-orientation]');
+    const elementWithOrientation = this.overElement.closest('[orientation]');
     if (!elementWithOrientation) {
       return 'horizontal';
     }
-    return elementWithOrientation.getAttribute('aria-orientation') as 'horizontal' | 'vertical';
+    return elementWithOrientation.getAttribute('orientation') as 'horizontal' | 'vertical';
   }
 }

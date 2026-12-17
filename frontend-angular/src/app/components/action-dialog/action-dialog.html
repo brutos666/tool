@@ -3,11 +3,11 @@
     <button focusable hide-button-directive [(show)]="show" class="close" [data]="closeButton" [buttonType]="'icon'"
       [tooltip]="closeButton.description"></button>
     @if (actionType() === 'infos') {
-    <icon class="icon" name="logo"></icon>
+    <icon class="icon" name="logo" aria-hidden="true"></icon>
     }
-    <h3 id="dialog_label">{{title()}}</h3>
+    <h3 [id]="id() + 'dialog_label'">{{title()}}</h3>
   </header>
-  <div id="dialog_desc" class="description" [innerHTML]="message()"></div>
+  <div [id]="id() + 'dialog_desc'" class="description" [innerHTML]="message()"></div>
   <ng-content></ng-content>
   <footer>
     @if (actionType() !== 'infos') {

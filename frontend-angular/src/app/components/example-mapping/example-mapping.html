@@ -14,10 +14,10 @@
       <th class="sample-mapping__spacer"></th>
       <th class="sample-mapping__story-type"><span class="sample-mapping--type">Story</span></th>
     </tr>
-    <tr id="spaceRules" class="sample-mapping__row" aria-orientation="horizontal">
+    <tr class="sample-mapping__row">
       @for (child of treeData().getChildren(); track child.getTreeItemId()) {
       <th class="sample-mapping__rule">
-        <div class="sample-mapping__rule-item" aria-orientation="horizontal">
+        <div class="sample-mapping__rule-item" orientation="horizontal">
           <cell [attr.over-id]=child.getTreeItemId()>
             <item-post-it class="sample-mapping__rule-post-it" [treeData]="child"
               [layoutData]="ruleLayout"></item-post-it>
@@ -37,7 +37,7 @@
   </thead>
   <tbody>
     @for (row of samples(); track $index) {
-    <tr id="spaceSamples" class="sample-mapping__row">
+    <tr class="sample-mapping__row">
       @for (cell of row; track $index) {
       @if (cell === 0) {
       <td class="sample-mapping__samples"></td>
@@ -51,9 +51,11 @@
       </td>
       } @else {
       <td class="sample-mapping__samples">
-        <cell [attr.over-id]=cell.getTreeItemId()>
-          <item-post-it focusable-directive [treeData]="cell" [layoutData]="sampleLayout"></item-post-it>
-        </cell>
+        <div class="sample-mapping__sample-item" orientation="vertical">
+          <cell [attr.over-id]=cell.getTreeItemId()>
+            <item-post-it focusable-directive [treeData]="cell" [layoutData]="sampleLayout"></item-post-it>
+          </cell>
+        </div>
       </td>
       }
       }

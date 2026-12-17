@@ -1,16 +1,16 @@
 <button focusable popover-toggle-directive target="buttonChoices" [(opened)]="opened" #openButton class="open-button"
   popupRole="listbox" [data]="getSelectedButton()" [tooltip]="getSelectedButton().description" [buttonType]="'menu'"
   [hideLabel]="hideLabels()">
-  <icon name="chevronDown"></icon>
+  <icon name="chevronDown" aria-hidden="true"></icon>
 </button>
 
 <div popover-directive [(show)]="opened" [anchor]="this.openButton().nativeElement" [focusIndex]="getSelectedIndex()"
-  class="list" id="buttonChoices" role="listbox">
+  class="list" id="buttonChoices" role="listbox" [aria-label]="label()" aria-orientation="vertical">
   @for (option of buttons(); track option.id) {
   <li focusable-directive hide-button-directive [(show)]="opened" info-tooltip [tooltip]="option.description"
     class="element" role="option" [attr.aria-selected]="option.id === this.selected()" (click)="onClick( option.id)"
     (keydown.enter)="onEnter($event, option.id)">
-    <icon [name]="option.icon"></icon>
+    <icon [name]="option.icon" [aria-hidden]="!hideLabels()"></icon>
     @if (!hideLabels()) {
     {{ option.label }}
     }

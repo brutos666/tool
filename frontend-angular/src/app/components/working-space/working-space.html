@@ -9,11 +9,11 @@
 </div>
 }
 @case ('nav') {
-<aside #navSpace did="nav" class="working-space__aside" [class.hidden]="navHidden()"
+<aside #navSpace id="nav" class="working-space__aside" [class.hidden]="navHidden()"
   [class.working-space__nav--open]="this.layoutService.isPopupNavigation() && this.layoutService.isPanelNavigationOpen()"
   [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth"
   [attr.role]="this.layoutService.isPopupNavigation() ? 'dialog': null"
-  [aria-modal]="this.layoutService.isPopupNavigation()">
+  [aria-modal]="this.layoutService.isPopupNavigation() ? true : null" aria-label="Navigation">
   <workspace-nav>
     @if (this.layoutService.isPopupNavigation()) {
     <button focusable hide-button-directive [(show)]="this.layoutService.panelOpened" class="working-space__hide-nav"

@@ -15,10 +15,9 @@ import { ButtonRole, ButtonType } from '../common/Types.js';
     '[id]': 'data().id',
     class: 'clickable',
     '[class]': "buttonType() + '-button' + (data().isVisible() ? '': ' hidden')",
-    '[attr.aria-labelledby]': "data().id + '-label'",
     '[aria-label]': 'data().label',
     '[aria-description]': 'data().description',
-    '[attr.role]': 'role()',
+    '[attr.role]': "role() === 'button' ? null : role()",
     '(click)': 'onClick($event)',
   },
 })

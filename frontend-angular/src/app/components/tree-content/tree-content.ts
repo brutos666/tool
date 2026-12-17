@@ -17,9 +17,6 @@ import { EnterTabNavigation } from '../../directives/enter-tab-navigation.js';
       outputs: ['selectedChange'],
     },
   ],
-  host: {
-    'aria-label': 'Tâche',
-  },
 })
 export class TreeContent {
   treeData = input.required<TreeData<ItemData>>();

@@ -14,9 +14,9 @@ import { HideButton } from '../../directives/hide-button';
   providers: [{ provide: Navigable, useExisting: ActionDialog }],
   host: {
     '[id]': 'id()',
-    role: 'alertdialog',
-    'aria-labelledby': 'dialog_label',
-    'aria-describedby': 'dialog_desc',
+    '[attr.role]': "actionType() ==='confirm' ? 'alertdialog' : 'dialog'",
+    '[aria-labelledby]': "id() + 'dialog_label'",
+    '[aria-describedby]': "id() + 'dialog_desc'",
     'aria-modal': 'true',
   },
 })

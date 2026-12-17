@@ -15,9 +15,7 @@ import { Help } from '../common/HelpMessage.js';
   templateUrl: './tree-list.html',
   hostDirectives: [TreeListNavigation],
   host: {
-    '[attr.aria-orientation]': 'orientation()',
-    role: 'group',
-    'aria-label': 'Arbres',
+    '[attr.orientation]': 'orientation()',
   },
 })
 export class TreeList extends NodeElement {

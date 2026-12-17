@@ -22,8 +22,7 @@ import { PopupButton } from '../../directives/popover-toggle';
   templateUrl: './notification-center.html',
   hostDirectives: [ArrowNavigation],
   host: {
-    'aria-label': 'Centre de notification',
-    'aria-orientation': 'vertical',
+    orientation: 'vertical',
   },
 })
 export class NotificationCenter {

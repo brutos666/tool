@@ -5,18 +5,15 @@ import { FocusableButton } from '../action-button/focusable-button.js';
 import { Button } from '../action-button/button.js';
 
 @Component({
-  imports: [FocusableButton],
+  imports: [FocusableButton, ArrowNavigation],
   selector: 'menu-content',
   styleUrl: './menu.scss',
   templateUrl: './menu.html',
-  hostDirectives: [ArrowNavigation],
-  host: {
-    '[aria-label]': 'label()',
-  },
 })
 export class Menu extends NodeElement implements AfterViewInit {
   menuItems = input.required<Array<Button>>();
   label = input.required<string>();
+  orientation = input<'horizontal' | 'vertical'>('horizontal');
 
   @ViewChildren(FocusableButton) actionButtons!: QueryList<FocusableButton>;
 

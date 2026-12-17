@@ -1,4 +1,5 @@
-<menu class="menu" role="menu">
+<menu arrow-navigation-directive class="menu" role="menu" [aria-label]="label()" [aria-orientation]="orientation()"
+  [attr.orientation]="orientation()">
   @for (item of menuItems(); track item.label) {
   <li class="menu__element">
     <button focusable [data]="item" [buttonType]="'menu'" [role]="'menuitem'" [tooltip]="item.description"></button>

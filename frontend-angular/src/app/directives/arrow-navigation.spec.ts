@@ -45,7 +45,7 @@ describe('ArrowNavigation', () => {
   });
 
   it('should navigate to the right when right arrow key is down when menu is horizontal', async () => {
-    element.setAttribute('aria-orientation', 'horizontal');
+    element.setAttribute('orientation', 'horizontal');
     fixture.detectChanges();
     expect(document.activeElement).toBe(element.querySelector('[aria-label="Bouton 1"]'));
 
@@ -68,7 +68,7 @@ describe('ArrowNavigation', () => {
 
   it('should navigate to the right when right arrow key is down when menu is horizontal', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowRight' });
-    element.setAttribute('aria-orientation', 'horizontal');
+    element.setAttribute('orientation', 'horizontal');
     fixture.detectChanges();
 
     element.dispatchEvent(event);
@@ -86,7 +86,7 @@ describe('ArrowNavigation', () => {
 
   it('should not change focus when right arrow key is down when menu is vertical', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowRight' });
-    element.setAttribute('aria-orientation', 'vertical');
+    element.setAttribute('orientation', 'vertical');
     fixture.detectChanges();
 
     element.dispatchEvent(event);
@@ -96,7 +96,7 @@ describe('ArrowNavigation', () => {
 
   it('should navigate to the left when left arrow key is down and menu is horizontal and current focus on last item', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowLeft' });
-    element.setAttribute('aria-orientation', 'horizontal');
+    element.setAttribute('orientation', 'horizontal');
     fixture.detectChanges();
 
     component.setFocusIndex(2);
@@ -117,7 +117,7 @@ describe('ArrowNavigation', () => {
 
   it('should not change focus when left arrow key is down and menu is vertical and current focus on last item', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowLeft' });
-    element.setAttribute('aria-orientation', 'vertical');
+    element.setAttribute('orientation', 'vertical');
     component.setFocusIndex(2);
     fixture.detectChanges();
 
@@ -128,7 +128,7 @@ describe('ArrowNavigation', () => {
 
   it('should navigate to the down when down arrow key is down when menu is vertical', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowDown' });
-    element.setAttribute('aria-orientation', 'vertical');
+    element.setAttribute('orientation', 'vertical');
     fixture.detectChanges();
 
     element.dispatchEvent(event);
@@ -146,7 +146,7 @@ describe('ArrowNavigation', () => {
 
   it('should not change focus when down arrow key is down and menu is horizontal', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowDown' });
-    element.setAttribute('aria-orientation', 'horizontal');
+    element.setAttribute('orientation', 'horizontal');
     fixture.detectChanges();
 
     element.dispatchEvent(event);
@@ -156,7 +156,7 @@ describe('ArrowNavigation', () => {
 
   it('should navigate to up when up arrow key is down and menu is vertical and current focus on last item', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowUp' });
-    element.setAttribute('aria-orientation', 'vertical');
+    element.setAttribute('orientation', 'vertical');
     component.setFocusIndex(2);
     fixture.detectChanges();
 
@@ -175,7 +175,7 @@ describe('ArrowNavigation', () => {
 
   it('should not change focus when up arrow key is down and menu is horizontal and current focus on last item', async () => {
     const event = new KeyboardEvent('keydown', { key: 'ArrowUp' });
-    element.setAttribute('aria-orientation', 'horizontal');
+    element.setAttribute('orientation', 'horizontal');
     component.setFocusIndex(2);
     fixture.detectChanges();
 

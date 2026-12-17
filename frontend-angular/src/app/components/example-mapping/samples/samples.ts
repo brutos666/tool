@@ -15,7 +15,7 @@ import { ItemService } from '../../../services/item-service.js';
   styleUrl: './samples.scss',
   templateUrl: './samples.html',
   host: {
-    'aria-orientation': 'vertical',
+    orientation: 'vertical',
   },
 })
 // Rule contient une règle et la liste des examples ou questions

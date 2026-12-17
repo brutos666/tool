@@ -23,6 +23,8 @@ import { PopupButton } from '../../directives/popover-toggle';
   templateUrl: './menu-bar.html',
   hostDirectives: [MenuOrientation],
   host: {
+    role: 'menubar',
+    'aria-orientation': 'horizontal',
     '[aria-label]': 'label()',
   },
 })

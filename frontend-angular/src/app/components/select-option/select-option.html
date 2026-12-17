@@ -3,11 +3,11 @@
   [hideLabel]="true">
   <span class="check">{{ this.selected() === this.default() ? '✓' : '' }}</span>
   {{ this.getSelectedLabel() }}
-  <icon name="chevronDown"></icon>
+  <icon name="chevronDown" aria-hidden="true"></icon>
 </button>
 
 <div popover-directive [(show)]="opened" [anchor]="this.openButton().nativeElement" [focusIndex]="getSelectedIndex()"
-  class="list" id="choices" role="listbox">
+  class="list" id="choices" role="listbox" [aria-label]="label()" aria-orientation="vertical">
   @for (option of options(); track option.id) {
   <li focusable-directive hide-button-directive [(show)]="opened" target="choices" class="element" role="option"
     [attr.aria-selected]="option.id === this.selected()" (click)="onClick( option.id)"

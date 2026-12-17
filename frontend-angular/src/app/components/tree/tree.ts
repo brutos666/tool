@@ -1,10 +1,10 @@
 import {
   AfterViewInit,
   Component,
+  computed,
   effect,
   inject,
   input,
-  model,
   OnInit,
   ViewChild,
 } from '@angular/core';
@@ -31,10 +31,12 @@ import { LayoutService } from '../../services/layout-service.js';
     '[attr.tree-item-id]': 'treeData().getTreeItemId()',
     '[class.child--modified]': 'treeData().childModified()',
     '[class.tree--node]': 'treeData().getChildren().length > 0',
-    '[class.tree--leaf]': 'treeData().getChildren().length === 0',
+    '[class.tree--leaf]': 'isLeaf()',
     '[class.tree--root]': 'isRoot()',
     role: 'treeitem',
-    'aria-label': 'Arbre',
+    '[aria-label]': 'treeData().getContent().getTitle()',
+    '[aria-selected]': 'itemService.isCurrentItem(treeData())',
+    '[aria-expanded]': 'isLeaf() ? null : this.treeNavigation.openState()',
   },
 })
 export class Tree extends NodeElement implements OnInit, AfterViewInit {
@@ -47,6 +49,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   treeData = input.required<TreeData<ItemData>>();
   layoutData = input.required<Layout>();
   isRoot = input<boolean>(false);
+  isLeaf = computed(() => this.treeData().getChildren().length === 0);
   selectable = input<boolean>(false);
 
   @ViewChild('toggle') toggleComponent!: NoFocusableButton;
@@ -82,7 +85,6 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
     if (!treeList) {
       return;
     }
-    element.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       treeList.classList.remove('hidden');
     } else {

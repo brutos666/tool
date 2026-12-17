@@ -1,4 +1,4 @@
-<button noFocusable #toggle class="tree__toggle" [data]="toggleIcon" [buttonType]="'icon'"
+<button noFocusable #toggle class="tree__toggle" [class.hidden]="isLeaf()" [data]="toggleIcon" [buttonType]="'icon'"
   [tooltip]="toggleIcon.description">
   @if (treeData().childModified()) {
   <span class="dot"></span>
@@ -7,15 +7,13 @@
 <tree-content class="tree__content" [selectable]="selectable()" [selected]="this.itemService.isCurrentItem(treeData())"
   (selectedChange)="$event && this.onSelected()" [layoutData]="layoutData()" [treeData]="treeData()">
 </tree-content>
-<ul #treeList class="tree__list hidden" aria-orientation="vertical" role="group">
+<ul #treeList class="tree__list hidden" role="group">
   @for (child of treeData().getChildren(); track child.getTreeItemId()) {
-  <li class="tree__element">
-    @if (selectable()) {
-    <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [layoutData]="layoutData()">
-    </tree>
-    } @else {
-    <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [layoutData]="layoutData()"></tree>
-    }
-  </li>
+  @if (selectable()) {
+  <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [layoutData]="layoutData()">
+  </tree>
+  } @else {
+  <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [layoutData]="layoutData()"></tree>
+  }
   }
 </ul>
