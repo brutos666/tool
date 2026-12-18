@@ -23,6 +23,7 @@ enum Mode {
 }
 
 enum View {
+  Navigation = 'Nav',
   CheckList = 'Check',
   ExampleMapping = 'Example',
 }

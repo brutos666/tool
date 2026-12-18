@@ -8,7 +8,7 @@ import { TreeList } from '../tree-list/tree-list';
 import { DisplayPlaceHolder } from '../../directives/display-place-holder';
 import { SpaceFooter } from '../space/space-footer';
 import { FocusableButton } from '../action-button/focusable-button';
-import { Layout } from '../common/Types.js';
+import { Layout, View } from '../common/Types.js';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
@@ -37,7 +37,9 @@ export class WorkspaceTodoList {
 
   treeData = input.required<TreeData<ItemData>>();
 
-  mainLayout: Layout = Layout.Todo;
+  todoLayout: Layout = Layout.Todo;
+  checkListView = View.CheckList;
+
   mainAddButton: Button = new Button(
     'addNewItem',
     'Ajouter un élément',

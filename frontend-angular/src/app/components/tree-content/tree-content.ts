@@ -1,7 +1,7 @@
-import { Component, input, model } from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { TreeData } from '../../data/tree-data.js';
 import { Item } from '../item/item.js';
-import { Layout } from '../common/Types.js';
+import { Layout, View } from '../common/Types.js';
 import { ItemData } from '../../data/item-data.js';
 import { EnterTabNavigation } from '../../directives/enter-tab-navigation.js';
 
@@ -20,7 +20,12 @@ import { EnterTabNavigation } from '../../directives/enter-tab-navigation.js';
 })
 export class TreeContent {
   treeData = input.required<TreeData<ItemData>>();
-  layoutData = input.required<Layout>();
+  view = input.required<View>();
   selectable = input<boolean>(false);
   selected = model<boolean>(false);
+
+  layoutData = computed(() => {
+    const view = this.view();
+    return view === View.CheckList ? Layout.Todo : Layout.Title;
+  });
 }

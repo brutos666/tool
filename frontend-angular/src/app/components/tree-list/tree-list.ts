@@ -4,7 +4,7 @@ import { Tree } from '../tree/tree.js';
 import { TreeListNavigation } from '../../directives/tree-list-navigation.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { ItemData } from '../../data/item-data.js';
-import { Layout } from '../common/Types.js';
+import { View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { Help } from '../common/HelpMessage.js';
 
@@ -24,7 +24,7 @@ export class TreeList extends NodeElement {
   itemService = inject(ItemService);
 
   dataList = input.required<Array<TreeData<ItemData>>>();
-  layoutData = input.required<Layout>();
+  view = input.required<View>();
   emptyMessage = input<string>(Help.NO_CHILD);
   orientation = input<'horizontal' | 'vertical'>('vertical');
   canBeSelected = input<boolean>(false);

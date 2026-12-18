@@ -5,15 +5,15 @@
   }
 </button>
 <tree-content class="tree__content" [selectable]="selectable()" [selected]="this.itemService.isCurrentItem(treeData())"
-  (selectedChange)="$event && this.onSelected()" [layoutData]="layoutData()" [treeData]="treeData()">
+  (selectedChange)="$event && this.onSelected()" [treeData]="treeData()" [view]="view()">
 </tree-content>
 <ul #treeList class="tree__list hidden" role="group" orientation="vertical">
   @for (child of treeData().getChildren(); track child.getTreeItemId()) {
   @if (selectable()) {
-  <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [layoutData]="layoutData()">
+  <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [view]="view()">
   </tree>
   } @else {
-  <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [layoutData]="layoutData()"></tree>
+  <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [view]="view()"></tree>
   }
   }
 </ul>

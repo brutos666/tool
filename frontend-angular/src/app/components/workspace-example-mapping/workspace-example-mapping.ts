@@ -16,7 +16,4 @@ import { ExampleMapping } from '../example-mapping/example-mapping';
 })
 export class WorkspaceExampleMapping {
   treeData = input.required<TreeData<ItemData>>();
-
-  storyLayout: Layout = Layout.Story;
-  rulesLayout: Layout = Layout.Rules;
 }

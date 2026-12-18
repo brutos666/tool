@@ -47,7 +47,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
 
   toggleIcon!: Button;
   treeData = input.required<TreeData<ItemData>>();
-  layoutData = input.required<Layout>();
+  view = input.required<View>();
   isRoot = input<boolean>(false);
   isLeaf = computed(() => this.treeData().getChildren().length === 0);
   selectable = input<boolean>(false);
@@ -70,7 +70,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {
     // Pour les TODO liste, on ouvre directement tous les arbres pour un niveau
-    if (this.isRoot() && this.layoutData() === Layout.Todo) {
+    if (this.isRoot() && this.view() === View.CheckList) {
       this.onOpenClose();
     }
   }

@@ -7,7 +7,7 @@ import { TreeList } from '../tree-list/tree-list';
 import { SpaceFooter } from '../space/space-footer';
 import { DisplayPlaceHolder } from '../../directives/display-place-holder';
 import { Button } from '../action-button/button.js';
-import { Layout } from '../common/Types.js';
+import { View } from '../common/Types.js';
 import { Help } from '../common/HelpMessage.js';
 import { ItemService } from '../../services/item-service.js';
 import { FocusableButton } from '../action-button/focusable-button';
@@ -34,7 +34,7 @@ export class WorkspaceNav {
 
   rootItem = this.itemService.rootItem;
 
-  navLayout: Layout = Layout.Title;
+  navView = View.Navigation;
   emptyStateNav = Help.NO_TREE;
 
   navAddButton: Button = new Button(
