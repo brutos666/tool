@@ -6,8 +6,9 @@ type Stack[E any] struct {
 	elements []E
 }
 
-func (s *Stack[E]) Push(element E) {
+func (s *Stack[E]) Push(element E) E {
 	s.elements = append(s.elements, element)
+	return element
 }
 
 func (s *Stack[E]) Pop() E {
@@ -17,7 +18,7 @@ func (s *Stack[E]) Pop() E {
 	return toDelete
 }
 
-func (s *Stack[E]) Last() E {
+func (s Stack[E]) Last() E {
 	lastIndex := len(s.elements) - 1
 	return s.elements[lastIndex]
 }
