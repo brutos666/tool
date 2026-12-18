@@ -58,11 +58,8 @@ export class TreeNavigation extends MoveNavigation {
 
   override interceptKeys() {
     const keys = [...super.interceptKeys(), 'ArrowLeft', 'ArrowRight'];
-    const orientation = this.getOrientation();
-    if (orientation === 'vertical') {
-      keys.push('ArrowUp');
-      keys.push('ArrowDown');
-    }
+    keys.push('ArrowUp');
+    keys.push('ArrowDown');
     return keys;
   }
 

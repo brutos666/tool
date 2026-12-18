@@ -7,7 +7,7 @@
 <tree-content class="tree__content" [selectable]="selectable()" [selected]="this.itemService.isCurrentItem(treeData())"
   (selectedChange)="$event && this.onSelected()" [layoutData]="layoutData()" [treeData]="treeData()">
 </tree-content>
-<ul #treeList class="tree__list hidden" role="group">
+<ul #treeList class="tree__list hidden" role="group" orientation="vertical">
   @for (child of treeData().getChildren(); track child.getTreeItemId()) {
   @if (selectable()) {
   <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [layoutData]="layoutData()">
