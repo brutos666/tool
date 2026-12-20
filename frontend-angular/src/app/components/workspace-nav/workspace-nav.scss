@@ -7,6 +7,8 @@
   display: flex;
   flex-direction: row;
   gap: var(--medium-gap);
+  font-size: var(--big-font-size);
+  font-weight: bold;
 }
 .add-button {
   min-height: 40px;
