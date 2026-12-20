@@ -4,7 +4,7 @@
 :host.empty .input[contenteditable][data-placeholder]::before {
   content: attr(data-placeholder);
   font-style: italic;
-  font-weight: 400;
+  font-weight: inherit;
   opacity: 0.7;
   pointer-events: none;
 }

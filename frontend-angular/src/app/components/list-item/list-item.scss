@@ -26,6 +26,10 @@
   flex-direction: row;
   flex-wrap: wrap;
 }
+.list-item__puces {
+  display: flex;
+  flex-direction: column;
+}
 
 .list-item__placeholder-section {
   display: flex;
@@ -36,6 +40,10 @@
 
 .list-item__cell {
   width: max-content;
+  padding: var(--global-padding);
+}
+.list-item__puce-cell {
+  padding: var(--small-padding);
 }
 .list-item__puce {
   width: max-content;

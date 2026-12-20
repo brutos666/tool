@@ -1,0 +1,17 @@
+<span> - </span>
+@let hasTitle = itemForm().title().length > 0;
+@let hasText = itemForm().text().length > 0;
+@if (hasTitle) {
+<text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
+  [class.bold]="hasText && hasTitle" [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)"
+  [disabled]="itemForm().deleted()" [placeholder]="placeHolderTitle()">
+</text-input>
+}
+@if (hasText && hasTitle) {
+<span> : </span>
+}
+@if (hasText) {
+<text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text" [value]="itemForm().text()"
+  (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderText()">
+</text-input>
+}

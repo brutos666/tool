@@ -1,11 +1,11 @@
 <div class="list-item">
-
   <item enter-tab-directive class="list-item__title"
     [hidden]="!modeService.isWriteMode() && treeData().getContent().getTitle().length === 0" [treeData]="treeData()"
     [layoutData]="titleLayout">
   </item>
-
-  <div arrow-navigation-directive class="list-item__content" orientation="horizontal">
+  @let writeMode = modeService.isWriteMode();
+  @if (writeMode) {
+  <div arrow-navigation-directive class="list-item__content" orientation='horizontal'>
     @for (child of treeData().getChildren(); track child.getTreeItemId()) {
     <div class="list-item__placeholder-section" orientation="horizontal">
       <cell class="list-item__cell" [attr.over-id]="child.getTreeItemId()">
@@ -14,4 +14,13 @@
     </div>
     }
   </div>
+  } @else {
+  <div arrow-navigation-directive class="list-item__puces" orientation='vertical'>
+    @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+    <cell class="list-item__puce-cell">
+      <item-puce [treeData]="child"></item-puce>
+    </cell>
+    }
+  </div>
+  }
 </div>

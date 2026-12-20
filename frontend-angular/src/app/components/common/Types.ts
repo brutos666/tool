@@ -9,6 +9,7 @@ enum Layout {
   Sample,
   Question,
   Section,
+  Puce,
 }
 
 enum Right {

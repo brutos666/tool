@@ -21,8 +21,10 @@
         [tooltip]="undoToDeleteAction.description"></button>
     </toolbar>
   </header>
-  <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
-    [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()" [value]="itemForm().text()"
-    (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderText()">
-  </text-input>
+  <div class="item__text-box" [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()">
+    <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
+      [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()" [value]="itemForm().text()"
+      (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderText()">
+    </text-input>
+  </div>
 </article>

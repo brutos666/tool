@@ -4,18 +4,21 @@
   <span class="dot"></span>
   }
 </button>
-<tree-content class="tree__content" [selectable]="selectable()" [selected]="this.itemService.isCurrentItem(treeData())"
-  (selectedChange)="$event && this.onSelected()" [treeData]="treeData()" [view]="view()">
-</tree-content>
-<ul #treeList class="tree__list hidden" role="group" orientation="vertical">
-  @for (child of treeData().getChildren(); track child.getTreeItemId()) {
-  @if (isSpecView() && child.getContent().getDisplay() === 'List') {
-  <list-item [treeData]="child"></list-item>
-  } @else if (selectable()) {
-  <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [view]="view()">
-  </tree>
-  } @else {
-  <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [view]="view()"></tree>
-  }
-  }
-</ul>
+<div class="tree">
+  <tree-content class="tree__content" [selectable]="selectable()"
+    [selected]="this.itemService.isCurrentItem(treeData())" (selectedChange)="$event && this.onSelected()"
+    [treeData]="treeData()" [view]="view()">
+  </tree-content>
+  <ul #treeList class="tree__list hidden" role="group" orientation="vertical">
+    @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+    @if (isSpecView() && child.getContent().getDisplay() === 'List') {
+    <list-item [treeData]="child"></list-item>
+    } @else if (selectable()) {
+    <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [view]="view()">
+    </tree>
+    } @else {
+    <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [view]="view()"></tree>
+    }
+    }
+  </ul>
+</div>
