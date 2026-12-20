@@ -8,6 +8,7 @@ enum Layout {
   Rules,
   Sample,
   Question,
+  Section,
 }
 
 enum Right {
@@ -26,6 +27,8 @@ enum View {
   Navigation = 'Nav',
   CheckList = 'Check',
   ExampleMapping = 'Example',
+  Specification = 'Spec',
+  List = 'List',
 }
 function getLabelView(view: View) {
   switch (view) {
@@ -33,6 +36,10 @@ function getLabelView(view: View) {
       return 'Check-list';
     case View.ExampleMapping:
       return 'Example mapping';
+    case View.Specification:
+      return 'Spécifications';
+    case View.List:
+      return 'Liste';
     default:
       return '';
   }
@@ -41,6 +48,8 @@ function getViews() {
   return [
     { id: View.CheckList, label: getLabelView(View.CheckList) },
     { id: View.ExampleMapping, label: getLabelView(View.ExampleMapping) },
+    { id: View.Specification, label: getLabelView(View.Specification) },
+    { id: View.List, label: getLabelView(View.List) },
   ];
 }
 

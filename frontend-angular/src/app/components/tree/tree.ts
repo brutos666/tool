@@ -19,9 +19,10 @@ import { Layout, View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { ViewService } from '../../services/view-service.js';
 import { LayoutService } from '../../services/layout-service.js';
+import { ListItem } from '../list-item/list-item.js';
 
 @Component({
-  imports: [NoFocusableButton, TreeContent],
+  imports: [NoFocusableButton, TreeContent, ListItem],
   selector: 'tree',
   styleUrl: './tree.scss',
   templateUrl: './tree.html',
@@ -50,7 +51,11 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   view = input.required<View>();
   isRoot = input<boolean>(false);
   isLeaf = computed(() => this.treeData().getChildren().length === 0);
+  display = computed(() => this.treeData().getContent().getDisplay());
+  isSpecView = computed(() => this.view() === View.Specification);
+  isCheckListView = computed(() => this.view() === View.CheckList);
   selectable = input<boolean>(false);
+  puceLayout = Layout.Rules;
 
   @ViewChild('toggle') toggleComponent!: NoFocusableButton;
 
@@ -70,7 +75,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   }
   ngAfterViewInit(): void {
     // Pour les TODO liste, on ouvre directement tous les arbres pour un niveau
-    if (this.isRoot() && this.view() === View.CheckList) {
+    if (this.isSpecView() || (this.isRoot() && this.isCheckListView())) {
       this.onOpenClose();
     }
   }

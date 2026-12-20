@@ -1,0 +1,14 @@
+<space>
+  <space-header>
+  </space-header>
+  <space-body>
+    <item-section enter-tab-directive [treeData]="treeData()" [title]="true"></item-section>
+    <tree-list display-place-holder-directive [overId]="this.placeHolderService.overId()"
+      [position]="this.placeHolderService.position()" [dataList]="treeData().getChildren()" [orientation]="'vertical'"
+      [view]="specView"></tree-list>
+  </space-body>
+  <space-footer>
+    <button focusable class="add-button" [data]="mainAddButton" [buttonType]="'item-like'"
+      [tooltip]="mainAddButton.description"></button>
+  </space-footer>
+</space>

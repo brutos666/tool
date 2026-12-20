@@ -25,6 +25,8 @@ import { LayoutService } from '../../services/layout-service.js';
 import { EnoughSpace } from '../../directives/enough-space';
 import { PopupButton } from '../../directives/popover-toggle';
 import { HideButton } from '../../directives/hide-button';
+import { WorkingSpecifications } from '../working-specifications/working-specifications';
+import { WorkspaceList } from '../workspace-list/workspace-list';
 
 @Component({
   imports: [
@@ -37,6 +39,8 @@ import { HideButton } from '../../directives/hide-button';
     FocusableButton,
     PopupButton,
     HideButton,
+    WorkingSpecifications,
+    WorkspaceList,
   ],
   standalone: true,
   selector: 'working-space',

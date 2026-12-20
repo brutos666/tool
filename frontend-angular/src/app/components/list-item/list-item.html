@@ -1,0 +1,15 @@
+<div class="list-item">
+
+  <item enter-tab-directive class=" list-item__title" [treeData]="treeData()" [layoutData]="titleLayout">
+  </item>
+
+  <div arrow-navigation-directive class="list-item__content" orientation="horizontal">
+    @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+    <div class="list-item__placeholder-section" orientation="horizontal">
+      <cell class="list-item__cell" [attr.over-id]="child.getTreeItemId()">
+        <item-post-it class="list-item__puce" [treeData]="child" [layoutData]="puceLayout"></item-post-it>
+      </cell>
+    </div>
+    }
+  </div>
+</div>

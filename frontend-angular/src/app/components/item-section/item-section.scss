@@ -1,0 +1,46 @@
+.item__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox__label {
+  display: none;
+}
+
+.item__title {
+  flex: 1;
+  font-weight: bold;
+}
+
+.item__text {
+  align-self: stretch;
+  flex: 1;
+}
+
+.item__title,
+.item__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+.item.item--status-orphan,
+.item.item--status-next-not-found,
+.item.item--status-total-orphan,
+.item.item--status-loop {
+  border: var(--color-error) solid 1px;
+}
+
+.item.item--crud-created .item__header::before,
+.item.item--crud-updated .item__header::before,
+.item.item--crud-deleted .item__header::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--status-color);
+  border: 2px solid var(--color-text-on-post-it);
+  margin: var(--small-margin);
+}
