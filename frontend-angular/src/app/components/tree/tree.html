@@ -10,7 +10,7 @@
 <ul #treeList class="tree__list hidden" role="group" orientation="vertical">
   @for (child of treeData().getChildren(); track child.getTreeItemId()) {
   @if (isSpecView() && child.getContent().getDisplay() === 'List') {
-  <list-item class="tree__list" [treeData]="child"></list-item>
+  <list-item [treeData]="child"></list-item>
   } @else if (selectable()) {
   <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [view]="view()">
   </tree>
