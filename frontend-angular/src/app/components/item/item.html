@@ -9,11 +9,12 @@
     </check-box>
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
-      [placeholder]="'Ex. Liste des courses'">
+      [placeholder]="placeHolderTitle()">
     </text-input>
 
     <toolbar [buttons]="[]" [aria-controls]="itemForm().id + '-article'" class="item__toolbar"
-      label="Barre d'outils de la tâche">
+      label="Barre d'outils de la tâche"
+      [hidden]="!showAddUnder() && !showAddInto() && !showDelete() && !showUndoDelete()">
       <button focusable [hidden]="!showAddUnder()" [data]="addUnderAction" [buttonType]="'icon'"
         [tooltip]="addUnderAction.description"
         (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"

@@ -1,11 +1,11 @@
-import { Component, computed, effect, inject, input, signal, ViewChild } from '@angular/core';
+import { Component, computed, effect, inject, input, Signal, signal } from '@angular/core';
 import { ItemData } from '../../data/item-data.js';
 import { TextInput } from '../text-input/text-input';
 import { ItemService } from '../../services/item-service.js';
 import { Toolbar } from '../toolbar/toolbar.js';
 import { Button } from '../action-button/button.js';
 import { TreeData } from '../../data/tree-data.js';
-import { Layout, Right } from '../common/Types.js';
+import { Layout, Right, View } from '../common/Types.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { CheckBox } from '../check-box/check-box.js';
 import { FocusableButton } from '../action-button/focusable-button';
@@ -39,9 +39,28 @@ export class Item extends NodeElement {
   itemForm = computed(() => this.itemData().getItemForm());
   itemId = this.itemService.giveUniqueId();
   deleted = computed(() => this.itemForm().deleted());
+  display = computed(() => this.itemForm().display());
   readOnly = computed(() => this.itemForm().readOnly());
   leaf = computed(() => this.treeData().getChildren().length === 0);
   indeterminateState = false;
+
+  placeHolderTitle: Signal<string> = computed(() => {
+    if (!this.modeService.isWriteMode()) {
+      return '';
+    }
+    const display = this.display();
+    switch (display) {
+      case View.Specification:
+        return 'meta données';
+      case View.List:
+        return 'Règles/Liste';
+      default:
+        return 'Ex. Liste des courses';
+    }
+  });
+  placeHolderText: Signal<string> = computed(() =>
+    this.modeService.isWriteMode() ? 'Description' : '',
+  );
 
   crudModeData = computed(() => this.itemData().getCRUDMode());
 

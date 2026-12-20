@@ -1,6 +1,8 @@
 <div class="list-item">
 
-  <item enter-tab-directive class=" list-item__title" [treeData]="treeData()" [layoutData]="titleLayout">
+  <item enter-tab-directive class="list-item__title"
+    [hidden]="!modeService.isWriteMode() && treeData().getContent().getTitle().length === 0" [treeData]="treeData()"
+    [layoutData]="titleLayout">
   </item>
 
   <div arrow-navigation-directive class="list-item__content" orientation="horizontal">

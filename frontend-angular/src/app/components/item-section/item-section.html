@@ -1,7 +1,7 @@
 <article class="item {{getClassForCRUDMode(crudModeData())}} item--section">
   <header class="item__header">
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
-      [class.hidden]="itemForm().title().length === 0 && !modeService.isWriteMode()" [value]="itemForm().title()"
+      [hidden]="itemForm().title().length === 0 && !modeService.isWriteMode()" [value]="itemForm().title()"
       (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderTitle()">
     </text-input>
     <toolbar class="item__toolbar" [buttons]="[]" aria-controls="itemArticle" class="item__toolbar"
@@ -22,7 +22,7 @@
     </toolbar>
   </header>
   <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
-    [class.hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()" [value]="itemForm().text()"
+    [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()" [value]="itemForm().text()"
     (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderText()">
   </text-input>
 </article>

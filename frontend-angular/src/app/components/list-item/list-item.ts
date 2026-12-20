@@ -7,7 +7,7 @@ import { Cell } from '../example-mapping/cell/cell';
 import { ItemService } from '../../services/item-service.js';
 import { ArrowNavigation } from '../../directives/arrow-navigation';
 import { Item } from '../item/item';
-import { ViewService } from '../../services/view-service.js';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [ItemPostIt, Cell, ArrowNavigation, Item],
@@ -20,7 +20,7 @@ import { ViewService } from '../../services/view-service.js';
 })
 export class ListItem {
   private itemService = inject(ItemService);
-  viewService = inject(ViewService);
+  modeService = inject(ModeService);
 
   treeData = input.required<TreeData<ItemData>>();
 
