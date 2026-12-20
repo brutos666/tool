@@ -3,7 +3,7 @@ import { Mode } from '../components/common/Types.js';
 
 @Service()
 export class ModeService {
-  private mode = signal<Mode>(Mode.write);
+  private mode = signal<Mode>(Mode.work);
 
   getCurrentMode(): string {
     return this.getModeString(this.mode());

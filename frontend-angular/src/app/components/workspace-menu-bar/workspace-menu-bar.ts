@@ -51,13 +51,18 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   modeService = inject(ModeService);
   modeButtons: Array<Button> = [
     new Button(
+      'workMode',
+      'Réaliser/visualiser',
+      "Mode permettant la saisie de l'avancement",
+      'checkSquare',
+    ),
+    new Button(
       this.modeService.getModeString(Mode.write),
       'Écrire/Étude',
       'Mode permettant la saisie du travail à faire',
       'pencil',
     ),
     new Button('reorderMode', 'Réorganiser', 'Mode permettant de déplacer les éléments', 'move'),
-    new Button('workMode', 'Réaliser', "Mode permettant la saisie de l'avancement", 'checkSquare'),
   ];
 
   ngOnInit(): void {
@@ -231,22 +236,15 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   }
 
   onModeChange(modeId: string) {
-    let title = '';
-    let message = '';
     if (modeId === 'workMode') {
       this.modeService.changeMode(Mode.work);
-      title = Notification.WORK_TITLE;
-      message = Notification.WORK_MODE;
     } else if (modeId === 'reorderMode') {
       this.modeService.changeMode(Mode.reorder);
-      title = Notification.REORDER_TITLE;
-      message = Notification.TODO;
+      this.modeService.changeMode(Mode.reorder);
+      this.notificationService.setHelp('modeHelp', Notification.REORDER_TITLE, Notification.TODO);
     } else if (modeId === 'writeMode') {
       this.modeService.changeMode(Mode.write);
-      title = Notification.WRITE_TITLE;
-      message = Notification.WRITE_MODE;
     }
-    this.notificationService.setHelp('modeHelp', title, message);
   }
 
   private proposeFileName() {
