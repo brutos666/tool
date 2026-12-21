@@ -4,13 +4,13 @@ import { ItemPostIt } from '../../item-post-it/item-post-it';
 import { TreeData } from '../../../data/tree-data.js';
 import { ItemData } from '../../../data/item-data.js';
 import { NodeElement } from '../../common/NodeElement.js';
-import { Cell } from '../cell/cell';
 import { FocusableButton } from '../../action-button/focusable-button';
 import { Button } from '../../action-button/button.js';
 import { ItemService } from '../../../services/item-service.js';
+import { CellItem } from '../../cell/cell-item';
 
 @Component({
-  imports: [ItemPostIt, Cell, FocusableButton],
+  imports: [ItemPostIt, FocusableButton, CellItem],
   selector: 'samples',
   styleUrl: './samples.scss',
   templateUrl: './samples.html',

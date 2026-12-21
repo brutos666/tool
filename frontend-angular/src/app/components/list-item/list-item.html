@@ -1,26 +1,14 @@
 <div class="list-item">
-  <item enter-tab-directive class="list-item__title"
-    [hidden]="!modeService.isWriteMode() && treeData().getContent().getTitle().length === 0" [treeData]="treeData()"
-    [layoutData]="titleLayout">
-  </item>
-  @let writeMode = modeService.isWriteMode();
-  @if (writeMode) {
-  <div arrow-navigation-directive class="list-item__content" orientation='horizontal'>
+  <cell-item class="list-item__title"
+    [hidden]="!modeService.isWriteMode() && treeData().getContent().getTitle().length === 0">
+    <item [treeData]="treeData()" [layoutData]="titleLayout">
+    </item>
+  </cell-item>
+  <div class="list-item__content">
     @for (child of treeData().getChildren(); track child.getTreeItemId()) {
-    <div class="list-item__placeholder-section" orientation="horizontal">
-      <cell class="list-item__cell" [attr.over-id]="child.getTreeItemId()">
-        <item-post-it class="list-item__puce" [treeData]="child" [layoutData]="puceLayout"></item-post-it>
-      </cell>
-    </div>
-    }
-  </div>
-  } @else {
-  <div arrow-navigation-directive class="list-item__puces" orientation='vertical'>
-    @for (child of treeData().getChildren(); track child.getTreeItemId()) {
-    <cell class="list-item__puce-cell">
+    <cell-item class="list-item__cell" [attr.over-id]="child.getTreeItemId()">
       <item-puce [treeData]="child"></item-puce>
-    </cell>
+    </cell-item>
     }
   </div>
-  }
 </div>

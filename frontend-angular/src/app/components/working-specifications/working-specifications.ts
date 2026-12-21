@@ -13,6 +13,7 @@ import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { ItemSection } from '../item-section/item-section';
 import { SpaceHeader } from '../space/space-header';
 import { TreeList } from '../tree-list/tree-list';
+import { CellItem } from '../cell/cell-item';
 
 @Component({
   imports: [
@@ -24,6 +25,7 @@ import { TreeList } from '../tree-list/tree-list';
     ItemSection,
     SpaceHeader,
     TreeList,
+    CellItem,
   ],
   selector: 'working-specifications',
   styleUrl: './working-specifications.scss',

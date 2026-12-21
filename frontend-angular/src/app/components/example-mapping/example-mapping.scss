@@ -42,6 +42,9 @@ item-post-it {
   width: 100%;
   height: 100%;
 }
+.sample-mapping__cell {
+  padding: var(--global-padding);
+}
 
 .sample-mapping__story-item {
   display: flex;

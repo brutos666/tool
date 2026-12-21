@@ -5,6 +5,9 @@
   flex-direction: column;
   overflow: hidden;
 }
+.header__spec {
+  margin: var(--global-margin);
+}
 
 .add-button {
   min-height: 40px;

@@ -7,13 +7,14 @@ import { ItemPostIt } from '../item-post-it/item-post-it';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { FocusableButton } from '../action-button/focusable-button';
-import { Cell } from './cell/cell';
 import { DisplayPlaceHolder } from '../../directives/display-place-holder';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { TableNavigation } from '../../directives/table-navigation';
+import { CellItem } from '../cell/cell-item.js';
+import { Cell } from '../cell/cell';
 
 @Component({
-  imports: [ItemPostIt, FocusableButton, Cell, DisplayPlaceHolder, TableNavigation],
+  imports: [ItemPostIt, FocusableButton, DisplayPlaceHolder, TableNavigation, CellItem, Cell],
   selector: 'example-mapping',
   styleUrl: './example-mapping.scss',
   templateUrl: './example-mapping.html',

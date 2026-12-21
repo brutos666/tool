@@ -1,7 +1,7 @@
 @for (child of treeDataSamples(); track child.getTreeItemId()) {
-<cell [attr.over-id]=child.getTreeItemId()>
+<cell-item [attr.over-id]=child.getTreeItemId()>
   <item-post-it [treeData]="child" [layoutData]="sampleLayout"></item-post-it>
-</cell>
+</cell-item>
 }
 <footer class="samples__footer">
   <button focusable [data]="addSampleButton" [buttonType]="'item-like'"

@@ -1,3 +1,4 @@
+<ng-content></ng-content>
 @for (treeData of dataList();track treeData.getTreeItemId()) {
 <div class="tree__element" role="tree" aria-orientation="vertical" [aria-label]="treeData.getContent().getTitle()">
   <tree [attr.over-id]=treeData.getTreeItemId() class="tree-list__tree" [selectable]="canBeSelected()"

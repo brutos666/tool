@@ -9,45 +9,19 @@
 }
 .list-item__title {
   position: absolute;
-  top: -11px;
+  top: -13px;
   left: 10px;
   width: auto;
   max-width: calc(100% - 20px);
   padding: 0 5px;
-  border: none;
-  outline: none;
   background: var(--color-bg-surface);
   font: inherit;
 }
-
 .list-item__content {
-  min-height: 40px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-.list-item__puces {
   display: flex;
   flex-direction: column;
 }
-
-.list-item__placeholder-section {
-  display: flex;
-  flex-direction: row;
-  min-width: 0;
-  width: max-content;
-}
-
 .list-item__cell {
-  width: max-content;
-  padding: var(--global-padding);
-}
-.list-item__puce-cell {
   padding: var(--small-padding);
-}
-.list-item__puce {
-  width: max-content;
-}
-.list-item__puce {
-  min-width: var(--post-it-width);
+  z-index:1;
 }

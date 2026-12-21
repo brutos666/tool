@@ -5,10 +5,10 @@
     <tr class="sample-mapping__row">
       <th [attr.colspan]="treeData().getChildren().length + 1">
         <div class="sample-mapping__story-item">
-          <cell class="sample-mapping__story-cell">
+          <cell-item class="sample-mapping__story-cell sample-mapping__cell">
             <item-post-it class="sample-mapping__story-post-it" [treeData]="treeData()"
               [layoutData]="storyLayout"></item-post-it>
-          </cell>
+          </cell-item>
         </div>
       </th>
       <th class="sample-mapping__spacer"></th>
@@ -18,15 +18,15 @@
       @for (child of treeData().getChildren(); track child.getTreeItemId()) {
       <th class="sample-mapping__rule">
         <div class="sample-mapping__rule-item" orientation="horizontal">
-          <cell [attr.over-id]=child.getTreeItemId()>
+          <cell-item [attr.over-id]="child.getTreeItemId()" class="sample-mapping__cell">
             <item-post-it class="sample-mapping__rule-post-it" [treeData]="child"
               [layoutData]="ruleLayout"></item-post-it>
-          </cell>
+          </cell-item>
         </div>
       </th>
       }
       <th class="sample-mapping__add-rule">
-        <cell>
+        <cell class="sample-mapping__cell">
           <button focusable [data]="addRuleButton" [buttonType]="'item-like'"
             [tooltip]="addRuleButton.description"></button>
         </cell>
@@ -43,7 +43,7 @@
       <td class="sample-mapping__samples"></td>
       } @else if (cell === 'sampleButton') {
       <td class="sample-mapping__samples sample-mapping__add-sample">
-        <cell>
+        <cell class="sample-mapping__cell">
           @let sampleButton = getSampleButton($index);
           <button focusable [data]="sampleButton" [buttonType]="'item-like'"
             [tooltip]="sampleButton.description"></button>
@@ -52,9 +52,9 @@
       } @else {
       <td class="sample-mapping__samples">
         <div class="sample-mapping__sample-item" orientation="vertical">
-          <cell [attr.over-id]=cell.getTreeItemId()>
+          <cell-item [attr.over-id]="cell.getTreeItemId()" class="sample-mapping__cell">
             <item-post-it focusable-directive [treeData]="cell" [layoutData]="sampleLayout"></item-post-it>
-          </cell>
+          </cell-item>
         </div>
       </td>
       }

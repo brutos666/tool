@@ -2,10 +2,13 @@
   <space-header>
   </space-header>
   <space-body>
-    <item-section enter-tab-directive [treeData]="treeData()" [title]="true"></item-section>
     <tree-list display-place-holder-directive [overId]="this.placeHolderService.overId()"
       [position]="this.placeHolderService.position()" [dataList]="treeData().getChildren()" [orientation]="'vertical'"
-      [view]="specView"></tree-list>
+      [view]="specView">
+      <cell-item class="header__spec">
+        <item-section [treeData]="treeData()" [title]="true"></item-section>
+      </cell-item>
+    </tree-list>
   </space-body>
   <space-footer>
     <button focusable class="add-button" [data]="mainAddButton" [buttonType]="'item-like'"
