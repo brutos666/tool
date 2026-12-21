@@ -3,13 +3,13 @@ import { Tree } from './tree';
 import { ItemData } from '../../data/item-data.js';
 import { inputBinding, Signal, signal } from '@angular/core';
 import { TreeData } from '../../data/tree-data.js';
-import { Layout } from '../common/Types.js';
+import { View } from '../common/Types.js';
 
 describe('Tree', () => {
   let component: Tree;
   let fixture: ComponentFixture<Tree>;
   let treeSignal: Signal<TreeData<ItemData>>;
-  let layoutDataSignal: Signal<Layout>;
+  let viewSignal: Signal<View>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -20,13 +20,10 @@ describe('Tree', () => {
       new ItemData('12', 'Truc', 'Y a ce truc à faire', 'TODO', '', '', ''),
     );
     treeSignal = signal<TreeData<ItemData>>(treeData);
-    layoutDataSignal = signal<Layout>(Layout.Todo);
+    viewSignal = signal<View>(View.CheckList);
 
     fixture = TestBed.createComponent(Tree, {
-      bindings: [
-        inputBinding('treeData', treeSignal),
-        inputBinding('layoutData', layoutDataSignal),
-      ],
+      bindings: [inputBinding('treeData', treeSignal), inputBinding('view', viewSignal)],
     });
     component = fixture.componentInstance;
     await fixture.whenStable();
