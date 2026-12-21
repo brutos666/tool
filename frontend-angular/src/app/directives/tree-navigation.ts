@@ -164,10 +164,12 @@ export class TreeNavigation extends MoveNavigation {
   }
 
   private getTreeChildNav(index: number): TreeNavigation | undefined {
-    return this.getTreeChildrenNav()[index - 1];
-  }
-  private getTreeChildrenNav(): TreeNavigation[] {
-    return this.navigables.slice(1).map((navigable) => navigable as TreeNavigation);
+    const children = this.navigables.slice(1);
+    const child = children[index - 1];
+    if (child instanceof TreeNavigation) {
+      return child;
+    }
+    return undefined;
   }
   private navigateInRoot() {
     return !this.getElement().closest('[role="treeitem"] [role="group"]');
