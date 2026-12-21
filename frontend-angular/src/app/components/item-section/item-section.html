@@ -1,30 +1,28 @@
-<article class="item {{getClassForCRUDMode(crudModeData())}} item--section">
+<article class="item {{getClassForCRUDMode(crudModeData())}} item--section" [id]="itemForm().id + '-article'">
   <header class="item__header">
     <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
       [hidden]="itemForm().title().length === 0 && !modeService.isWriteMode()" [value]="itemForm().title()"
       (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderTitle()">
     </text-input>
-    <toolbar class="item__toolbar" [buttons]="[]" aria-controls="itemArticle" class="item__toolbar"
-      label="Barre d'outils de la tâche">
-      <button focusable class="item__button-add" [hidden]="!showAddUnder()" [data]="addUnderAction"
-        [buttonType]="'icon'" [tooltip]="addUnderAction.description"
-        (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (mouseleave)="placeHolderService.removePlaceHolder()"
-        (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (blur)="placeHolderService.removePlaceHolder()">
-      </button>
-      <button focusable [hidden]="!showAddInto()" [data]="addIntoAction" [buttonType]="'icon'"
-        [tooltip]="addIntoAction.description"></button>
-      <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
-        [tooltip]="deleteAction.description"></button>
-      <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
-        [tooltip]="undoToDeleteAction.description"></button>
-    </toolbar>
+    <item-toolbar [title]="false" [treeData]="treeData()" [layoutData]="layoutData()"
+      [aria-controls]="itemForm().id + '-article'"></item-toolbar>
   </header>
   <div class="item__text-box" [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()">
     <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
+      [class.clamped]="!textExpanded() &&!this.modeService.isWriteMode()"
       [hidden]="itemForm().text().length === 0 && !modeService.isWriteMode()" [value]="itemForm().text()"
       (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderText()">
     </text-input>
+    <toolbar [buttons]="[]" label="Barre d'outils de la zone de texte" class="item__text-toolbar"
+      [hidden]="!showTextToolbar()">
+      <button focusable class="item__expand-btn" [buttonType]="'ghost'" [data]="expandButton"
+        [tooltip]="expandButton.description" [hidden]="textExpanded()">
+        <span class="chevron">▾</span>
+      </button>
+      <button focusable class="item__expand-btn" [buttonType]="'ghost'" [data]="reduceButton"
+        [tooltip]="reduceButton.description" [hidden]="!textExpanded()">
+        <span class="chevron">▴</span>
+      </button>
+    </toolbar>
   </div>
 </article>

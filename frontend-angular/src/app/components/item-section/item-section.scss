@@ -17,11 +17,34 @@
   border-radius: var(--border-radius);
   border: 1px solid var(--color-border);
   padding: var(--medium-padding);
+  position: relative;
+}
+.item__text-toolbar {
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 .item__text {
   align-self: stretch;
   flex: 1;
 }
+.item__text.clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.item__expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--medium-gap);
+  margin-top: var(--small-margin);
+  padding: var(--small-padding) var(--medium-padding);
+  font-size: calc(var(--font-size)*0.8);
+  border-radius: 999px;
+}
+
 
 .item__title,
 .item__text {

@@ -3,11 +3,10 @@ import { Item } from '../item/item.js';
 import { CheckBox } from '../check-box/check-box';
 import { TextInput } from '../text-input/text-input';
 import { Layout } from '../common/Types.js';
-import { Toolbar } from '../toolbar/toolbar';
-import { FocusableButton } from '../action-button/focusable-button';
+import { ItemToolbar } from '../item-toolbar/item-toolbar';
 
 @Component({
-  imports: [CheckBox, TextInput, Toolbar, FocusableButton],
+  imports: [CheckBox, TextInput, ItemToolbar],
   selector: 'item-post-it',
   styleUrl: './item-post-it.scss',
   templateUrl: './item-post-it.html',

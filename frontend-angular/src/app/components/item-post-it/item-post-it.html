@@ -1,5 +1,5 @@
-<article
-  class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}">
+<article class="item {{getClassForCRUDMode(crudModeData())}} item--post-it {{getClassColorForViewChoice(layoutData())}}"
+  [id]="itemForm().id + '-article'">
   <header class="item__header">
     <check-box class="item__checkbox" [hidden]="!hasDone(layoutData())" #done [id]="itemForm().id + '-done'"
       [label]="itemForm().title() + ': ' + (itemForm().done() ? 'terminée': 'à faire')" [checked]="itemForm().done()"
@@ -11,20 +11,8 @@
       [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
       [placeholder]="placeHolderTitle()">
     </text-input>
-    <toolbar class="item__toolbar" [buttons]="[]" aria-controls="itemArticle" class="item__toolbar"
-      label="Barre d'outils de la tâche">
-      <button focusable class="item__button-add" [hidden]="!showAddUnder()" [data]="addUnderAction"
-        [buttonType]="'icon'" [tooltip]="addUnderAction.description"
-        (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (mouseleave)="placeHolderService.removePlaceHolder()"
-        (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (blur)="placeHolderService.removePlaceHolder()">
-      </button>
-      <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
-        [tooltip]="deleteAction.description"></button>
-      <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
-        [tooltip]="undoToDeleteAction.description"></button>
-    </toolbar>
+    <item-toolbar [title]="false" [treeData]="treeData()" [layoutData]="layoutData()"
+      [aria-controls]="itemForm().id + '-article'"></item-toolbar>
   </header>
   <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
     [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"

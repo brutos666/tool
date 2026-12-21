@@ -2,32 +2,15 @@
 <article class="item {{getClassForCRUDMode(crudModeData())}} {{getClassForLayout(layoutData())}}"
   [id]="itemForm().id + '-article'">
   <header class="item__header">
-    <check-box #done [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)"
+    <check-box [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)"
       [label]="itemForm().title() + ': ' + (itemForm().done() ? 'terminée': 'à faire')" [checked]="itemForm().done()"
       (checkedChange)="itemForm().done.set($event)" [indeterminate]="itemForm().indeterminate()"
       (indeterminateChange)="itemForm().indeterminate.set($event)" [disabled]="itemForm().deleted()">
     </check-box>
-    <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
-      [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
-      [placeholder]="placeHolderTitle()">
+    <text-input [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title" [value]="itemForm().title()"
+      (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderTitle()">
     </text-input>
-
-    <toolbar [buttons]="[]" [aria-controls]="itemForm().id + '-article'" class="item__toolbar"
-      label="Barre d'outils de la tâche"
-      [hidden]="!showAddUnder() && !showAddInto() && !showDelete() && !showUndoDelete()">
-      <button focusable [hidden]="!showAddUnder()" [data]="addUnderAction" [buttonType]="'icon'"
-        [tooltip]="addUnderAction.description"
-        (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (mouseleave)="placeHolderService.removePlaceHolder()"
-        (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (blur)="placeHolderService.removePlaceHolder()">
-      </button>
-      <button focusable [hidden]="!showAddInto()" [data]="addIntoAction" [buttonType]="'icon'"
-        [tooltip]="addIntoAction.description"></button>
-      <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
-        [tooltip]="deleteAction.description"></button>
-      <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
-        [tooltip]="undoToDeleteAction.description"></button>
-    </toolbar>
+    <item-toolbar [title]="title()" [treeData]="treeData()" [layoutData]="layout"
+      [aria-controls]="itemForm().id + '-article'"></item-toolbar>
   </header>
 </article>

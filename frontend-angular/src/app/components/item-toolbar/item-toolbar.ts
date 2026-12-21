@@ -1,0 +1,123 @@
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { FocusableButton } from '../action-button/focusable-button';
+import { PlaceHolderService } from '../../services/place-holder-service.js';
+import { TreeData } from '../../data/tree-data.js';
+import { ItemData } from '../../data/item-data.js';
+import { Toolbar } from '../toolbar/toolbar';
+import { Button } from '../action-button/button.js';
+import { ModeService } from '../../services/mode-service.js';
+import { Layout, Right } from '../common/Types.js';
+import { NodeElement } from '../common/NodeElement.js';
+import { ItemService } from '../../services/item-service.js';
+
+@Component({
+  imports: [FocusableButton, Toolbar],
+  selector: 'item-toolbar',
+  styleUrl: './item-toolbar.scss',
+  templateUrl: './item-toolbar.html',
+})
+export class ItemToolbar extends NodeElement {
+  protected placeHolderService = inject(PlaceHolderService);
+  private modeService = inject(ModeService);
+  private itemService = inject(ItemService);
+  itemId = this.itemService.giveUniqueId();
+
+  treeData = input.required<TreeData<ItemData>>();
+  layoutData = input.required<Layout>();
+  title = input<boolean>(false);
+
+  deleted = computed(() => this.itemForm().deleted());
+  display = computed(() => this.itemForm().display());
+  readOnly = computed(() => this.itemForm().readOnly());
+  leaf = computed(() => this.treeData().getChildren().length === 0);
+
+  showAddInto = signal<boolean>(false);
+  showAddUnder = signal<boolean>(false);
+  showDelete = signal<boolean>(false);
+  showUndoDelete = signal<boolean>(false);
+
+  // Crée un signal computed pour extraire la propriété
+  itemData = computed(() => this.treeData().getContent());
+  itemForm = computed(() => this.itemData().getItemForm());
+
+  addIntoAction = new Button(
+    `addInto${this.itemId}`,
+    'Ajouter',
+    "Ajout d'une sous-tâche à la tâche courante",
+    'plus',
+    this.doAddInto.bind(this),
+  );
+  addUnderAction = new Button(
+    `addAfter${this.itemId}`,
+    'Ajouter au même niveau',
+    "Ajout d'une tâche au même niveau que la tâche courante",
+    'arrowDownPlus',
+    this.doAddUnder.bind(this),
+  );
+  deleteAction = new Button(
+    `delete${this.itemId}`,
+    'Marquer à supprimer',
+    'Marque la tâche comme supprimée. La suppression définitive est effectuée lors de la sauvegarde',
+    'cross',
+    this.markToDelete.bind(this),
+  );
+  undoToDeleteAction = new Button(
+    `undoDelete${this.itemId}`,
+    'Annuler la suppression',
+    'Annule le marquage comme supprimée',
+    'undo',
+    this.undoToDelete.bind(this),
+  );
+
+  constructor() {
+    super();
+    effect(() => {
+      if (!this.modeService.isWriteMode()) {
+        this.showAddInto.set(false);
+        this.showAddUnder.set(false);
+        this.showDelete.set(false);
+        this.showUndoDelete.set(false);
+        return;
+      }
+      const deleted = this.deleted();
+      const readOnly = this.readOnly();
+      const leaf = this.leaf();
+      const rights = this.getRights(this.layoutData());
+      if (rights.includes(Right.create)) {
+        this.showAddInto.set(!deleted && leaf);
+        this.showAddUnder.set(!readOnly);
+      }
+      if (rights.includes(Right.delete)) {
+        this.showDelete.set(!deleted && !readOnly);
+        this.showUndoDelete.set(deleted && !readOnly);
+      }
+    });
+  }
+
+  doAddInto() {
+    const treeData = this.treeData();
+    this.itemService.addChildItem(treeData);
+  }
+  doAddUnder() {
+    const treeData = this.treeData();
+    this.itemService.addAfterItem(treeData);
+  }
+  markToDelete() {
+    const treeData = this.treeData();
+    this.itemService.markToDelete(treeData);
+  }
+  undoToDelete() {
+    const treeData = this.treeData();
+    this.itemService.undoToDelete(treeData);
+  }
+
+  getRights(layout: Layout): Right[] {
+    if (this.title()) {
+      return [Right.update];
+    }
+    if (layout === Layout.Story) {
+      return [Right.update, Right.delete];
+    }
+    return [Right.create, Right.update, Right.delete];
+  }
+}

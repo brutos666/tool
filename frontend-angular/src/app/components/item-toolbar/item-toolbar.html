@@ -1,0 +1,16 @@
+<toolbar [buttons]="[]" label="Barre d'outils de la tâche"
+  [hidden]="!showAddUnder() && !showAddInto() && !showDelete() && !showUndoDelete()">
+  <button focusable [hidden]="!showAddUnder()" [data]="addUnderAction" [buttonType]="'icon'"
+    [tooltip]="addUnderAction.description"
+    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
+    (mouseleave)="placeHolderService.removePlaceHolder()"
+    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
+    (blur)="placeHolderService.removePlaceHolder()">
+  </button>
+  <button focusable [hidden]="!showAddInto()" [data]="addIntoAction" [buttonType]="'icon'"
+    [tooltip]="addIntoAction.description"></button>
+  <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
+    [tooltip]="deleteAction.description"></button>
+  <button focusable [hidden]="!showUndoDelete()" [data]="undoToDeleteAction" [buttonType]="'icon'"
+    [tooltip]="undoToDeleteAction.description"></button>
+</toolbar>

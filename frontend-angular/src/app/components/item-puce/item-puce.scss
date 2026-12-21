@@ -3,6 +3,23 @@
   flex-direction: row;
   gap: var(--medium-gap);
 }
+.item--puce {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--medium-gap);
+}
+
 .bold {
   font-weight: bold;
+}
+.item--crud-created::before,
+:host.item--crud-updated::before,
+.item--crud-deleted::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--status-color);
 }
