@@ -9,6 +9,7 @@ import { ModeService } from '../../services/mode-service.js';
 import { Layout, Right } from '../common/Types.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { ItemService } from '../../services/item-service.js';
+import { ItemLayoutService } from '../../services/item-layout-service.js';
 
 @Component({
   imports: [FocusableButton, Toolbar],
@@ -20,6 +21,7 @@ export class ItemToolbar extends NodeElement {
   protected placeHolderService = inject(PlaceHolderService);
   private modeService = inject(ModeService);
   private itemService = inject(ItemService);
+  private itemLayoutService = inject(ItemLayoutService);
   itemId = this.itemService.giveUniqueId();
 
   treeData = input.required<TreeData<ItemData>>();
@@ -39,20 +41,29 @@ export class ItemToolbar extends NodeElement {
   // Crée un signal computed pour extraire la propriété
   itemData = computed(() => this.treeData().getContent());
   itemForm = computed(() => this.itemData().getItemForm());
+  intoLayout = computed(() => this.itemLayoutService.getIntoLayout(this.layoutData()));
+  labelInto = computed(() => this.itemLayoutService.getLayoutAction(this.intoLayout(), 'Ajout'));
+  labelUnder = computed(() => this.itemLayoutService.getLayoutAction(this.layoutData(), 'Insertion'));
 
-  addIntoAction = new Button(
-    `addInto${this.itemId}`,
-    'Ajouter',
-    "Ajout d'une sous-tâche à la tâche courante",
-    'plus',
-    this.doAddInto.bind(this),
+  addIntoAction = computed(
+    () =>
+      new Button(
+        `addInto${this.treeData().getTreeItemId()}`,
+        'Ajouter',
+        this.labelInto(),
+        'plus',
+        this.doAddInto.bind(this),
+      ),
   );
-  addUnderAction = new Button(
-    `addAfter${this.itemId}`,
-    'Ajouter au même niveau',
-    "Ajout d'une tâche au même niveau que la tâche courante",
-    'arrowDownPlus',
-    this.doAddUnder.bind(this),
+  addUnderAction = computed(
+    () =>
+      new Button(
+        `addAfter${this.treeData().getTreeItemId()}`,
+        'Insérer',
+        this.labelUnder(),
+        'arrowDownPlus',
+        this.doAddUnder.bind(this),
+      ),
   );
   deleteAction = new Button(
     `delete${this.itemId}`,

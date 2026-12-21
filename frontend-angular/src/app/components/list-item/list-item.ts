@@ -20,5 +20,5 @@ export class ListItem {
   modeService = inject(ModeService);
   treeData = input.required<TreeData<ItemData>>();
 
-  titleLayout = Layout.Title;
+  listLayout = Layout.List;
 }

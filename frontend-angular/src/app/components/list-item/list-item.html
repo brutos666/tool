@@ -1,7 +1,7 @@
 <div class="list-item">
   <cell-item class="list-item__title"
     [hidden]="!modeService.isWriteMode() && treeData().getContent().getTitle().length === 0">
-    <item [treeData]="treeData()" [layoutData]="titleLayout">
+    <item [treeData]="treeData()" [layoutData]="listLayout">
     </item>
   </cell-item>
   <div class="list-item__content">

@@ -4,9 +4,9 @@
   <space-body>
     <tree-list display-place-holder-directive [overId]="this.placeHolderService.overId()"
       [position]="this.placeHolderService.position()" [dataList]="treeData().getChildren()" [orientation]="'vertical'"
-      [view]="specView">
+      [view]="specView" emptyMessage="">
       <cell-item class="header__spec">
-        <item-section [treeData]="treeData()" [title]="true"></item-section>
+        <item-metadata [treeData]="treeData()" [title]="true"></item-metadata>
       </cell-item>
     </tree-list>
   </space-body>

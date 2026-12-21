@@ -8,7 +8,9 @@ enum Layout {
   Rules,
   Sample,
   Question,
+  Metadata,
   Section,
+  List,
   Puce,
 }
 

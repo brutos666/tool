@@ -7,6 +7,7 @@ import { NodeElement } from '../common/NodeElement.js';
 import { CheckBox } from '../check-box/check-box.js';
 import { ModeService } from '../../services/mode-service.js';
 import { ItemToolbar } from '../item-toolbar/item-toolbar';
+import { ItemLayoutService } from '../../services/item-layout-service.js';
 
 @Component({
   imports: [TextInput, CheckBox, ItemToolbar],
@@ -18,6 +19,7 @@ export class Item extends NodeElement {
   name = 'Item';
 
   protected modeService = inject(ModeService);
+  protected itemLayoutService = inject(ItemLayoutService);
 
   layoutData = input.required<Layout>();
   treeData = input.required<TreeData<ItemData>>();
@@ -29,22 +31,11 @@ export class Item extends NodeElement {
   display = computed(() => this.itemForm().display());
   indeterminateState = false;
 
-  placeHolderTitle: Signal<string> = computed(() => {
-    if (!this.modeService.isWriteMode()) {
-      return '';
-    }
-    const display = this.display();
-    switch (display) {
-      case View.Specification:
-        return 'meta données';
-      case View.List:
-        return 'Règles/Liste';
-      default:
-        return 'Ex. Liste des courses';
-    }
-  });
+  placeHolderTitle: Signal<string> = computed(() =>
+    this.modeService.isWriteMode() ? this.itemLayoutService.getLayoutTitle(this.layoutData()) : '',
+  );
   placeHolderText: Signal<string> = computed(() =>
-    this.modeService.isWriteMode() ? 'Description' : '',
+    this.modeService.isWriteMode() ? this.itemLayoutService.getLayoutText(this.layoutData()) : '',
   );
 
   crudModeData = computed(() => this.itemData().getCRUDMode());

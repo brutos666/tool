@@ -10,10 +10,10 @@ import { SpaceFooter } from '../space/space-footer';
 import { SpaceBody } from '../space/space-body';
 import { FocusableButton } from '../action-button/focusable-button';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
-import { ItemSection } from '../item-section/item-section';
 import { SpaceHeader } from '../space/space-header';
 import { TreeList } from '../tree-list/tree-list';
 import { CellItem } from '../cell/cell-item';
+import { ItemMetadata } from '../item-section/item-metadata';
 
 @Component({
   imports: [
@@ -22,10 +22,10 @@ import { CellItem } from '../cell/cell-item';
     SpaceFooter,
     SpaceBody,
     FocusableButton,
-    ItemSection,
     SpaceHeader,
     TreeList,
     CellItem,
+    ItemMetadata,
   ],
   selector: 'working-specifications',
   styleUrl: './working-specifications.scss',

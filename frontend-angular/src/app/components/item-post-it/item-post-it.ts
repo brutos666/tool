@@ -12,39 +12,6 @@ import { ItemToolbar } from '../item-toolbar/item-toolbar';
   templateUrl: './item-post-it.html',
 })
 export class ItemPostIt extends Item {
-  override placeHolderTitle = computed(() => {
-    if (!this.modeService.isWriteMode()) {
-      return '';
-    }
-    const layout = this.layoutData();
-    switch (layout) {
-      case Layout.Story:
-        return 'Titre story';
-      case Layout.Rules:
-        return 'Titre règle';
-      case Layout.Question:
-        return 'Titre question';
-      default:
-        return 'Titre example';
-    }
-  });
-  override placeHolderText = computed(() => {
-    if (!this.modeService.isWriteMode()) {
-      return '';
-    }
-    const layout = this.layoutData();
-    switch (layout) {
-      case Layout.Story:
-        return 'Story';
-      case Layout.Rules:
-        return 'Règle';
-      case Layout.Question:
-        return 'Question';
-      default:
-        return 'Example';
-    }
-  });
-
   override hasDone(layout: Layout) {
     return this.modeService.isWorkMode();
   }

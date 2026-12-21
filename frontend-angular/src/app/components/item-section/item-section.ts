@@ -20,8 +20,11 @@ export class ItemSection extends Item {
   textExpanded = signal<boolean>(true);
   showTextToolbar = computed(() => {
     const text = this.itemForm().text();
+    if (text.length === 0 || this.modeService.isWriteMode()) {
+      return false;
+    }
     const lines = text.split('\n').length;
-    return !this.modeService.isWriteMode() && lines > 3;
+    return lines > 3;
   });
   itemId = this.itemService.giveUniqueId();
 

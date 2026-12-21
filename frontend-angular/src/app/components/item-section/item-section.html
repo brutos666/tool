@@ -16,11 +16,11 @@
     <toolbar [buttons]="[]" label="Barre d'outils de la zone de texte" class="item__text-toolbar"
       [hidden]="!showTextToolbar()">
       <button focusable class="item__expand-btn" [buttonType]="'ghost'" [data]="expandButton"
-        [tooltip]="expandButton.description" [hidden]="textExpanded()">
+        [tooltip]="expandButton.description" [hidden]="!showTextToolbar() || textExpanded()">
         <span class="chevron">▾</span>
       </button>
       <button focusable class="item__expand-btn" [buttonType]="'ghost'" [data]="reduceButton"
-        [tooltip]="reduceButton.description" [hidden]="!textExpanded()">
+        [tooltip]="reduceButton.description" [hidden]="!showTextToolbar() || !textExpanded()">
         <span class="chevron">▴</span>
       </button>
     </toolbar>
