@@ -71,8 +71,8 @@ export class TextInput extends NodeElement implements AfterViewInit {
   }
   change() {
     const input = this.input();
-    this.inputValue = input.nativeElement.innerText.replace(/\s+/g, ' ').trim();
-    this.empty.set(this.inputValue.length === 0);
+    this.inputValue = input.nativeElement.innerText;
+    this.empty.set(this.inputValue.replace(/\s+/g, ' ').trim().length === 0);
   }
   exit() {
     const input = this.input();
@@ -83,6 +83,12 @@ export class TextInput extends NodeElement implements AfterViewInit {
   }
 
   onKeyDown(event: KeyboardEvent) {
+    if (this.inside && event.key === 'Enter') {
+      event.preventDefault();
+      document.execCommand('insertLineBreak');
+      this.change();
+      return;
+    }
     if (this.inside && !['Escape', 'Tab'].includes(event.key)) {
       event.stopPropagation();
     }
