@@ -38,8 +38,7 @@
   align-items: center;
 }
 
-.item.item--todo .item__header,
-.item.item--title .item__header {
+.item__header {
   flex: 1;
   gap: var(--medium-gap);
 }
