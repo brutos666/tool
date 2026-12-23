@@ -73,6 +73,8 @@ export class Item extends NodeElement {
         return 'item--todo';
       case Layout.Title:
         return 'item--title';
+      case Layout.List:
+        return 'item--list';
       default:
         return 'item--block';
     }

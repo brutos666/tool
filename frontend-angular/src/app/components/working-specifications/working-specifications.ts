@@ -14,6 +14,7 @@ import { SpaceHeader } from '../space/space-header';
 import { TreeList } from '../tree-list/tree-list';
 import { CellItem } from '../cell/cell-item';
 import { ItemMetadata } from '../item-section/item-metadata';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [
@@ -33,6 +34,7 @@ import { ItemMetadata } from '../item-section/item-metadata';
 })
 export class WorkingSpecifications {
   placeHolderService = inject(PlaceHolderService);
+  modeService = inject(ModeService);
   private itemService = inject(ItemService);
 
   treeData = input.required<TreeData<ItemData>>();

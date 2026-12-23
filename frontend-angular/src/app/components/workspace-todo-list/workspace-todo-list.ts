@@ -14,6 +14,7 @@ import { ItemService } from '../../services/item-service.js';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { TreeData } from '../../data/tree-data.js';
 import { ItemData } from '../../data/item-data.js';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [
@@ -33,6 +34,7 @@ import { ItemData } from '../../data/item-data.js';
 })
 export class WorkspaceTodoList {
   placeHolderService = inject(PlaceHolderService);
+  modeService = inject(ModeService);
   private itemService = inject(ItemService);
 
   treeData = input.required<TreeData<ItemData>>();

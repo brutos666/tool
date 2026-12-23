@@ -12,6 +12,7 @@ import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { TableNavigation } from '../../directives/table-navigation';
 import { CellItem } from '../cell/cell-item.js';
 import { Cell } from '../cell/cell';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [ItemPostIt, FocusableButton, DisplayPlaceHolder, TableNavigation, CellItem, Cell],
@@ -25,6 +26,7 @@ import { Cell } from '../cell/cell';
 export class ExampleMapping extends NodeElement {
   private itemService = inject(ItemService);
   placeHolderService = inject(PlaceHolderService);
+  modeService = inject(ModeService);
 
   treeData = input.required<TreeData<ItemData>>();
   storyLayout = Layout.Story;

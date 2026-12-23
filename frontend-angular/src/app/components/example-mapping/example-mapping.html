@@ -27,8 +27,8 @@
       }
       <th class="sample-mapping__add-rule">
         <cell class="sample-mapping__cell">
-          <button focusable [data]="addRuleButton" [buttonType]="'item-like'"
-            [tooltip]="addRuleButton.description"></button>
+          <button focusable [data]="addRuleButton" [buttonType]="'item-like'" [tooltip]="addRuleButton.description"
+            [hidden]="!modeService.isWriteMode()"></button>
         </cell>
       </th>
       <th class="sample-mapping__spacer"></th>
@@ -45,8 +45,8 @@
       <td class="sample-mapping__samples sample-mapping__add-sample">
         <cell class="sample-mapping__cell">
           @let sampleButton = getSampleButton($index);
-          <button focusable [data]="sampleButton" [buttonType]="'item-like'"
-            [tooltip]="sampleButton.description"></button>
+          <button focusable [data]="sampleButton" [buttonType]="'item-like'" [tooltip]="sampleButton.description"
+            [hidden]="!modeService.isWriteMode()"></button>
         </cell>
       </td>
       } @else {

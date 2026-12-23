@@ -10,6 +10,7 @@ import { FocusableButton } from '../action-button/focusable-button';
 import { Button } from '../action-button/button.js';
 import { ItemService } from '../../services/item-service.js';
 import { ListItem } from '../list-item/list-item';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [Space, SpaceBody, SpaceFooter, FocusableButton, ListItem],
@@ -22,6 +23,7 @@ import { ListItem } from '../list-item/list-item';
 })
 export class WorkspaceList {
   private itemService = inject(ItemService);
+  modeService = inject(ModeService);
   treeData = input.required<TreeData<ItemData>>();
   titleLayout = Layout.Title;
 

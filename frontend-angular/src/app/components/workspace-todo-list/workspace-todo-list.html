@@ -9,6 +9,6 @@
   </space-body>
   <space-footer>
     <button focusable [data]="mainAddButton" class="add-button" [buttonType]="'item-like'"
-      [tooltip]="mainAddButton.description"></button>
+      [tooltip]="mainAddButton.description" [hidden]="!modeService.isWriteMode()"></button>
   </space-footer>
 </space>

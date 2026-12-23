@@ -11,6 +11,7 @@ import { View } from '../common/Types.js';
 import { Help } from '../common/HelpMessage.js';
 import { ItemService } from '../../services/item-service.js';
 import { FocusableButton } from '../action-button/focusable-button';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [
@@ -28,6 +29,7 @@ import { FocusableButton } from '../action-button/focusable-button';
 })
 export class WorkspaceNav {
   placeHolderService = inject(PlaceHolderService);
+  modeService = inject(ModeService);
   private itemService = inject(ItemService);
 
   showNav = signal<boolean>(true);
