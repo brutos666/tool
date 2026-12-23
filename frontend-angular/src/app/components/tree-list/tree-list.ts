@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { TreeData } from '../../data/tree-data.js';
 import { Tree } from '../tree/tree.js';
 import { TreeListNavigation } from '../../directives/tree-list-navigation.js';
@@ -7,9 +7,10 @@ import { ItemData } from '../../data/item-data.js';
 import { View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { Help } from '../common/HelpMessage.js';
+import { ListItem } from '../list-item/list-item';
 
 @Component({
-  imports: [Tree],
+  imports: [Tree, ListItem],
   selector: 'tree-list',
   styleUrl: './tree-list.scss',
   templateUrl: './tree-list.html',
@@ -28,4 +29,5 @@ export class TreeList extends NodeElement {
   emptyMessage = input<string>(Help.NO_CHILD);
   orientation = input<'horizontal' | 'vertical'>('vertical');
   canBeSelected = input<boolean>(false);
+  isSpecView = computed(() => this.view() === View.Specification);
 }

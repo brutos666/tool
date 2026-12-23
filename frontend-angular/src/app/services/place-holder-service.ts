@@ -1,6 +1,6 @@
 import { Service, signal } from '@angular/core';
 
-export type PlaceHolderPosition = 'before' | 'after';
+export type PlaceHolderPosition = 'before' | 'after' | 'into';
 
 @Service()
 export class PlaceHolderService {

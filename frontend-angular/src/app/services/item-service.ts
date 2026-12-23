@@ -8,6 +8,7 @@ import { TreeInfoData } from '../data/tree-info-data.js';
 import { NotificationMessage } from '../errors/notification-messages.js';
 import { RequestService } from './request-service.js';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { View } from '../components/common/Types.js';
 
 type LoadAction = 'replaceAll' | 'insertCurrent' | 'append';
 
@@ -328,7 +329,7 @@ export class ItemService {
 
   public addRootItem() {
     const treeRootItem = this.rootItemSubject.value;
-    const treeData = this.createNewItem(treeRootItem.getTreeItemId());
+    const treeData = this.createNewItem(treeRootItem.getTreeItemId(), View.None);
     treeRootItem.addChild(treeData);
     this.propageUpdates(treeRootItem);
   }
@@ -336,7 +337,7 @@ export class ItemService {
   public addChildItem(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     const callback = (tree: TreeData<ItemData>) => {
-      const treeData = this.createNewItem(tree.getTreeItemId());
+      const treeData = this.createNewItem(tree.getTreeItemId(), View.None);
       tree.addChild(treeData);
     };
     if (this.applyNodes(rootItem, treeData, callback)) {
@@ -344,14 +345,14 @@ export class ItemService {
     }
   }
 
-  public addAfterItem(treeData: TreeData<ItemData>) {
+  public addAfterItem(treeData: TreeData<ItemData>, display: View) {
     const rootItem = this.rootItemSubject.value;
     let parentItem = rootItem.getTreeByTreeId(treeData.getParentTreeItemId());
     if (!parentItem) {
       parentItem = rootItem;
     }
     const callback = (tree: TreeData<ItemData>) => {
-      const newTreeItem = this.createNewItem(tree.getTreeItemId());
+      const newTreeItem = this.createNewItem(tree.getTreeItemId(), display);
       tree.addAfterChild(treeData, newTreeItem);
     };
     if (this.applyNodes(rootItem, parentItem, callback)) {
@@ -411,8 +412,8 @@ export class ItemService {
     }
   }
 
-  private createNewItem(parentId: string) {
-    const treeData = new TreeData(new ItemData('', '', '', 'TODO', '', '', ''));
+  private createNewItem(parentId: string, display: View) {
+    const treeData = new TreeData(new ItemData('', '', '', 'TODO', display, '', ''));
     treeData.getContent().markAsNew();
     treeData.setTreeItemId(this.giveTreeItemId());
     treeData.setParentTreeItemId(parentId);

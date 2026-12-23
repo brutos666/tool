@@ -6,7 +6,7 @@ import { ItemData } from '../../data/item-data.js';
 import { Toolbar } from '../toolbar/toolbar';
 import { Button } from '../action-button/button.js';
 import { ModeService } from '../../services/mode-service.js';
-import { Layout, Right } from '../common/Types.js';
+import { Layout, Right, View } from '../common/Types.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { ItemService } from '../../services/item-service.js';
 import { ItemLayoutService } from '../../services/item-layout-service.js';
@@ -37,13 +37,17 @@ export class ItemToolbar extends NodeElement {
   showAddUnder = signal<boolean>(false);
   showDelete = signal<boolean>(false);
   showUndoDelete = signal<boolean>(false);
+  showListUnder = signal<boolean>(false);
+  showConvertToSection = signal<boolean>(false);
 
   // Crée un signal computed pour extraire la propriété
   itemData = computed(() => this.treeData().getContent());
   itemForm = computed(() => this.itemData().getItemForm());
   intoLayout = computed(() => this.itemLayoutService.getIntoLayout(this.layoutData()));
   labelInto = computed(() => this.itemLayoutService.getLayoutAction(this.intoLayout(), 'Ajout'));
-  labelUnder = computed(() => this.itemLayoutService.getLayoutAction(this.layoutData(), 'Insertion'));
+  labelUnder = computed(() =>
+    this.itemLayoutService.getLayoutAction(this.layoutData(), 'Insertion'),
+  );
 
   addIntoAction = computed(
     () =>
@@ -63,6 +67,16 @@ export class ItemToolbar extends NodeElement {
         this.labelUnder(),
         'arrowDownPlus',
         this.doAddUnder.bind(this),
+      ),
+  );
+  addListUnderAction = computed(
+    () =>
+      new Button(
+        `addListUnder${this.treeData().getTreeItemId()}`,
+        'Insérer une liste',
+        'Insère une liste',
+        'listArrowDown',
+        this.doAddListUnder.bind(this),
       ),
   );
   deleteAction = new Button(
@@ -88,6 +102,7 @@ export class ItemToolbar extends NodeElement {
         this.showAddUnder.set(false);
         this.showDelete.set(false);
         this.showUndoDelete.set(false);
+        this.showListUnder.set(false);
         return;
       }
       const deleted = this.deleted();
@@ -97,6 +112,7 @@ export class ItemToolbar extends NodeElement {
       if (rights.includes(Right.create)) {
         this.showAddInto.set(!deleted && leaf);
         this.showAddUnder.set(!readOnly);
+        this.showListUnder.set(this.layoutData() === Layout.Section);
       }
       if (rights.includes(Right.delete)) {
         this.showDelete.set(!deleted && !readOnly);
@@ -111,7 +127,11 @@ export class ItemToolbar extends NodeElement {
   }
   doAddUnder() {
     const treeData = this.treeData();
-    this.itemService.addAfterItem(treeData);
+    this.itemService.addAfterItem(treeData, View.None);
+  }
+  doAddListUnder() {
+    const treeData = this.treeData();
+    this.itemService.addAfterItem(treeData, View.List);
   }
   markToDelete() {
     const treeData = this.treeData();
@@ -127,6 +147,9 @@ export class ItemToolbar extends NodeElement {
       return [Right.update];
     }
     if (layout === Layout.Story) {
+      return [Right.update, Right.delete];
+    }
+    if (layout === Layout.Metadata) {
       return [Right.update, Right.delete];
     }
     return [Right.create, Right.update, Right.delete];

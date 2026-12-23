@@ -23,6 +23,12 @@ export class SvgUtilities {
       case 'arrowDownPlus':
         svgHtml = getArrowDownPlusIcon();
         break;
+      case 'listPlus':
+        svgHtml = getListPlusIcon();
+        break;
+      case 'listArrowDown':
+        svgHtml = getListArrowDownIcon();
+        break;
       case 'chevronDown':
         svgHtml = getChevronDownIcon();
         break;
@@ -253,6 +259,41 @@ function getArrowDownPlusIcon() {
   <path d="M8 6v11" />
   <path d="M4 13l4 4 4-4" />
   <path d="M14 3M18 21v-6M15 18h6"/>
+</svg>`;
+}
+function getListPlusIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="8" y1="6" x2="21" y2="6"></line>
+  <line x1="8" y1="12" x2="21" y2="12"></line>
+  <line x1="8" y1="18" x2="11" y2="18"></line>
+  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+  <path d="M14 3M18 21v-6M15 18h6"/>
+</svg>`;
+}
+function getListArrowDownIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 15 18.5 L 18.5 22" />
+  <path d="M 18.5 22 L 22 18.5" />
+  <path d="M14 3" />
+  <path d="M18.5 22 L18.5 10.5" />
+  <path d="M3 4.5 L3.5 4.5" />
+  <path d="M3 9.5 L3.5 9.5" />
+  <path d="M3.5 14.5 L3 14.5" />
+  <path d="M7.5 14.5 L14 14.5" />
+  <path d="M7.5 4.5 L19.5 4.5" />
+  <path d="M7.5 9.5 L14 9.5" />
+</svg>`;
+}
+function getTextArrowIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M16.5 16 L16.5 21" />
+  <path d="M16.5 21 A6.5 6.5 0 0 0 18.5 9.907" />
+  <path d="M21.5 21 L16.5 21" />
+  <path d="M3 12 L14.5 12" />
+  <path d="M3 18 L11 18" />
+  <path d="M3 6 L21 6" />
 </svg>`;
 }
 function getChevronDownIcon() {

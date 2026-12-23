@@ -56,7 +56,7 @@ export class ItemLayoutService {
       case Layout.Puce:
         return 'Élément';
       case Layout.Metadata:
-        return 'Nom du fichier';
+        return 'Nom du document';
       case Layout.Section:
         return 'Section';
       case Layout.List:

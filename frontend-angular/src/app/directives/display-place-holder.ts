@@ -60,6 +60,10 @@ export class DisplayPlaceHolder implements OnDestroy {
       return;
     }
     this.overElement = overElement;
+    this.overElement.classList.add('drag-over-parent');
+    if (position === 'into') {
+      return;
+    }
 
     this.ref = createComponent(PlaceHolder, { environmentInjector: this.envInjector });
     this.ref.setInput('overId', overId);
@@ -69,10 +73,9 @@ export class DisplayPlaceHolder implements OnDestroy {
     this.appRef.attachView(this.ref.hostView);
     if (position === 'before') {
       this.overElement.insertAdjacentElement('beforebegin', this.ref.location.nativeElement);
-    } else {
+    } else if (position === 'after') {
       this.overElement.insertAdjacentElement('afterend', this.ref.location.nativeElement);
     }
-    this.overElement.classList.add('drag-over-parent');
     this.ref.changeDetectorRef.detectChanges();
   }
 

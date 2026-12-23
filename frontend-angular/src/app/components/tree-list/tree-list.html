@@ -1,9 +1,13 @@
 <ng-content></ng-content>
 @for (treeData of dataList();track treeData.getTreeItemId()) {
+@if (isSpecView() && treeData.getContent().getDisplay() === 'List') {
+<list-item [treeData]="treeData"></list-item>
+} @else {
 <div class="tree__element" role="tree" aria-orientation="vertical" [aria-label]="treeData.getContent().getTitle()">
   <tree [attr.over-id]=treeData.getTreeItemId() class="tree-list__tree" [selectable]="canBeSelected()"
     [treeData]="treeData" [view]="view()" [isRoot]=true></tree>
 </div>
+}
 } @empty {
 <p class="empty-state" [innerHTML]="emptyMessage()"></p>
 }

@@ -32,6 +32,7 @@ enum View {
   ExampleMapping = 'Example',
   Specification = 'Spec',
   List = 'List',
+  None = '',
 }
 function getLabelView(view: View) {
   switch (view) {
