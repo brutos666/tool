@@ -98,10 +98,12 @@ export class TreeListNavigation extends MoveNavigation {
     this.giveFocusIndex(index);
   }
 
-  getTreeChildNav(index: number): TreeNavigation | undefined {
-    return this.getTreeChildrenNav()[index];
-  }
-  getTreeChildrenNav(): TreeNavigation[] {
-    return this.navigables.map((navigable) => navigable as TreeNavigation);
+  private getTreeChildNav(index: number): TreeNavigation | undefined {
+    const children = this.navigables.slice(1);
+    const child = children[index - 1];
+    if (child instanceof TreeNavigation) {
+      return child;
+    }
+    return undefined;
   }
 }
