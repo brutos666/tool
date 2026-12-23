@@ -236,6 +236,7 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   }
 
   onModeChange(modeId: string) {
+    this.notificationService.removeHelp('modeHelp');
     if (modeId === 'workMode') {
       this.modeService.changeMode(Mode.work);
     } else if (modeId === 'reorderMode') {
