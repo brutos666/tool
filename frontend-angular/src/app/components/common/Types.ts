@@ -10,7 +10,6 @@ enum Layout {
   Question,
   Metadata,
   Section,
-  List,
   Puce,
 }
 
@@ -31,7 +30,7 @@ enum View {
   CheckList = 'Check',
   ExampleMapping = 'Example',
   Specification = 'Spec',
-  List = 'List',
+  Section = 'Section', // Une section est un titre, un texte, des éléments de liste et des sous-sections
   None = '',
 }
 function getLabelView(view: View) {
@@ -42,8 +41,8 @@ function getLabelView(view: View) {
       return 'Example mapping';
     case View.Specification:
       return 'Spécifications';
-    case View.List:
-      return 'Liste';
+    case View.Section:
+      return 'Section';
     default:
       return '';
   }
@@ -53,7 +52,7 @@ function getViews() {
     { id: View.CheckList, label: getLabelView(View.CheckList) },
     { id: View.ExampleMapping, label: getLabelView(View.ExampleMapping) },
     { id: View.Specification, label: getLabelView(View.Specification) },
-    { id: View.List, label: getLabelView(View.List) },
+    { id: View.Section, label: getLabelView(View.Section) },
   ];
 }
 

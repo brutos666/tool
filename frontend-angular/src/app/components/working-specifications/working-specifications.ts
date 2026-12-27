@@ -52,7 +52,7 @@ export class WorkingSpecifications {
   doAddItem() {
     const currentItem = this.treeData();
     if (currentItem) {
-      this.itemService.addChildItem(currentItem);
+      this.itemService.addSection(currentItem);
     }
   }
 }

@@ -7,11 +7,11 @@
     (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction().id)"
     (blur)="placeHolderService.removePlaceHolder()">
   </button>
-  <button focusable [hidden]="!showListUnder()" [data]="addListUnderAction()" [buttonType]="'icon'"
-    [tooltip]="addListUnderAction().description"
-    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addListUnderAction().id)"
+  <button focusable [hidden]="!showAddSectionInto()" [data]="addSectionIntoAction()" [buttonType]="'icon'"
+    [tooltip]="addSectionIntoAction().description"
+    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addSectionIntoAction().id)"
     (mouseleave)="placeHolderService.removePlaceHolder()"
-    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addListUnderAction().id)"
+    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addSectionIntoAction().id)"
     (blur)="placeHolderService.removePlaceHolder()"></button>
   <button focusable [hidden]="!showAddInto()" [data]="addIntoAction()" [buttonType]="'icon'"
     [tooltip]="addIntoAction().description"

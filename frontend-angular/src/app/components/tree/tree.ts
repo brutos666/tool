@@ -19,10 +19,9 @@ import { Layout, View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { ViewService } from '../../services/view-service.js';
 import { LayoutService } from '../../services/layout-service.js';
-import { ListItem } from '../list-item/list-item.js';
 
 @Component({
-  imports: [NoFocusableButton, TreeContent, ListItem],
+  imports: [NoFocusableButton, TreeContent],
   selector: 'tree',
   styleUrl: './tree.scss',
   templateUrl: './tree.html',
@@ -36,7 +35,7 @@ import { ListItem } from '../list-item/list-item.js';
     '[class.tree--root]': 'isRoot()',
     role: 'treeitem',
     '[aria-label]': 'treeData().getContent().getTitle()',
-    '[aria-selected]': 'itemService.isCurrentItem(treeData())',
+    '[aria-selected]': 'itemService.isCurrentItem(treeData()) && selectable()',
     '[aria-expanded]': 'isLeaf() ? null : this.treeNavigation.openState()',
   },
 })
@@ -52,10 +51,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   isRoot = input<boolean>(false);
   isLeaf = computed(() => this.treeData().getChildren().length === 0);
   display = computed(() => this.treeData().getContent().getDisplay());
-  isSpecView = computed(() => this.view() === View.Specification);
-  isCheckListView = computed(() => this.view() === View.CheckList);
   selectable = input<boolean>(false);
-  puceLayout = Layout.Rules;
 
   @ViewChild('toggle') toggleComponent!: NoFocusableButton;
 
@@ -74,8 +70,13 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
     );
   }
   ngAfterViewInit(): void {
+    const view = this.view();
     // Pour les TODO liste, on ouvre directement tous les arbres pour un niveau
-    if (this.isSpecView() || (this.isRoot() && this.isCheckListView())) {
+    if (
+      view === View.Specification ||
+      view === View.Section ||
+      (this.isRoot() && view === View.CheckList)
+    ) {
       this.onOpenClose();
     }
   }
@@ -99,8 +100,8 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   }
 
   onSelected() {
+    const display = this.display();
     this.itemService.setCurrentItem(this.treeData());
-    const display = this.treeData().getContent().getDisplay();
     this.viewService.setSelected(display.length ? display : (View.CheckList as string));
     this.layoutService.hideNavigation();
   }

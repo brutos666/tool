@@ -334,25 +334,60 @@ export class ItemService {
     this.propageUpdates(treeRootItem);
   }
 
-  public addChildItem(treeData: TreeData<ItemData>) {
+  /** Ajoute 1 enfant de type section */
+  public addSection(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     const callback = (tree: TreeData<ItemData>) => {
-      const treeData = this.createNewItem(tree.getTreeItemId(), View.None);
-      tree.addChild(treeData);
+      tree.addChild(this.createNewItem(tree.getTreeItemId(), View.Section));
     };
     if (this.applyNodes(rootItem, treeData, callback)) {
       this.propageUpdates(rootItem);
     }
   }
 
-  public addAfterItem(treeData: TreeData<ItemData>, display: View) {
+  public addListToSection(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    const callback = (tree: TreeData<ItemData>) => {
+      tree.addChildFirst(this.createNewItem(tree.getTreeItemId(), View.None));
+    };
+    if (this.applyNodes(rootItem, treeData, callback)) {
+      this.propageUpdates(rootItem);
+    }
+  }
+
+  public addChildItem(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    const callback = (tree: TreeData<ItemData>) => {
+      tree.addChild(this.createNewItem(tree.getTreeItemId(), View.None));
+    };
+    if (this.applyNodes(rootItem, treeData, callback)) {
+      this.propageUpdates(rootItem);
+    }
+  }
+
+  public addSectionAfter(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     let parentItem = rootItem.getTreeByTreeId(treeData.getParentTreeItemId());
     if (!parentItem) {
       parentItem = rootItem;
     }
     const callback = (tree: TreeData<ItemData>) => {
-      const newTreeItem = this.createNewItem(tree.getTreeItemId(), display);
+      const newTreeItem = this.createNewItem(tree.getTreeItemId(), View.Section);
+      tree.addAfterChild(treeData, newTreeItem);
+    };
+    if (this.applyNodes(rootItem, parentItem, callback)) {
+      this.propageUpdates(rootItem);
+    }
+  }
+
+  public addAfterItem(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    let parentItem = rootItem.getTreeByTreeId(treeData.getParentTreeItemId());
+    if (!parentItem) {
+      parentItem = rootItem;
+    }
+    const callback = (tree: TreeData<ItemData>) => {
+      const newTreeItem = this.createNewItem(tree.getTreeItemId(), View.None);
       tree.addAfterChild(treeData, newTreeItem);
     };
     if (this.applyNodes(rootItem, parentItem, callback)) {

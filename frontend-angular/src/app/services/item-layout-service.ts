@@ -3,39 +3,35 @@ import { Layout } from '../components/common/Types.js';
 
 @Service()
 export class ItemLayoutService {
-  getLayoutAction(layout: Layout, word: string): string {
+  getLayoutAnLabel(layout: Layout): string {
     switch (layout) {
       case Layout.Puce:
-        return `${word} d'un élément`;
+        return 'un élément de liste';
       case Layout.Metadata:
-        return `${word} des métadonnées`;
+        return 'des métadonnées';
       case Layout.Section:
-        return `${word} d'une section`;
-      case Layout.List:
-        return `${word} d'une liste`;
+        return 'une section';
       case Layout.Todo:
-        return `${word} d'une tâche`;
+        return 'une tâche';
       case Layout.Title:
-        return `${word} d'un espace`;
+        return 'un espace';
       case Layout.Story:
-        return `${word} de la description de la fonctionnalité`;
+        return 'la description de la fonctionnalité';
       case Layout.Rules:
-        return `${word} d'une règle`;
+        return 'une règle';
       case Layout.Sample:
-        return `${word} d'un example`;
+        return 'un example';
       case Layout.Question:
-        return `${word} d'une question`;
+        return 'une question';
     }
   }
 
   getIntoLayout(layout: Layout): Layout {
     switch (layout) {
       case Layout.Puce:
-        return Layout.List;
+        return Layout.Puce;
       case Layout.Metadata:
       case Layout.Section:
-        return Layout.Section;
-      case Layout.List:
         return Layout.Puce;
       case Layout.Todo:
         return Layout.Todo;
@@ -59,8 +55,6 @@ export class ItemLayoutService {
         return 'Nom du document';
       case Layout.Section:
         return 'Section';
-      case Layout.List:
-        return 'Liste';
       case Layout.Todo:
         return 'Tâche';
       case Layout.Title:

@@ -7,10 +7,9 @@ import { ItemData } from '../../data/item-data.js';
 import { View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { Help } from '../common/HelpMessage.js';
-import { ListItem } from '../list-item/list-item';
 
 @Component({
-  imports: [Tree, ListItem],
+  imports: [Tree],
   selector: 'tree-list',
   styleUrl: './tree-list.scss',
   templateUrl: './tree-list.html',
@@ -29,5 +28,4 @@ export class TreeList extends NodeElement {
   emptyMessage = input<string>(Help.NO_CHILD);
   orientation = input<'horizontal' | 'vertical'>('vertical');
   canBeSelected = input<boolean>(false);
-  isSpecView = computed(() => this.view() === View.Specification);
 }

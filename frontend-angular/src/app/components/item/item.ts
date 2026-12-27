@@ -73,8 +73,10 @@ export class Item extends NodeElement {
         return 'item--todo';
       case Layout.Title:
         return 'item--title';
-      case Layout.List:
-        return 'item--list';
+      case Layout.Section:
+        return 'item--section';
+      case Layout.Puce:
+        return 'item--puce';
       default:
         return 'item--block';
     }

@@ -23,11 +23,17 @@ export class SvgUtilities {
       case 'arrowDownPlus':
         svgHtml = getArrowDownPlusIcon();
         break;
+      case 'list':
+        svgHtml = getListIcon();
+        break;
       case 'listPlus':
         svgHtml = getListPlusIcon();
         break;
       case 'listArrowDown':
         svgHtml = getListArrowDownIcon();
+        break;
+      case 'listItemArrowDown':
+        svgHtml = getListItemArrowDownIcon();
         break;
       case 'chevronDown':
         svgHtml = getChevronDownIcon();
@@ -261,6 +267,17 @@ function getArrowDownPlusIcon() {
   <path d="M14 3M18 21v-6M15 18h6"/>
 </svg>`;
 }
+function getListIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14 3" />
+  <path d="M8 18 L21 18" />
+  <line x1="3" y1="12" x2="3.01" y2="12" />
+  <line x1="3" y1="18" x2="3.01" y2="18" />
+  <line x1="3" y1="6" x2="3.01" y2="6" />
+  <line x1="8" y1="12" x2="21" y2="12" />
+  <line x1="8" y1="6" x2="21" y2="6" />
+</svg>`;
+}
 function getListPlusIcon() {
   return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -283,6 +300,16 @@ function getListArrowDownIcon() {
   <path d="M3.5 14.5 L3 14.5" />
   <path d="M7.5 14.5 L14 14.5" />
   <path d="M7.5 4.5 L19.5 4.5" />
+  <path d="M7.5 9.5 L14 9.5" />
+</svg>`;
+}
+function getListItemArrowDownIcon() {
+  return String.raw`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 15 18.5 L 18.5 22" />
+  <path d="M 18.5 22 L 22 18.5" />
+  <path d="M14 3" />
+  <path d="M18.5 22 L18.5 10.5" />
+  <path d="M3 9.5 L3.5 9.5" />
   <path d="M7.5 9.5 L14 9.5" />
 </svg>`;
 }

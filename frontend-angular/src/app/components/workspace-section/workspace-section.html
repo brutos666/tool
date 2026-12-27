@@ -1,0 +1,11 @@
+<space>
+  <space-body>
+    <tree display-place-holder-directive [overId]="this.placeHolderService.overId()"
+      [position]="this.placeHolderService.position()" [treeData]="treeData()" [view]="sectionView">
+    </tree>
+  </space-body>
+  <space-footer>
+    <button focusable class="add-button" [data]="mainAddButton" [buttonType]="'item-like'"
+      [tooltip]="mainAddButton.description" [hidden]="!modeService.isWriteMode()"></button>
+  </space-footer>
+</space>

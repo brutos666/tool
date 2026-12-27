@@ -36,7 +36,6 @@ func parseChildren(fileName, metadata string, parent ast.Node, data []byte) ([]*
 
 	stack.Push(rootSpace)
 	currentLevel := 0
-	rulesTitle := ""
 
 	for child := parent.FirstChild(); child != nil; child = child.NextSibling() {
 		switch node := child.(type) {
@@ -55,13 +54,11 @@ func parseChildren(fileName, metadata string, parent ast.Node, data []byte) ([]*
 			currentLevel = level
 
 		case *ast.List:
-			// Un texte qui termine par ":" et qui est suivi d'une liste est le titre de la liste
-			rulesSpace, err := parseList(rulesTitle, node, data)
+			spaces, err := parseList(node, data)
 			if err != nil {
 				return nil, err
 			}
-			rulesTitle = ""
-			stack.Last().GetChildrenSpaces().AddSpace(rulesSpace)
+			stack.Last().GetChildrenSpaces().AddSpaces(spaces)
 
 		case *ast.CodeBlock:
 			text, err := convertSegmentsToString(node.Value.Segments(), data)
@@ -73,6 +70,13 @@ func parseChildren(fileName, metadata string, parent ast.Node, data []byte) ([]*
 				return nil, err
 			}
 			addSection(text, &stack)
+		case *ast.Paragraph:
+			text, err := convertSegmentsToString(node.Source(), data)
+			if err != nil {
+				return nil, err
+			}
+			addSection(text, &stack)
+
 		case *ast.HTMLBlock:
 			text, err := convertSegmentsToString(node.Value.Segments(), data)
 			if err != nil {
@@ -86,36 +90,14 @@ func parseChildren(fileName, metadata string, parent ast.Node, data []byte) ([]*
 			}
 			addSection(text, &stack)
 
-		case *ast.Paragraph:
-			var segments []text.Segment
-			// Si le dernier caractère est ":", on conserve le dernier segment pour le mettre en tant que titre de la liste
-			segments, rulesTitle = extractRules(node.Source(), data, child.NextSibling())
-			text, err := convertSegmentsToString(segments, data)
-			if err != nil {
-				return nil, err
-			}
-			addSection(text, &stack)
 		}
 	}
 
 	return []*domain.Space{rootSpace}, nil
 }
 
-func extractRules(segments []text.Segment, data []byte, nextNode ast.Node) ([]text.Segment, string) {
-	lastSegment := segments[len(segments)-1].Str(data)
-	if strings.HasSuffix(lastSegment, ":") {
-		_, ok := nextNode.(*ast.List)
-		if ok {
-			return segments[:len(segments)-1], lastSegment
-		}
-	}
-	return segments, ""
-}
-
-func parseList(rulesTitle string, list *ast.List, data []byte) (*domain.Space, error) {
+func parseList(list *ast.List, data []byte) ([]*domain.Space, error) {
 	var spaces []*domain.Space
-
-	rulesSpace := newList(rulesTitle)
 
 	for item := list.FirstChild(); item != nil; item = item.NextSibling() {
 		if item.Kind() != ast.KindListItem {
@@ -156,11 +138,11 @@ func parseList(rulesTitle string, list *ast.List, data []byte) (*domain.Space, e
 				}
 
 			case *ast.List:
-				space, err := parseList("", node, data)
+				spaces, err := parseList(node, data)
 				if err != nil {
 					return nil, err
 				}
-				children.AddSpace(space)
+				children.AddSpaces(spaces)
 			}
 		}
 
@@ -169,8 +151,7 @@ func parseList(rulesTitle string, list *ast.List, data []byte) (*domain.Space, e
 
 		spaces = append(spaces, space)
 	}
-	rulesSpace.GetChildrenSpaces().AddSpaces(spaces)
-	return rulesSpace, nil
+	return spaces, nil
 }
 
 func splitTitle(value string) (string, string) {
@@ -263,17 +244,10 @@ func newRoot(fileName string, metadata string) *domain.Space {
 }
 
 func newSection(title string) *domain.Space {
-	return newSpace(title, "", "")
-}
-
-func newList(title string) *domain.Space {
-	return newSpace(title, "", "List")
+	return newSpace(title, "", "Section")
 }
 
 func newPuce(title, content string) *domain.Space {
-	if len(title) == 0 {
-		return newSpace(content, "", "")
-	}
 	return newSpace(title, content, "")
 }
 

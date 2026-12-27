@@ -59,6 +59,9 @@ export class TreeData<T extends Data> {
   addChild(tree: TreeData<T>) {
     this.children.push(tree);
   }
+  addChildFirst(tree: TreeData<T>) {
+    this.children.unshift(tree);
+  }
   addAfterChild(after: TreeData<T>, tree: TreeData<T>) {
     const index = this.getChildren().findIndex(
       (treeChild) => treeChild.getTreeItemId() === after.getTreeItemId(),

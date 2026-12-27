@@ -36,8 +36,8 @@
   <workspace-example-mapping [treeData]="currentTreeData"></workspace-example-mapping>
   } @else if (this.viewService.selected() === 'Spec'){
   <working-specifications [treeData]="currentTreeData"></working-specifications>
-  } @else if (this.viewService.selected() === 'List'){
-  <workspace-list [treeData]="currentTreeData"></workspace-list>
+  } @else if (this.viewService.selected() === 'Section'){
+  <workspace-section [treeData]="currentTreeData"></workspace-section>
   }
   } @else {
   <p class="working-space__empty-state" [innerHTML]="emptyStateMain"></p>

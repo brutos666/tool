@@ -34,20 +34,25 @@ export class ItemToolbar extends NodeElement {
   leaf = computed(() => this.treeData().getChildren().length === 0);
 
   showAddInto = signal<boolean>(false);
+  showAddSectionInto = signal<boolean>(false);
   showAddUnder = signal<boolean>(false);
   showDelete = signal<boolean>(false);
   showUndoDelete = signal<boolean>(false);
-  showListUnder = signal<boolean>(false);
-  showConvertToSection = signal<boolean>(false);
 
   // Crée un signal computed pour extraire la propriété
   itemData = computed(() => this.treeData().getContent());
   itemForm = computed(() => this.itemData().getItemForm());
   intoLayout = computed(() => this.itemLayoutService.getIntoLayout(this.layoutData()));
-  labelInto = computed(() => this.itemLayoutService.getLayoutAction(this.intoLayout(), 'Ajout'));
-  labelUnder = computed(() =>
-    this.itemLayoutService.getLayoutAction(this.layoutData(), 'Insertion'),
+  labelInto = computed(
+    () => `Ajoute ${this.itemLayoutService.getLayoutAnLabel(this.intoLayout())} à l'intérieur`,
   );
+  intoIcon = computed(() => (this.intoLayout() === Layout.Puce ? 'list' : 'plus'));
+  underIcon = computed(() =>
+    this.layoutData() === Layout.Puce ? 'listItemArrowDown' : 'arrowDownPlus',
+  );
+  labelUnder = computed(() => {
+    return `Insert ${this.itemLayoutService.getLayoutAnLabel(this.layoutData())} après`;
+  });
 
   addIntoAction = computed(
     () =>
@@ -55,8 +60,18 @@ export class ItemToolbar extends NodeElement {
         `addInto${this.treeData().getTreeItemId()}`,
         'Ajouter',
         this.labelInto(),
-        'plus',
+        this.intoIcon(),
         this.doAddInto.bind(this),
+      ),
+  );
+  addSectionIntoAction = computed(
+    () =>
+      new Button(
+        `addSectionInto${this.treeData().getTreeItemId()}`,
+        'Ajouter une section',
+        `Ajoute une section à l'intérieur`,
+        'plus',
+        this.doAddSectionInto.bind(this),
       ),
   );
   addUnderAction = computed(
@@ -65,18 +80,8 @@ export class ItemToolbar extends NodeElement {
         `addAfter${this.treeData().getTreeItemId()}`,
         'Insérer',
         this.labelUnder(),
-        'arrowDownPlus',
+        this.underIcon(),
         this.doAddUnder.bind(this),
-      ),
-  );
-  addListUnderAction = computed(
-    () =>
-      new Button(
-        `addListUnder${this.treeData().getTreeItemId()}`,
-        'Insérer une liste',
-        'Insère une liste',
-        'listArrowDown',
-        this.doAddListUnder.bind(this),
       ),
   );
   deleteAction = new Button(
@@ -99,20 +104,26 @@ export class ItemToolbar extends NodeElement {
     effect(() => {
       if (!this.modeService.isWriteMode()) {
         this.showAddInto.set(false);
+        this.showAddSectionInto.set(false);
         this.showAddUnder.set(false);
         this.showDelete.set(false);
         this.showUndoDelete.set(false);
-        this.showListUnder.set(false);
         return;
       }
       const deleted = this.deleted();
       const readOnly = this.readOnly();
       const leaf = this.leaf();
-      const rights = this.getRights(this.layoutData());
+      const children = this.treeData().getChildren();
+      const noSection =
+        leaf || !children.some((treeData) => treeData.getContent().getDisplay() === View.Section);
+      const noList =
+        leaf || !children.some((treeData) => treeData.getContent().getDisplay() !== View.Section);
+      const layout = this.layoutData();
+      const rights = this.getRights(layout);
       if (rights.includes(Right.create)) {
-        this.showAddInto.set(!deleted && leaf);
+        this.showAddInto.set(!deleted && (leaf || noList));
+        this.showAddSectionInto.set(layout === Layout.Section && !deleted && noSection);
         this.showAddUnder.set(!readOnly);
-        this.showListUnder.set(this.layoutData() === Layout.Section);
       }
       if (rights.includes(Right.delete)) {
         this.showDelete.set(!deleted && !readOnly);
@@ -123,15 +134,24 @@ export class ItemToolbar extends NodeElement {
 
   doAddInto() {
     const treeData = this.treeData();
-    this.itemService.addChildItem(treeData);
+    if (this.layoutData() === Layout.Section) {
+      this.itemService.addListToSection(treeData);
+    } else {
+      this.itemService.addChildItem(treeData);
+    }
+  }
+  doAddSectionInto() {
+    const treeData = this.treeData();
+    this.itemService.addSection(treeData);
   }
   doAddUnder() {
     const treeData = this.treeData();
-    this.itemService.addAfterItem(treeData, View.None);
-  }
-  doAddListUnder() {
-    const treeData = this.treeData();
-    this.itemService.addAfterItem(treeData, View.List);
+    const layout = this.layoutData();
+    if (layout === Layout.Section) {
+      this.itemService.addSectionAfter(treeData);
+    } else {
+      this.itemService.addAfterItem(treeData);
+    }
   }
   markToDelete() {
     const treeData = this.treeData();
