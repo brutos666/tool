@@ -80,9 +80,9 @@ export class DisplayPlaceHolder implements OnDestroy {
   }
 
   private hide() {
+    this.overElement?.classList.remove('drag-over-parent');
     if (!this.ref) return;
 
-    this.overElement.classList.remove('drag-over-parent');
     this.appRef.detachView(this.ref.hostView);
     this.ref.destroy();
     this.ref = null;
