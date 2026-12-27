@@ -31,7 +31,20 @@ export class ItemToolbar extends NodeElement {
   deleted = computed(() => this.itemForm().deleted());
   display = computed(() => this.itemForm().display());
   readOnly = computed(() => this.itemForm().readOnly());
-  leaf = computed(() => this.treeData().getChildren().length === 0);
+  nbChildren = computed(() => this.treeData().getChildren().length);
+  leaf = computed(() => this.nbChildren() === 0);
+  treeId = computed(() => this.treeData().getTreeItemId());
+  firstChildTreeId = computed(() =>
+    this.leaf() ? '' : this.treeData().getChildren().at(0)?.getTreeItemId(),
+  );
+  lastChildTreeId = computed(() =>
+    this.leaf()
+      ? ''
+      : this.treeData()
+          .getChildren()
+          .at(this.nbChildren() - 1)
+          ?.getTreeItemId(),
+  );
 
   showAddInto = signal<boolean>(false);
   showAddSectionInto = signal<boolean>(false);
@@ -50,9 +63,9 @@ export class ItemToolbar extends NodeElement {
   underIcon = computed(() =>
     this.layoutData() === Layout.Puce ? 'listItemArrowDown' : 'arrowDownPlus',
   );
-  labelUnder = computed(() => {
-    return `Insert ${this.itemLayoutService.getLayoutAnLabel(this.layoutData())} après`;
-  });
+  labelUnder = computed(
+    () => `Insert ${this.itemLayoutService.getLayoutAnLabel(this.layoutData())} après`,
+  );
 
   addIntoAction = computed(
     () =>

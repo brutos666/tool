@@ -2,22 +2,22 @@
   [hidden]="!showAddUnder() && !showAddInto() && !showDelete() && !showUndoDelete()">
   <button focusable [hidden]="!showAddUnder()" [data]="addUnderAction()" [buttonType]="'icon'"
     [tooltip]="addUnderAction().description"
-    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction().id)"
+    (mouseover)="placeHolderService.setPlaceHolderAfter(treeId(), addUnderAction().id, treeId())"
     (mouseleave)="placeHolderService.removePlaceHolder()"
-    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction().id)"
+    (focus)="placeHolderService.setPlaceHolderAfter(treeId(), addUnderAction().id, treeId())"
     (blur)="placeHolderService.removePlaceHolder()">
   </button>
   <button focusable [hidden]="!showAddSectionInto()" [data]="addSectionIntoAction()" [buttonType]="'icon'"
     [tooltip]="addSectionIntoAction().description"
-    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addSectionIntoAction().id)"
+    (mouseover)="placeHolderService.setPlaceHolderAfter(treeId(), addSectionIntoAction().id, lastChildTreeId())"
     (mouseleave)="placeHolderService.removePlaceHolder()"
-    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addSectionIntoAction().id)"
+    (focus)="placeHolderService.setPlaceHolderAfter(treeId(), addSectionIntoAction().id, lastChildTreeId())"
     (blur)="placeHolderService.removePlaceHolder()"></button>
   <button focusable [hidden]="!showAddInto()" [data]="addIntoAction()" [buttonType]="'icon'"
     [tooltip]="addIntoAction().description"
-    (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addIntoAction().id)"
+    (mouseover)="placeHolderService.setPlaceHolderBefore(treeId(), addIntoAction().id, firstChildTreeId())"
     (mouseleave)="placeHolderService.removePlaceHolder()"
-    (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'into',addIntoAction().id)"
+    (focus)="placeHolderService.setPlaceHolderBefore(treeId(), addIntoAction().id, firstChildTreeId())"
     (blur)="placeHolderService.removePlaceHolder()"></button>
   <button focusable [hidden]="!showDelete()" [data]="deleteAction" [buttonType]="'icon'"
     [tooltip]="deleteAction.description"></button>

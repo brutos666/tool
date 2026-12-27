@@ -12,10 +12,10 @@
   <ul #treeList class="tree__list hidden" role="group" orientation="vertical">
     @for (child of treeData().getChildren(); track child.getTreeItemId()) {
     @if (selectable()) {
-    <tree [attr.over-id]=child.getTreeItemId() [selectable]="true" [treeData]="child" [view]="view()">
+    <tree [attr.over-id]="child.getTreeItemId()" [selectable]="true" [treeData]="child" [view]="view()">
     </tree>
     } @else {
-    <tree [attr.over-id]=child.getTreeItemId() [treeData]="child" [view]="view()"></tree>
+    <tree [attr.over-id]="child.getTreeItemId()" [treeData]="child" [view]="view()"></tree>
     }
     }
   </ul>

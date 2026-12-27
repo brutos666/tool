@@ -31,7 +31,8 @@ export class DisplayPlaceHolder implements OnDestroy {
   private appRef = inject(ApplicationRef);
   private envInjector = inject(EnvironmentInjector);
   private ref: ComponentRef<PlaceHolder> | null = null;
-  private overElement!: Element;
+  private overElement: Element | null = null;
+  private adjacentElement: Element | null = null;
 
   constructor() {
     effect(() => {
@@ -53,7 +54,7 @@ export class DisplayPlaceHolder implements OnDestroy {
 
   private show() {
     const overId = this.overId();
-    const position = this.position();
+    let position = 'after';
     // Recherche de l'élément associé
     const overElement = this.element.querySelector(`[over-id="${overId}"]`);
     if (!overElement) {
@@ -61,7 +62,19 @@ export class DisplayPlaceHolder implements OnDestroy {
     }
     this.overElement = overElement;
     this.overElement.classList.add('drag-over-parent');
-    if (position === 'into') {
+
+    const beforeId = this.placeHolderService.beforeId();
+    const afterId = this.placeHolderService.afterId();
+    if (beforeId.length) {
+      position = 'before';
+      const beforeElement = this.element.querySelector(`[over-id="${beforeId}"]`);
+      this.adjacentElement = beforeElement;
+    } else if (afterId.length) {
+      position = 'after';
+      const afterElement = this.element.querySelector(`[over-id="${afterId}"]`);
+      this.adjacentElement = afterElement;
+    }
+    if (!this.adjacentElement) {
       return;
     }
 
@@ -72,15 +85,17 @@ export class DisplayPlaceHolder implements OnDestroy {
 
     this.appRef.attachView(this.ref.hostView);
     if (position === 'before') {
-      this.overElement.insertAdjacentElement('beforebegin', this.ref.location.nativeElement);
+      this.adjacentElement.insertAdjacentElement('beforebegin', this.ref.location.nativeElement);
     } else if (position === 'after') {
-      this.overElement.insertAdjacentElement('afterend', this.ref.location.nativeElement);
+      this.adjacentElement.insertAdjacentElement('afterend', this.ref.location.nativeElement);
     }
     this.ref.changeDetectorRef.detectChanges();
   }
 
   private hide() {
     this.overElement?.classList.remove('drag-over-parent');
+    this.overElement = null;
+    this.adjacentElement = null;
     if (!this.ref) return;
 
     this.appRef.detachView(this.ref.hostView);
@@ -89,7 +104,7 @@ export class DisplayPlaceHolder implements OnDestroy {
   }
 
   private getOrientation(): 'horizontal' | 'vertical' {
-    const elementWithOrientation = this.overElement.closest('[orientation]');
+    const elementWithOrientation = this.adjacentElement?.closest('[orientation]');
     if (!elementWithOrientation) {
       return 'horizontal';
     }
