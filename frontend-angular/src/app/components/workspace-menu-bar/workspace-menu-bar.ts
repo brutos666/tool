@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { MenuBar } from '../menu-bar/menu-bar.js';
 import { environment } from '../../config/environment.js';
@@ -28,6 +28,7 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   private infosService = inject(InfosService);
   private fileService = inject(FILE_SERVICE);
   private notificationService = inject(NotificationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   rootItem = this.itemService.rootItem;
   anchor = signal<HTMLElement>(this.getElement());
@@ -197,6 +198,9 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
     }
     this.proposeFileName();
     this.showFileName = true;
+    // Le fait d'afficher ou non le champ fichier impacte le nombre d'éléments focusables et provoque des erreurs.
+    // Il faut donc que les éléments soient rendu visible avant le positionnement du focus
+    this.changeDetectorRef.detectChanges();
     this.title = "Options pour l'export";
     this.message = 'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
     this.actionType = 'form';
