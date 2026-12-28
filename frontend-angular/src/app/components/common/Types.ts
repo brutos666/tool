@@ -1,3 +1,6 @@
+export type ButtonType = 'icon' | 'menu' | 'label' | 'primary' | 'ghost' | 'item-like';
+export type ButtonRole = 'button' | 'menuitem';
+
 enum Layout {
   Todo,
   Title,
@@ -5,6 +8,9 @@ enum Layout {
   Rules,
   Sample,
   Question,
+  Metadata,
+  Section,
+  Puce,
 }
 
 enum Right {
@@ -13,9 +19,19 @@ enum Right {
   delete,
 }
 
+enum Mode {
+  write,
+  reorder,
+  work,
+}
+
 enum View {
+  Navigation = 'Nav',
   CheckList = 'Check',
   ExampleMapping = 'Example',
+  Specification = 'Spec',
+  Section = 'Section', // Une section est un titre, un texte, des éléments de liste et des sous-sections
+  None = '',
 }
 function getLabelView(view: View) {
   switch (view) {
@@ -23,6 +39,10 @@ function getLabelView(view: View) {
       return 'Check-list';
     case View.ExampleMapping:
       return 'Example mapping';
+    case View.Specification:
+      return 'Spécifications';
+    case View.Section:
+      return 'Section';
     default:
       return '';
   }
@@ -31,7 +51,9 @@ function getViews() {
   return [
     { id: View.CheckList, label: getLabelView(View.CheckList) },
     { id: View.ExampleMapping, label: getLabelView(View.ExampleMapping) },
+    { id: View.Specification, label: getLabelView(View.Specification) },
+    { id: View.Section, label: getLabelView(View.Section) },
   ];
 }
 
-export { Layout, Right, View, getViews };
+export { Layout, Right, Mode, View, getViews };

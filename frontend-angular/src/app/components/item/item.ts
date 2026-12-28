@@ -1,18 +1,16 @@
-import { Component, computed, effect, inject, input, signal, ViewChild } from '@angular/core';
+import { Component, computed, inject, input, Signal } from '@angular/core';
 import { ItemData } from '../../data/item-data.js';
 import { TextInput } from '../text-input/text-input';
-import { ItemService } from '../../services/item-service.js';
-import { Toolbar } from '../toolbar/toolbar.js';
-import { Button } from '../action-button/button.js';
 import { TreeData } from '../../data/tree-data.js';
-import { Layout, Right } from '../common/Types.js';
+import { Layout, View } from '../common/Types.js';
 import { NodeElement } from '../common/NodeElement.js';
 import { CheckBox } from '../check-box/check-box.js';
-import { FocusableButton } from '../action-button/focusable-button';
-import { PlaceHolderService } from '../../services/place-holder-service.js';
+import { ModeService } from '../../services/mode-service.js';
+import { ItemToolbar } from '../item-toolbar/item-toolbar';
+import { ItemLayoutService } from '../../services/item-layout-service.js';
 
 @Component({
-  imports: [TextInput, Toolbar, CheckBox, FocusableButton],
+  imports: [TextInput, CheckBox, ItemToolbar],
   selector: 'item',
   styleUrl: './item.scss',
   templateUrl: './item.html',
@@ -20,120 +18,34 @@ import { PlaceHolderService } from '../../services/place-holder-service.js';
 export class Item extends NodeElement {
   name = 'Item';
 
-  private itemService = inject(ItemService);
-  private placeHolderService = inject(PlaceHolderService);
+  protected modeService = inject(ModeService);
+  protected itemLayoutService = inject(ItemLayoutService);
 
   layoutData = input.required<Layout>();
   treeData = input.required<TreeData<ItemData>>();
   title = input<boolean>(false);
 
-  showAddInto = signal<boolean>(false);
-  showAddUnder = signal<boolean>(false);
-  showDelete = signal<boolean>(false);
-  showUndoDelete = signal<boolean>(false);
-
   // Crée un signal computed pour extraire la propriété
   itemData = computed(() => this.treeData().getContent());
   itemForm = computed(() => this.itemData().getItemForm());
-  itemId = this.itemService.giveUniqueId();
-  deleted = computed(() => this.itemForm().deleted());
-  readOnly = computed(() => this.itemForm().readOnly());
-  leaf = computed(() => this.treeData().getChildren().length === 0);
+  display = computed(() => this.itemForm().display());
   indeterminateState = false;
+
+  placeHolderTitle: Signal<string> = computed(() =>
+    this.modeService.isWriteMode() ? this.itemLayoutService.getLayoutTitle(this.layoutData()) : '',
+  );
+  placeHolderText: Signal<string> = computed(() =>
+    this.modeService.isWriteMode() ? this.itemLayoutService.getLayoutText(this.layoutData()) : '',
+  );
 
   crudModeData = computed(() => this.itemData().getCRUDMode());
 
-  @ViewChild('done') doneComponent!: TextInput;
-  @ViewChild('title') titleComponent!: TextInput;
-  @ViewChild('text') textComponent!: TextInput;
-
-  addIntoAction = new Button(
-    `addInto${this.itemId}`,
-    'Ajouter',
-    "Ajout d'une sous-tâche à la tâche courante",
-    'plus',
-    this.doAddInto.bind(this),
-  );
-  addUnderAction = new Button(
-    `addAfter${this.itemId}`,
-    'Ajouter au même niveau',
-    "Ajout d'une tâche au même niveau que la tâche courante",
-    'arrowDownPlus',
-    this.doAddUnder.bind(this),
-  );
-  deleteAction = new Button(
-    `delete${this.itemId}`,
-    'Marquer à supprimer',
-    'Marque la tâche comme supprimée. La suppression définitive est effectuée lors de la sauvegarde',
-    'cross',
-    this.markToDelete.bind(this),
-  );
-  undoToDeleteAction = new Button(
-    `undoDelete${this.itemId}`,
-    'Annuler la suppression',
-    'Annule le marquage comme supprimée',
-    'undo',
-    this.undoToDelete.bind(this),
-  );
-
   constructor() {
     super();
-    effect(() => {
-      const deleted = this.deleted();
-      const readOnly = this.readOnly();
-      const leaf = this.leaf();
-      const rights = this.getRights(this.layoutData());
-      if (rights.includes(Right.create)) {
-        this.showAddInto.set(!deleted && leaf);
-        this.showAddUnder.set(!readOnly);
-      }
-      if (rights.includes(Right.delete)) {
-        this.showDelete.set(!deleted && !readOnly);
-        this.showUndoDelete.set(deleted && !readOnly);
-      }
-    });
   }
 
-  doAddInto() {
-    const treeData = this.treeData();
-    this.itemService.addChildItem(treeData);
-  }
-  doAddUnder() {
-    const treeData = this.treeData();
-    this.itemService.addAfterItem(treeData);
-  }
-  markToDelete() {
-    const treeData = this.treeData();
-    this.itemService.markToDelete(treeData);
-  }
-  undoToDelete() {
-    const treeData = this.treeData();
-    this.itemService.undoToDelete(treeData);
-  }
-
-  isPostIt(layout: Layout) {
-    return [Layout.Story, Layout.Rules, Layout.Sample, Layout.Question].includes(layout);
-  }
   hasDone(layout: Layout) {
-    return this.isPostIt(layout) || [Layout.Todo].includes(layout);
-  }
-  hasText(layout: Layout) {
-    return this.isPostIt(layout);
-  }
-  hasFooterToolbar(layout: Layout) {
-    return layout === Layout.Title || layout === Layout.Todo;
-  }
-  getRights(layout: Layout): Right[] {
-    if (this.title()) {
-      return [Right.update];
-    }
-    if (this.isPostIt(layout)) {
-      if (layout === Layout.Story) {
-        return [Right.update];
-      }
-      return [Right.update, Right.delete];
-    }
-    return [Right.create, Right.update, Right.delete];
+    return this.modeService.isWorkMode() && [Layout.Todo].includes(layout);
   }
 
   /**
@@ -156,14 +68,15 @@ export class Item extends NodeElement {
     }
   }
   getClassForLayout(layout: Layout) {
-    if (this.isPostIt(layout)) {
-      return 'item--post-it';
-    }
     switch (layout) {
       case Layout.Todo:
         return 'item--todo';
       case Layout.Title:
         return 'item--title';
+      case Layout.Section:
+        return 'item--section';
+      case Layout.Puce:
+        return 'item--puce';
       default:
         return 'item--block';
     }

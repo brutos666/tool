@@ -11,14 +11,17 @@ import {
 } from '@angular/core';
 import { Tooltip } from '../components/tooltip/tooltip.js';
 import { TooltipRef, TooltipService } from '../services/tooltip-service.js';
-import { WithPositionedTooltip } from '../components/common/WithPositionedTooltip.js';
+import {
+  TooltipPosition,
+  WithPositionedTooltip,
+} from '../components/common/WithPositionedTooltip.js';
 
 @Directive({
   selector: '[help-tooltip]',
 })
 export class HelpTooltip implements OnDestroy {
   private element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private tooltipProperties = inject(WithPositionedTooltip);
+  private tooltipProperties = inject(WithPositionedTooltip, { self: true, optional: true });
   private tooltipService = inject(TooltipService);
 
   private appRef = inject(ApplicationRef);
@@ -29,8 +32,8 @@ export class HelpTooltip implements OnDestroy {
   constructor() {
     effect(() => {
       this.hideTooltip();
-      if (this.tooltipProperties.showTooltip() && this.tooltipProperties.tooltip) {
-        this.showTooltip();
+      if (this.tooltipProperties?.showTooltip() && this.tooltipProperties.tooltip) {
+        this.showTooltip(this.tooltipProperties.tooltipPosition, this.tooltipProperties.tooltip);
       }
     });
   }
@@ -44,17 +47,17 @@ export class HelpTooltip implements OnDestroy {
     }
   };
 
-  private showTooltip() {
+  private showTooltip(tooltipPosition: TooltipPosition, tooltip: string) {
     window.addEventListener('resize', this.onViewportChange);
     window.addEventListener('scroll', this.onViewportChange, true);
 
     this.ref = createComponent(Tooltip, { environmentInjector: this.envInjector });
-    this.ref.setInput('text', this.tooltipProperties.tooltip);
-    this.ref.setInput('position', this.tooltipProperties.tooltipPosition);
+    this.ref.setInput('text', tooltip);
+    this.ref.setInput('position', tooltipPosition);
     this.tooltipRef = {
       parent: this.element,
       element: this.ref.location.nativeElement,
-      position: this.tooltipProperties.tooltipPosition,
+      position: tooltipPosition,
     };
 
     this.appRef.attachView(this.ref.hostView);
@@ -62,6 +65,7 @@ export class HelpTooltip implements OnDestroy {
     this.ref.changeDetectorRef.detectChanges();
 
     this.tooltipService.add(this.tooltipRef);
+    this.element.setAttribute('has-help-tip', '');
   }
 
   private hideTooltip() {
@@ -78,5 +82,6 @@ export class HelpTooltip implements OnDestroy {
     this.appRef.detachView(this.ref.hostView);
     this.ref.destroy();
     this.ref = null;
+    this.element.removeAttribute('has-help-tip');
   }
 }

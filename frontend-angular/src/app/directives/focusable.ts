@@ -1,4 +1,13 @@
-import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
 import { Navigate } from '../components/common/Navigate.js';
 import { Navigable } from '../components/common/Navigable.js';
 
@@ -12,19 +21,19 @@ import { Navigable } from '../components/common/Navigable.js';
 export class Focusable implements Navigable {
   name = 'Focusable';
 
+  hidden = input<boolean>(false);
+
   protected accessible: boolean = false;
   protected mustGiveFocus: boolean = false;
   protected containFocus: boolean = false;
 
-  private element = inject(ElementRef).nativeElement;
+  protected element = inject(ElementRef).nativeElement;
 
   // Remonte les parents jusqu'au parent répondant au provider ManualNavigation
   private parentNav = inject(Navigate, { skipSelf: true, optional: true });
   private destroyRef = inject(DestroyRef);
 
   constructor() {
-    // S'enregistrer auprès de la navigation parente
-    this.parentNav?.registerChild(this);
     this.destroyRef.onDestroy(() => this.parentNav?.unregisterChild(this));
     afterNextRender({
       // Note : après toutes les modifications appliquées au DOM suite des changements (signal, événement)
@@ -32,7 +41,18 @@ export class Focusable implements Navigable {
         this.applyTabAccess();
       },
     });
+    effect(() => {
+      const hidden = this.hidden();
+      untracked(() => {
+        if (hidden) {
+          this.parentNav?.unregisterChild(this);
+        } else {
+          this.parentNav?.registerChild(this);
+        }
+      });
+    });
   }
+
   getParentNavigation(): Navigate | null {
     return this.parentNav;
   }
@@ -48,6 +68,7 @@ export class Focusable implements Navigable {
   }
   focusChanged(focused: boolean) {
     this.containFocus = focused;
+    this.element.setAttribute('containFocus', focused);
   }
   isFocused(): boolean {
     return document.activeElement === this.getElement();
@@ -60,7 +81,7 @@ export class Focusable implements Navigable {
   /** Rend l'élément courant accessible via la touche Tab */
   changeTabAccess(access: boolean) {
     if (!access) {
-      this.containFocus = false;
+      this.focusChanged(false);
     }
     this.accessible = access;
     this.applyTabAccess();

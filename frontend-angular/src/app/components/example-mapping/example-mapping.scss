@@ -1,0 +1,105 @@
+.sample-mapping__table {
+  --number-of-columns: 1;
+  container-type: inline-size;
+}
+
+.sample-mapping__row {
+  --space-for-all-post-it: calc(100cqi - var(--space-table-default-border) * 8 - 44px);
+  --space-table-default-border: 1px;
+  --space-around-post-it: calc((var(--global-padding) + var(--space-table-default-border)) * 2);
+  --space-for-one-post-it: calc(var(--space-for-all-post-it) / var(--number-of-columns) - var(--space-around-post-it));
+  --post-it-width: min(var(--default-post-it-width), var(--space-for-one-post-it));
+  --post-it-height: calc(var(--post-it-width) * 0.9);
+}
+
+.zoom .sample-mapping__row {
+  --post-it-width: calc(min(var(--default-post-it-width), var(--space-for-one-post-it)) * var(--zoom));
+}
+
+.sample-mapping__table.current--magnify .list__item:focus-within .item {
+  min-width: max(var(--default-post-it-width), calc(var(--post-it-width) * 1.2));
+  min-height: max(var(--default-post-it-height), calc(var(--post-it-height) * 1.2));
+}
+item-post-it {
+  min-width: var(--post-it-width);
+}
+.item-like-button {
+  min-width: var(--post-it-width);
+  min-height: var(--post-it-height);
+  flex: 1;
+}
+
+.sample-mapping {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.sample-mapping__table {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sample-mapping__cell {
+  padding: var(--global-padding);
+}
+
+.sample-mapping__story-item {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.sample-mapping__story-cell {
+  flex-grow: 0;
+}
+// Permet l'ajout des places holder horizontaux
+.sample-mapping__rule-item {
+  display: flex;
+  flex-direction: row;
+}
+
+.sample-mapping__rule,
+.sample-mapping__samples {
+  padding: 0;
+}
+
+.item-like-button {
+  box-shadow:
+    -7px 7px 6px var(--color-box-shadow),
+    8px 10px 8px var(--color-box-shadow);
+}
+
+.sample-mapping__story-type,
+.sample-mapping__rules-type,
+.sample-mapping__samples-type {
+  position: sticky;
+  right: 0;
+  background-color: var(--color-bg-surface);
+  z-index: 1;
+  padding: var(--small-padding);
+  justify-self: end;
+}
+
+.sample-mapping__samples {
+  vertical-align: top;
+}
+
+.sample-mapping__samples-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.sample-mapping__spacer {
+  width: 100%;
+  padding: 0;
+}
+
+.sample-mapping--type {
+  writing-mode: vertical-rl;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5em;
+  cursor: default;
+}

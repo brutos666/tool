@@ -1,5 +1,6 @@
 @if (showLabel()) {
 <label labelInput [text]="label()" [id]="id() + '-label'" [for]="id()"></label>
 }
-<input #input type="text" [id]="id()" [aria-label]="label()" class="text__input" [attr.disabled]="disabled() ? '': null"
-  [value]="value()" (input)="value.set($event.target.value)" [attr.readonly]="this.readOnly() || null" />
+<input #input type="text" [id]="id() + '-input'" [aria-label]="showLabel() ? label() : null" class="text__input"
+  [attr.disabled]="disabled() ? '': null" [value]="value()" (input)="value.set($event.target.value)"
+  [attr.readonly]="this.readOnly() || null" />

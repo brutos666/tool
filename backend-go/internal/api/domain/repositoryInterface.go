@@ -21,6 +21,7 @@ type SpaceQueryRepository interface {
 
 type SpaceFileRepository interface {
 	Write(ctx context.Context, nodeSpace NodeSpace) (*bytes.Buffer, error)
+	ConvertToMarkdown(ctx context.Context, nodeSpace NodeSpace) (*bytes.Buffer, error)
 	Load(ctx context.Context, sourceFile FileReader) ([]*Space, error)
 }
 

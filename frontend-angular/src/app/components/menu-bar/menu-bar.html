@@ -1,13 +1,19 @@
 @if (menuOrientation.orientation() === 'vertical') {
 <li class="menu__element">
-  <button focusable popover-toggle-directive target="menuContent" [(opened)]="menuOpened" #burgerItem
-    [data]="burgerItemData" [buttonType]="'menu'" [tooltip]="burgerItemData.description"></button>
+  <button focusable popover-toggle-directive target="menuContent" [(opened)]="menuOpened" popupRole="menu" #burgerItem
+    [data]="burgerItemData" [buttonType]="'menu'" [hideLabel]=true [tooltip]="burgerItemData.description"></button>
 </li>
-<menu-content popover-directive [(show)]="menuOpened" [anchor]="this.openButton()?.nativeElement" #menu id="menuContent"
-  class="menu__content" [navOrientation]="'vertical'" [menuItems]="menuItems()" [label]="label()">
+<menu-content id="menuContent" popover-directive [(show)]="menuOpened" [anchor]="this.burgerButton()?.nativeElement"
+  #menu id="menuContent" class="menu__content" orientation="vertical" [menuItems]="[]" [label]="label()">
+  @for (item of menuItems(); track item.label) {
+  <li class="menu__element">
+    <button focusable hide-button-directive [(show)]="menuOpened" target="menuContent" [data]="item"
+      [buttonType]="'menu'" [role]="'menuitem'" [tooltip]="item.description"></button>
+  </li>
+  }
 </menu-content>
 } @else {
-<menu-content #menu class="menu__content" [navOrientation]="'horizontal'" [menuItems]="menuItems()" [label]="label()">
+<menu-content #menu class="menu__content" orientation="horizontal" [menuItems]="menuItems()" [label]="label()">
 </menu-content>
 }
-<file-infos class="menu__file"></file-infos>
+<ng-content></ng-content>

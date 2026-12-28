@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { MenuBar } from '../menu-bar/menu-bar.js';
 import { environment } from '../../config/environment.js';
@@ -10,16 +10,25 @@ import { PopOverContainer } from '../../directives/popover-container';
 import { Field } from '../field/field';
 import { NodeElement } from '../common/NodeElement.js';
 import { Focusable } from '../../directives/focusable';
+import { FileInfos } from '../file-infos/file-infos';
+import { SelectButton } from '../select-button/select-button';
+import { ModeService } from '../../services/mode-service.js';
+import { Mode } from '../common/Types.js';
+import { NotificationService } from '../../services/notification-service.js';
+import { Notification } from '../common/NotificationMessage.js';
 
 @Component({
-  imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable],
+  imports: [MenuBar, ActionDialog, PopOverContainer, Field, Focusable, FileInfos, SelectButton],
   selector: 'workspace-menu-bar',
+  styleUrl: './workspace-menu-bar.scss',
   templateUrl: './workspace-menu-bar.html',
 })
 export class WorkspaceMenuBar extends NodeElement implements OnInit {
   private itemService = inject(ItemService);
   private infosService = inject(InfosService);
   private fileService = inject(FILE_SERVICE);
+  private notificationService = inject(NotificationService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   rootItem = this.itemService.rootItem;
   anchor = signal<HTMLElement>(this.getElement());
@@ -39,6 +48,23 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
   infoService = inject(InfosService);
   infosOpened = signal<boolean>(false);
   openVersionAnchor = signal<HTMLElement | undefined>(undefined);
+
+  modeService = inject(ModeService);
+  modeButtons: Array<Button> = [
+    new Button(
+      'workMode',
+      'Réaliser/visualiser',
+      "Mode permettant la saisie de l'avancement",
+      'checkSquare',
+    ),
+    new Button(
+      this.modeService.getModeString(Mode.write),
+      'Écrire/Étude',
+      'Mode permettant la saisie du travail à faire',
+      'pencil',
+    ),
+    new Button('reorderMode', 'Réorganiser', 'Mode permettant de déplacer les éléments', 'move'),
+  ];
 
   ngOnInit(): void {
     this.menuItems.push(
@@ -172,6 +198,9 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
     }
     this.proposeFileName();
     this.showFileName = true;
+    // Le fait d'afficher ou non le champ fichier impacte le nombre d'éléments focusables et provoque des erreurs.
+    // Il faut donc que les éléments soient rendu visible avant le positionnement du focus
+    this.changeDetectorRef.detectChanges();
     this.title = "Options pour l'export";
     this.message = 'Veuillez renseigner le nom du fichier si celui proposé ne convient pas';
     this.actionType = 'form';
@@ -208,6 +237,19 @@ export class WorkspaceMenuBar extends NodeElement implements OnInit {
       this.openVersionAnchor.set(openVersionButton);
     }
     this.infoService.readVersion().then(() => this.infosOpened.set(true));
+  }
+
+  onModeChange(modeId: string) {
+    this.notificationService.removeHelp('modeHelp');
+    if (modeId === 'workMode') {
+      this.modeService.changeMode(Mode.work);
+    } else if (modeId === 'reorderMode') {
+      this.modeService.changeMode(Mode.reorder);
+      this.modeService.changeMode(Mode.reorder);
+      this.notificationService.setHelp('modeHelp', Notification.REORDER_TITLE, Notification.TODO);
+    } else if (modeId === 'writeMode') {
+      this.modeService.changeMode(Mode.write);
+    }
   }
 
   private proposeFileName() {

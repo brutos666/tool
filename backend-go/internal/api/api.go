@@ -25,8 +25,8 @@ func setEnv(env string, dest *string) {
 	}
 }
 
-func StartDesktop() {
-	config.LoadDesktopConfig()
+func StartDesktop(version string, schemaSQLite string) {
+	config.LoadDesktopConfig(version, schemaSQLite)
 	start()
 }
 
@@ -83,6 +83,7 @@ func Serve() *http.ServeMux {
 	handler.HandlePostRoute(route.ITEM_OPEN, handler.AsFileToSaveCall(spaceFileService.OpenFile, bddService.WRITE))
 	handler.HandlePostRoute(route.ITEM_IMPORT, handler.AsFileToConvertCall(spaceFileService.Import))
 	handler.HandlePostRoute(route.ITEM_EXPORT, handler.AsConvertFileCall(spaceFileService.Export))
+	handler.HandlePostRoute(route.ITEM_CONVERT_MD, handler.AsConvertFileCall(spaceFileService.ConvertToMarkdown))
 
 	return http.DefaultServeMux
 }

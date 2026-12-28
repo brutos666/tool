@@ -28,18 +28,24 @@
   display: none !important;
 }
 
-.relative-position {
-  position: relative;
-}
-
 .popup {
+  position: fixed;
   background: var(--color-bg-elevated);
   border: solid 1px var(--color-primary);
   border-radius: var(--border-radius);
   box-shadow: 3px 3px 4px var(--color-box-shadow);
   padding: var(--global-padding);
-  z-index: 1;
+  z-index: 10;
+  visibility: hidden;
 }
-.popup::backdrop {
+.popup.popup--opened {
+  visibility: visible;
+}
+body:has(.popup--opened)::before {
+  content: "";
   background: rgba(0, 0, 0, 0.5);
+  z-index: 9;
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }

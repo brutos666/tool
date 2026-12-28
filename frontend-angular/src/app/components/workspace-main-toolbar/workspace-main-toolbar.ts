@@ -13,9 +13,11 @@ import { NodeElement } from '../common/NodeElement.js';
 import { PopOverContainer } from '../../directives/popover-container';
 import { TreeData } from '../../data/tree-data.js';
 import { ItemData } from '../../data/item-data.js';
+import { LayoutService } from '../../services/layout-service.js';
+import { SelectButton } from '../select-button/select-button';
 
 @Component({
-  imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer],
+  imports: [Toolbar, SelectOption, ActionDialog, Field, PopOverContainer, SelectButton],
   selector: 'workspace-main-toolbar',
   styleUrl: './workspace-main-toolbar.scss',
   templateUrl: './workspace-main-toolbar.html',
@@ -23,11 +25,13 @@ import { ItemData } from '../../data/item-data.js';
 export class WorkspaceMainToolbar extends NodeElement implements OnInit {
   private infosService = inject(InfosService);
   private itemService = inject(ItemService);
+  private layoutService = inject(LayoutService);
   private fileService = inject(FILE_SERVICE);
   viewService = inject(ViewService);
 
   treeData = input.required<TreeData<ItemData>>();
   itemForm = computed(() => this.treeData().getContent().getItemForm());
+  selectedLayoutId = computed(() => `layout${this.layoutService.getLayout()}`);
 
   anchor = signal<HTMLElement | undefined>(undefined);
   show = signal<boolean>(false);
@@ -45,6 +49,45 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
 
   mainButtons: Array<Button> = [];
   mainLabel: string = 'Menu des commandes de la vue';
+  layoutButtons: Array<Button> = [
+    new Button(
+      'layout1',
+      'Menu en haut - Panneau latéral à gauche',
+      'Affiche le menu en haut et le panneau latéral à gauche',
+      'layout1',
+    ),
+    new Button(
+      'layout2',
+      'Menu en haut - Panneau latéral à droite',
+      'Affiche le menu en haut et le panneau latéral à droite',
+      'layout2',
+    ),
+    new Button(
+      'layout3',
+      'Menu en haut',
+      'Affiche le menu en haut et cache le panneau latéral',
+      'layout3',
+    ),
+    new Button(
+      'layout4',
+      'Menu en bas',
+      'Affiche le menu en bas et cache le panneau latéral',
+      'layout4',
+    ),
+    new Button(
+      'layout5',
+      'Panneau latéral à gauche',
+      'Cache le menu et affiche le panneau latéral à gauche',
+      'layout5',
+    ),
+    new Button(
+      'layout6',
+      'Panneau latéral à droite',
+      'Cache le menu et affiche le panneau latéral à droite',
+      'layout6',
+    ),
+    new Button('layout7', 'Plein écran', 'Cache le menu et le panneau latéral', 'layout7'),
+  ];
 
   ngOnInit(): void {
     this.mainButtons.push(
@@ -84,6 +127,7 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
       ),
     );
   }
+
   loadCurrent() {
     this.itemService.loadCurrentItem();
   }
@@ -115,7 +159,8 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     if (exportButton) {
       this.anchor.set(exportButton);
     }
-    this.fileName.set(this.itemService.proposeFileName(currentItem));
+    const extension = this.viewService.isSpecification() ? 'md' : 'txt';
+    this.fileName.set(this.itemService.proposeFileName(currentItem, extension));
     this.action = this.exportCurrent.bind(this);
     this.show.set(true);
   }
@@ -132,5 +177,10 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     if (!file) return;
 
     this.itemService.importCurrentItem(file);
+  }
+
+  onLayoutChange(layoutId: string) {
+    const layout = layoutId.substring(layoutId.length - 1);
+    this.layoutService.setLayout(layout);
   }
 }

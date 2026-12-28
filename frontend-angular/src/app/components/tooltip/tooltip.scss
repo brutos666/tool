@@ -3,7 +3,7 @@
   position: fixed;
   z-index: 9999;
   background: var(--color-info);
-  color: var(--color-text);
+  color: contrast-color(var(--color-info));
   border-radius: var(--border-radius);
   padding: var(--global-padding);
   box-shadow: 0 4px 12px var(--color-box-shadow);

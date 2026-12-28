@@ -86,8 +86,8 @@
   --color-text-muted: oklch(var(--light-app6) var(--hue-light) var(--hue-primary));
 
   /* === BORDURES === */
-  --color-border: oklch(var(--light-app4) var(--hue-light) var(--hue-primary));
-  --color-border-hover: oklch(var(--light-app5) var(--hue-light) var(--hue-primary));
+  --color-border: oklch(var(--light-app5) var(--hue-light) var(--hue-primary));
+  --color-border-hover: oklch(var(--light-app6) var(--hue-light) var(--hue-primary));
   --color-box-shadow: light-dark(oklch(0.5 0 0), oklch(0 0 0));
   --color-border-drag-over: var(--color-primary);
   --color-border-focus: var(--color-secondary);

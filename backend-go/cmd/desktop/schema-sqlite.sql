@@ -19,8 +19,6 @@ BEGIN
     UPDATE users SET updated_at = CURRENT_TIMESTAMP WHERE id = NEW.id;
 END;
 
-drop table item;
-
 CREATE TABLE IF NOT EXISTS item (
     id        INTEGER PRIMARY KEY AUTOINCREMENT,  -- Identifiant unique
     title     TEXT,    -- Titre (max 100)

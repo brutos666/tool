@@ -1,4 +1,13 @@
-import { Component, effect, inject, input, model, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { Button } from '../action-button/button.js';
 import { TreeData } from '../../data/tree-data.js';
 import { NodeElement } from '../common/NodeElement.js';
@@ -9,6 +18,7 @@ import { ItemData } from '../../data/item-data.js';
 import { Layout, View } from '../common/Types.js';
 import { ItemService } from '../../services/item-service.js';
 import { ViewService } from '../../services/view-service.js';
+import { LayoutService } from '../../services/layout-service.js';
 
 @Component({
   imports: [NoFocusableButton, TreeContent],
@@ -19,23 +29,29 @@ import { ViewService } from '../../services/view-service.js';
   host: {
     '[attr.item-id]': 'treeData().getItemId()',
     '[attr.tree-item-id]': 'treeData().getTreeItemId()',
+    '[attr.tree-display]': 'display().length ? display() : null',
     '[class.child--modified]': 'treeData().childModified()',
     '[class.tree--node]': 'treeData().getChildren().length > 0',
-    '[class.tree--leaf]': 'treeData().getChildren().length === 0',
+    '[class.tree--leaf]': 'isLeaf()',
     '[class.tree--root]': 'isRoot()',
     role: 'treeitem',
-    'aria-label': 'Arbre',
+    '[aria-label]': 'treeData().getContent().getTitle()',
+    '[aria-selected]': 'itemService.isCurrentItem(treeData()) && selectable()',
+    '[aria-expanded]': 'isLeaf() ? null : this.treeNavigation.openState()',
   },
 })
-export class Tree extends NodeElement implements OnInit {
+export class Tree extends NodeElement implements OnInit, AfterViewInit {
   treeNavigation = inject(TreeNavigation);
   itemService = inject(ItemService);
+  private layoutService = inject(LayoutService);
   private viewService = inject(ViewService);
 
   toggleIcon!: Button;
   treeData = input.required<TreeData<ItemData>>();
-  layoutData = input.required<Layout>();
+  view = input.required<View>();
   isRoot = input<boolean>(false);
+  isLeaf = computed(() => this.treeData().getChildren().length === 0);
+  display = computed(() => this.treeData().getContent().getDisplay());
   selectable = input<boolean>(false);
 
   @ViewChild('toggle') toggleComponent!: NoFocusableButton;
@@ -53,8 +69,15 @@ export class Tree extends NodeElement implements OnInit {
       'node',
       this.onOpenClose.bind(this),
     );
+  }
+  ngAfterViewInit(): void {
+    const view = this.view();
     // Pour les TODO liste, on ouvre directement tous les arbres pour un niveau
-    if (this.isRoot() && this.layoutData() === Layout.Todo) {
+    if (
+      view === View.Specification ||
+      view === View.Section ||
+      (this.isRoot() && view === View.CheckList)
+    ) {
       this.onOpenClose();
     }
   }
@@ -69,7 +92,6 @@ export class Tree extends NodeElement implements OnInit {
     if (!treeList) {
       return;
     }
-    element.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       treeList.classList.remove('hidden');
     } else {
@@ -79,8 +101,9 @@ export class Tree extends NodeElement implements OnInit {
   }
 
   onSelected() {
+    const display = this.display();
     this.itemService.setCurrentItem(this.treeData());
-    const display = this.treeData().getContent().getDisplay();
     this.viewService.setSelected(display.length ? display : (View.CheckList as string));
+    this.layoutService.hideNavigation();
   }
 }

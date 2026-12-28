@@ -30,6 +30,7 @@ var (
 		DatabaseURL:      "file:${database.path}/tool.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_time_format=sqlite",
 		DatabaseDriver:   "sqlite",
 		DatabaseSql:      "schema-sqlite.sql",
+		Version:          "version.txt",
 		TokenMinutes:     5,
 		RefreshTokenDays: 7,
 		MustAuthenticate: false,
@@ -44,8 +45,8 @@ type baseDescription struct{}
 func (base baseDescription) GetDataSourceName() string { return configProperties.DatabaseURL }
 func (base baseDescription) GetDriverName() string     { return configProperties.DatabaseDriver }
 
-func LoadDesktopConfig() {
-	configProperties = loadDesktopConfig()
+func LoadDesktopConfig(version, schemaSQLite string) {
+	configProperties = loadDesktopConfig(version, schemaSQLite)
 }
 
 func LoadServerConfig() {
@@ -67,6 +68,22 @@ func GetBaseConnection() connection.DatabaseConnection {
 	return baseConnection
 }
 
+func loadVersion(filePath string) string {
+	versionFile, err := os.ReadFile(filePath)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(versionFile))
+}
+
+func loadSql(filePath string) string {
+	content, err := os.ReadFile(filePath)
+	if err != nil {
+		return ""
+	}
+	return string(content)
+}
+
 func loadFile(filePath string, defaultConfig Properties) Properties {
 	props := properties.MustLoadFile(filePath, properties.UTF8)
 	return Properties{
@@ -76,6 +93,7 @@ func loadFile(filePath string, defaultConfig Properties) Properties {
 		DatabasePath:     readFileProperty(props, "database.path", defaultConfig.DatabasePath),
 		DatabaseDriver:   readFileProperty(props, "database.driver", defaultConfig.DatabaseDriver),
 		DatabaseSql:      readFileProperty(props, "database.sql", defaultConfig.DatabaseSql),
+		Version:          defaultConfig.Version,
 		MustAuthenticate: props.GetBool("must.authenticate", defaultConfig.MustAuthenticate),
 		TokenMinutes:     props.GetInt("token.minutes", defaultConfig.TokenMinutes),
 		RefreshTokenDays: props.GetInt("refresh.token.days", defaultConfig.RefreshTokenDays),
@@ -90,7 +108,8 @@ func loadEnv(defaultConfig Properties) Properties {
 		DatabaseURL:      readEnv("DATABASE_URL", defaultConfig.DatabaseURL),
 		DatabasePath:     readEnv("DATABASE_PATH", defaultConfig.DatabasePath),
 		DatabaseDriver:   readEnv("DATABASE_DRIVER", defaultConfig.DatabaseDriver),
-		DatabaseSql:      readEnv("DATABASE_SQL", defaultConfig.DatabaseSql),
+		DatabaseSql:      loadSql(readEnv("DATABASE_SQL", defaultConfig.DatabaseSql)),
+		Version:          loadVersion(defaultConfig.Version),
 		MustAuthenticate: readBoolEnv("MUST_AUTHENTICATE", defaultConfig.MustAuthenticate),
 		TokenMinutes:     defaultConfig.TokenMinutes,
 		RefreshTokenDays: defaultConfig.RefreshTokenDays,
@@ -98,7 +117,7 @@ func loadEnv(defaultConfig Properties) Properties {
 	}
 }
 
-func loadDesktopConfig() Properties {
+func loadDesktopConfig(version, schemaSQLite string) Properties {
 	// Aujourd'hui, il n'existe pas de propriétés intéressantes à paramétrer en mode desktop
 	loadConfig := Properties{
 		Desktop:          true,
@@ -106,7 +125,8 @@ func loadDesktopConfig() Properties {
 		DatabaseURL:      replaceUserAppPath("file:$%{USER_APP_PATH}/tool.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_time_format=sqlite"),
 		DatabasePath:     "",
 		DatabaseDriver:   initConfig.DatabaseDriver,
-		DatabaseSql:      initConfig.DatabaseSql,
+		DatabaseSql:      schemaSQLite,
+		Version:          version,
 		MustAuthenticate: false,
 		TokenMinutes:     0,
 		RefreshTokenDays: 0,

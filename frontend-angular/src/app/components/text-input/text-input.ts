@@ -20,7 +20,7 @@ import { Focusable } from '../../directives/focusable';
   selector: 'text-input',
   styleUrl: './text-input.scss',
   templateUrl: './text-input.html',
-  hostDirectives: [Focusable],
+  hostDirectives: [{ directive: Focusable, inputs: ['hidden'] }],
   providers: [{ provide: NodeElement, useExisting: TextInput }],
   host: {
     '[class.empty]': 'empty()',
@@ -32,6 +32,7 @@ export class TextInput extends NodeElement implements AfterViewInit {
 
   private sanitizer = inject(DomSanitizer);
   private focusable = inject(Focusable, { self: true });
+  editable = input<boolean>(true);
 
   private input = viewChild.required<ElementRef>('input');
 
@@ -39,6 +40,7 @@ export class TextInput extends NodeElement implements AfterViewInit {
   label = input.required<string>();
   value = model<string>('');
   placeholder = input<string>('');
+  inputValue: string = '';
   empty = signal<boolean>(false);
 
   safeValue = computed(() => this.sanitizer.sanitize(SecurityContext.HTML, this.value()) || '');
@@ -64,23 +66,29 @@ export class TextInput extends NodeElement implements AfterViewInit {
   enter() {
     const input = this.input();
     this.inside = true;
-    input.nativeElement.innerText = input.nativeElement.innerHTML;
+    this.inputValue = input.nativeElement.innerHTML;
+    input.nativeElement.innerText = this.inputValue;
   }
   change() {
     const input = this.input();
-    const text = input.nativeElement.innerText.replace(/\s+/g, ' ').trim();
-    this.empty.set(text.length === 0);
+    this.inputValue = input.nativeElement.innerText;
+    this.empty.set(this.inputValue.replace(/\s+/g, ' ').trim().length === 0);
   }
   exit() {
     const input = this.input();
     this.inside = false;
-    const safeValue =
-      this.sanitizer.sanitize(SecurityContext.HTML, input.nativeElement.innerText) || '';
+    const safeValue = this.sanitizer.sanitize(SecurityContext.HTML, this.inputValue) || '';
     input.nativeElement.innerHTML = safeValue;
     this.value.set(input.nativeElement.innerHTML);
   }
 
   onKeyDown(event: KeyboardEvent) {
+    if (this.inside && event.key === 'Enter') {
+      event.preventDefault();
+      document.execCommand('insertLineBreak');
+      this.change();
+      return;
+    }
     if (this.inside && !['Escape', 'Tab'].includes(event.key)) {
       event.stopPropagation();
     }

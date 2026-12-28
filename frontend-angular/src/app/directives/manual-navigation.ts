@@ -1,5 +1,6 @@
 import {
   afterRenderEffect,
+  computed,
   Directive,
   effect,
   ElementRef,
@@ -32,8 +33,8 @@ import { TooltipService } from '../services/tooltip-service.js';
   ],
   host: {
     '[attr.index-focus]': 'getFocusIndex()',
-    '[attr.tooltip]': 'helpMessage()',
-    '(mousedown)': 'onMouseDown($event)',
+    '[attr.tooltip]': 'helpTip()',
+    '(click)': 'onClick($event)',
   },
 })
 export class ManualNavigation
@@ -47,6 +48,9 @@ export class ManualNavigation
   protected tooltipService = inject(TooltipService);
 
   protected helpMessage: Signal<string> = signal<string>('');
+  private helpTip = computed(
+    () => this.helpMessage() + (this.selectable() ? Help.SELECT_NAVIGATION : ''),
+  );
 
   showTooltip = signal<boolean>(false);
   tooltip: string = '';
@@ -65,13 +69,13 @@ export class ManualNavigation
   constructor() {
     super();
     effect(() => {
-      const show = this.tooltipService.showNavigateHelp();
-      if (!this.containFocus) {
+      this.tooltip = this.helpTip();
+      const needHelp = this.tooltipService.showNavigateHelp();
+      if (!needHelp || !this.isFocused() || !this.tooltip.length) {
+        this.showTooltip.set(false);
         return;
       }
-      this.tooltip =
-        this.helpMessage() + (this.selectable() && this.isFocused() ? Help.SELECT_NAVIGATION : '');
-      this.showTooltip.set(show);
+      this.showTooltip.set(true);
     });
     afterRenderEffect({
       // Déclencher à la mise à jour d'un signal après mise à jour du DOM
@@ -138,6 +142,7 @@ export class ManualNavigation
     this.toggleForReload.set(!this.toggleForReload());
   }
   private sortNavigables(navigables: Navigable[]) {
+    this.needSort = false;
     if (navigables.length <= 1) {
       return navigables;
     }
@@ -152,7 +157,7 @@ export class ManualNavigation
     });
   }
 
-  onMouseDown(event: MouseEvent) {
+  onClick(event: MouseEvent) {
     if (!event.target || !(event.target instanceof Element)) {
       return;
     }
@@ -164,11 +169,16 @@ export class ManualNavigation
     const index = this.getNavigableIndex(event.target);
     if (index > -1) {
       this.changeCurrentIndex(index);
-    } else {
-      this.giveFocusIndex(this.getNavigableWithElement(event.target));
-      event.preventDefault();
+      return;
     }
+    let navigableIndex = this.getNavigableWithElement(event.target);
+    if (navigableIndex === -1) {
+      // Recherche du plus proche
+      navigableIndex = this.getNavigableNearElement(event.target);
+    }
+    this.giveFocusIndex(navigableIndex);
   }
+
   private getNavigableIndex(element: Element): number {
     return this.navigables.findIndex(
       (navigable) => navigable.getElement().contains(element) || navigable.getElement() === element,
@@ -178,6 +188,30 @@ export class ManualNavigation
     return this.navigables.findIndex((navigable) =>
       element.contains(navigable.getElement() || navigable.getElement() === element),
     );
+  }
+  private getNavigableNearElement(element: Element): number {
+    let prev = element.previousElementSibling;
+    while (prev) {
+      const index = this.getNavigableWithElement(prev);
+      if (index !== -1) {
+        return index;
+      }
+      prev = prev.previousElementSibling;
+    }
+    let next = element.nextElementSibling;
+    while (next) {
+      const index = this.getNavigableWithElement(next);
+      if (index !== -1) {
+        return index;
+      }
+      next = next.nextElementSibling;
+    }
+    // Rechercher pour le parent
+    const parent = element.parentElement;
+    if (parent) {
+      return this.getNavigableNearElement(parent);
+    }
+    return -1;
   }
 
   /** Modifie l'élément courant, le rend accessible via la touche Tab et lui donne le focus */
@@ -202,6 +236,9 @@ export class ManualNavigation
     if (this.getFocusIndex() === index) {
       return;
     }
+    if (this.needSort) {
+      this.sortNavigables(this.navigables);
+    }
     this.navigables[this.getFocusIndex()]?.changeTabAccess(false);
     this.navigables[index].changeTabAccess(true);
     this.setCurrentIndex(index);
@@ -215,7 +252,6 @@ export class ManualNavigation
   override applyTabAccess() {
     if (this.needSort) {
       this.sortNavigables(this.navigables);
-      this.needSort = false;
     }
     if (this.navigableToFocus) {
       this.changeCurrentIndex(this.navigables.indexOf(this.navigableToFocus));

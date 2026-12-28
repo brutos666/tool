@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { PlaceHolderService } from '../../services/place-holder-service.js';
 import { Space } from '../space/space';
 import { SpaceHeader } from '../space/space-header';
@@ -7,10 +7,11 @@ import { TreeList } from '../tree-list/tree-list';
 import { SpaceFooter } from '../space/space-footer';
 import { DisplayPlaceHolder } from '../../directives/display-place-holder';
 import { Button } from '../action-button/button.js';
-import { Layout } from '../common/Types.js';
+import { View } from '../common/Types.js';
 import { Help } from '../common/HelpMessage.js';
 import { ItemService } from '../../services/item-service.js';
 import { FocusableButton } from '../action-button/focusable-button';
+import { ModeService } from '../../services/mode-service.js';
 
 @Component({
   imports: [
@@ -28,11 +29,14 @@ import { FocusableButton } from '../action-button/focusable-button';
 })
 export class WorkspaceNav {
   placeHolderService = inject(PlaceHolderService);
+  modeService = inject(ModeService);
   private itemService = inject(ItemService);
+
+  showNav = signal<boolean>(true);
 
   rootItem = this.itemService.rootItem;
 
-  navLayout: Layout = Layout.Title;
+  navView = View.Navigation;
   emptyStateNav = Help.NO_TREE;
 
   navAddButton: Button = new Button(

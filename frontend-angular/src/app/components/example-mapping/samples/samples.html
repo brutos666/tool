@@ -1,0 +1,9 @@
+@for (child of treeDataSamples(); track child.getTreeItemId()) {
+<cell-item [attr.over-id]=child.getTreeItemId()>
+  <item-post-it [treeData]="child" [layoutData]="sampleLayout"></item-post-it>
+</cell-item>
+}
+<footer class="samples__footer">
+  <button focusable [data]="addSampleButton" [buttonType]="'item-like'"
+    [tooltip]="addSampleButton.description"></button>
+</footer>

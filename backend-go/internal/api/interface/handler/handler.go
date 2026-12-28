@@ -4,9 +4,8 @@ package handler
 import (
 	"context"
 	"net/http"
-	"os"
-	"strings"
 
+	"goTool/internal/api/config"
 	"goTool/internal/api/domain"
 	"goTool/internal/api/generic"
 	"goTool/internal/api/interface/handler/authentication"
@@ -60,12 +59,8 @@ func StopApp(ctx context.Context) (*responseMessage.Message, error) {
 }
 
 func ReadVersion(ctx context.Context) (*domain.Infos, error) {
-	version, err := os.ReadFile("version.txt")
-	if err != nil {
-		return nil, err
-	}
 	infos := domain.Infos{}
-	infos.SetVersion(strings.TrimSpace(string(version)))
+	infos.SetVersion(config.GetProperties().Version)
 	return &infos, nil
 }
 

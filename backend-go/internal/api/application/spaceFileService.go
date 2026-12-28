@@ -55,3 +55,7 @@ func (fileService SpaceFService) Import(ctx context.Context, sourceFile domain.F
 func (fileService SpaceFService) Export(ctx context.Context, nodeSpace domain.NodeSpace) (*bytes.Buffer, error) {
 	return fileService.repository.Write(ctx, nodeSpace)
 }
+
+func (fileService SpaceFService) ConvertToMarkdown(ctx context.Context, nodeSpace domain.NodeSpace) (*bytes.Buffer, error) {
+	return fileService.repository.ConvertToMarkdown(ctx, nodeSpace)
+}

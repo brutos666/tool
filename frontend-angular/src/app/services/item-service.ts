@@ -8,6 +8,7 @@ import { TreeInfoData } from '../data/tree-info-data.js';
 import { NotificationMessage } from '../errors/notification-messages.js';
 import { RequestService } from './request-service.js';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { View } from '../components/common/Types.js';
 
 type LoadAction = 'replaceAll' | 'insertCurrent' | 'append';
 
@@ -104,6 +105,9 @@ export class ItemService {
   }
 
   public exportItem(item: TreeData<ItemData>, fileName: string) {
+    if (fileName.endsWith('.md')) {
+      return this.convertMarkdown(item, fileName);
+    }
     return this.export(item, fileName);
   }
 
@@ -121,11 +125,16 @@ export class ItemService {
     }
   }
 
-  public proposeFileName(currentItem: TreeData<ItemData>): string {
+  public proposeFileName(currentItem: TreeData<ItemData>, extension: string = 'txt'): string {
     const title = new DOMParser()
       .parseFromString(currentItem.getContent().getTitle(), 'text/html')
       .body.textContent.replaceAll(' ', '_');
-    return `${title}.txt`;
+    // Si le fichier termine par une extension, ne pas en ajouter une
+    const regex = /\.[^.]+$/i;
+    if (regex.test(title)) {
+      return title;
+    }
+    return `${title}.${extension}`;
   }
 
   private loadItem(treeItem: TreeData<ItemData>) {
@@ -184,6 +193,18 @@ export class ItemService {
     const treeInfosData = this.getTreeInfoData(parentItem, treeItem);
     const requestObservable = this.http.post<Blob>(
       `/api/export/items?file=${fileName}`,
+      treeInfosData,
+      this.requestService.getFileOptions(this.exportNotificationMessage),
+    );
+    return this.requestService.get<Blob>(requestObservable);
+  }
+
+  private convertMarkdown(treeItem: TreeData<ItemData>, fileName: string) {
+    const rootItem = this.rootItemSubject.value;
+    const parentItem = rootItem.getTreeByTreeId(treeItem.getParentTreeItemId());
+    const treeInfosData = this.getTreeInfoData(parentItem, treeItem);
+    const requestObservable = this.http.post<Blob>(
+      `/api/convertMarkdown/items?file=${fileName}`,
       treeInfosData,
       this.requestService.getFileOptions(this.exportNotificationMessage),
     );
@@ -308,18 +329,53 @@ export class ItemService {
 
   public addRootItem() {
     const treeRootItem = this.rootItemSubject.value;
-    const treeData = this.createNewItem(treeRootItem.getTreeItemId());
+    const treeData = this.createNewItem(treeRootItem.getTreeItemId(), View.None);
     treeRootItem.addChild(treeData);
     this.propageUpdates(treeRootItem);
+  }
+
+  /** Ajoute 1 enfant de type section */
+  public addSection(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    const callback = (tree: TreeData<ItemData>) => {
+      tree.addChild(this.createNewItem(tree.getTreeItemId(), View.Section));
+    };
+    if (this.applyNodes(rootItem, treeData, callback)) {
+      this.propageUpdates(rootItem);
+    }
+  }
+
+  public addListToSection(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    const callback = (tree: TreeData<ItemData>) => {
+      tree.addChildFirst(this.createNewItem(tree.getTreeItemId(), View.None));
+    };
+    if (this.applyNodes(rootItem, treeData, callback)) {
+      this.propageUpdates(rootItem);
+    }
   }
 
   public addChildItem(treeData: TreeData<ItemData>) {
     const rootItem = this.rootItemSubject.value;
     const callback = (tree: TreeData<ItemData>) => {
-      const treeData = this.createNewItem(tree.getTreeItemId());
-      tree.addChild(treeData);
+      tree.addChild(this.createNewItem(tree.getTreeItemId(), View.None));
     };
     if (this.applyNodes(rootItem, treeData, callback)) {
+      this.propageUpdates(rootItem);
+    }
+  }
+
+  public addSectionAfter(treeData: TreeData<ItemData>) {
+    const rootItem = this.rootItemSubject.value;
+    let parentItem = rootItem.getTreeByTreeId(treeData.getParentTreeItemId());
+    if (!parentItem) {
+      parentItem = rootItem;
+    }
+    const callback = (tree: TreeData<ItemData>) => {
+      const newTreeItem = this.createNewItem(tree.getTreeItemId(), View.Section);
+      tree.addAfterChild(treeData, newTreeItem);
+    };
+    if (this.applyNodes(rootItem, parentItem, callback)) {
       this.propageUpdates(rootItem);
     }
   }
@@ -331,7 +387,7 @@ export class ItemService {
       parentItem = rootItem;
     }
     const callback = (tree: TreeData<ItemData>) => {
-      const newTreeItem = this.createNewItem(tree.getTreeItemId());
+      const newTreeItem = this.createNewItem(tree.getTreeItemId(), View.None);
       tree.addAfterChild(treeData, newTreeItem);
     };
     if (this.applyNodes(rootItem, parentItem, callback)) {
@@ -349,6 +405,41 @@ export class ItemService {
       this.propageUpdates(rootItem);
     }
   }
+
+  public findParentWithDisplay(treeItem: TreeData<ItemData>): TreeData<ItemData> | null {
+    const parentItem = this.findParentTree(treeItem);
+    if (!parentItem) {
+      return null;
+    }
+    const display = parentItem.getContent().getDisplay();
+    if (display.length) {
+      return parentItem;
+    }
+    return this.findParentWithDisplay(parentItem);
+  }
+
+  private findParentTree(treeItem: TreeData<ItemData>): TreeData<ItemData> | null {
+    const rootItem = this.rootItemSubject.value;
+    const parentTreeItemId = treeItem.getParentTreeItemId();
+    if (!parentTreeItemId.length) {
+      return null;
+    }
+    return rootItem.getTreeByTreeId(parentTreeItemId);
+  }
+
+  public findDepth(parentTreeItemId: string, treeItem: TreeData<ItemData>): number {
+    let parentItem: TreeData<ItemData> | null = treeItem;
+    if (!parentItem) {
+      return -1;
+    }
+    let depth = 1;
+    while (parentItem && parentItem.getParentTreeItemId() !== parentTreeItemId) {
+      parentItem = this.findParentTree(parentItem);
+      depth++;
+    }
+    return depth;
+  }
+
   private remove(treeData: TreeData<ItemData>, parentTree: TreeData<ItemData>) {
     if (treeData.getContent().isNew()) {
       parentTree.removeChild(treeData);
@@ -391,8 +482,8 @@ export class ItemService {
     }
   }
 
-  private createNewItem(parentId: string) {
-    const treeData = new TreeData(new ItemData('', '', '', 'TODO', '', '', ''));
+  private createNewItem(parentId: string, display: View) {
+    const treeData = new TreeData(new ItemData('', '', '', 'TODO', display, '', ''));
     treeData.getContent().markAsNew();
     treeData.setTreeItemId(this.giveTreeItemId());
     treeData.setParentTreeItemId(parentId);

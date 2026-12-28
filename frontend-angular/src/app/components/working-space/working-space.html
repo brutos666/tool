@@ -1,19 +1,50 @@
-<workspace-menu-bar class="working-space__menu"></workspace-menu-bar>
-<aside #navSpace class="working-space__nav" aria-current="true">
-  <workspace-nav></workspace-nav>
+@for (zone of orderedZones(); track zone) {
+@switch (zone) {
+@case ('menu') {
+<div class="working-space__menu" [class.hidden]="menuHidden()">
+  <button focusable popover-toggle-directive [(opened)]="this.layoutService.panelOpened" target="nav"
+    class="working-space__show-nav" [data]="buttonShowNav" buttonType="menu" [hideLabel]=true
+    [tooltip]="buttonShowNav.description" popupRole="dialog"></button>
+  <workspace-menu-bar></workspace-menu-bar>
+</div>
+}
+@case ('nav') {
+<aside #navSpace id="nav" class="working-space__aside" [class.hidden]="navHidden()"
+  [class.working-space__nav--open]="this.layoutService.isPopupNavigation() && this.layoutService.isPanelNavigationOpen()"
+  [style.width.px]="this.layoutService.isPopupNavigation() ? null : navWidth"
+  [attr.role]="this.layoutService.isPopupNavigation() ? 'dialog': null"
+  [aria-modal]="this.layoutService.isPopupNavigation() ? true : null" aria-label="Navigation">
+  <workspace-nav>
+    @if (this.layoutService.isPopupNavigation()) {
+    <button focusable hide-button-directive [(show)]="this.layoutService.panelOpened" class="working-space__hide-nav"
+      [data]="buttonHideNav" buttonType="menu" [hideLabel]=true [tooltip]="buttonHideNav.description"></button>
+    }
+  </workspace-nav>
 </aside>
+}
+@case ('splitter') {
 <div #splitter class="working-space__splitter" (pointerdown)="onPointerDown($event)">&nbsp;</div>
+}
+@case ('main') {
 <main #mainSpace class="working-space__main">
   @let currentTreeData = currentItem();
   @if (currentTreeData) {
   <workspace-main-toolbar [treeData]="currentTreeData"></workspace-main-toolbar>
   @if (this.viewService.selected() === 'Check') {
   <workspace-todo-list [treeData]="currentTreeData"></workspace-todo-list>
-  } @else {
+  } @else if (this.viewService.selected() === 'Example') {
   <workspace-example-mapping [treeData]="currentTreeData"></workspace-example-mapping>
+  } @else if (this.viewService.selected() === 'Spec'){
+  <working-specifications [treeData]="currentTreeData"></working-specifications>
+  } @else if (this.viewService.selected() === 'Section'){
+  <workspace-section [treeData]="currentTreeData"></workspace-section>
   }
   } @else {
   <p class="working-space__empty-state" [innerHTML]="emptyStateMain"></p>
   }
 </main>
-<notification-center arrow-navigation-directive [navOrientation]="'vertical'"></notification-center>
+}
+}
+}
+
+<notification-center></notification-center>

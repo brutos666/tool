@@ -12,6 +12,8 @@ import { FocusableButton } from '../action-button/focusable-button';
   hostDirectives: [ArrowNavigation],
   host: {
     '[aria-label]': 'label()',
+    'aria-orientation': 'horizontal',
+    orientation: 'horizontal',
     role: 'toolbar',
   },
 })

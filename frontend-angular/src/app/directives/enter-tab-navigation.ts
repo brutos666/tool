@@ -32,9 +32,9 @@ export class EnterTabNavigation extends TabNavigation {
     super.unregisterChild(navigable);
   }
 
-  override onMouseDown(event: MouseEvent) {
+  override onClick(event: MouseEvent) {
     this.enter();
-    super.onMouseDown(event);
+    super.onClick(event);
   }
 
   override interceptKeys(): String[] {

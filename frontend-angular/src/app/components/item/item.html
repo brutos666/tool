@@ -1,45 +1,16 @@
 @let layout=layoutData();
-<article class="item {{getClassForCRUDMode(crudModeData())}} {{getClassForLayout(layoutData())}}">
+<article class="item {{getClassForCRUDMode(crudModeData())}} {{getClassForLayout(layoutData())}}"
+  [id]="itemForm().id + '-article'">
   <header class="item__header">
-    @if (this.hasDone(layout)) {
-    <check-box #done [id]="itemForm().id + '-done'" label="Effectué/non effectué" [checked]="itemForm().done()"
+    <check-box [id]="itemForm().id + '-done'" [hidden]="!hasDone(layout)"
+      [label]="itemForm().title() + ': ' + (itemForm().done() ? 'terminée': 'à faire')" [checked]="itemForm().done()"
       (checkedChange)="itemForm().done.set($event)" [indeterminate]="itemForm().indeterminate()"
       (indeterminateChange)="itemForm().indeterminate.set($event)" [disabled]="itemForm().deleted()">
     </check-box>
-    }
-    <text-input #title [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title"
-      [value]="itemForm().title()" (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()"
-      [placeholder]="'Saisir le titre'">
+    <text-input [id]="itemForm().id + '-title'" label="Titre de l'item" class="item__title" [value]="itemForm().title()"
+      (valueChange)="itemForm().title.set($event)" [disabled]="itemForm().deleted()" [placeholder]="placeHolderTitle()">
     </text-input>
-
-    <toolbar [buttons]="[]" aria-controls="itemArticle" class="item__toolbar" label="Barre d'outils de la tâche">
-      @if (showAddUnder()) {
-      <button focusable [data]="addUnderAction" [buttonType]="'icon'" [tooltip]="addUnderAction.description"
-        (mouseover)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (mouseleave)="placeHolderService.removePlaceHolder()"
-        (focus)="placeHolderService.setPlaceHolder(treeData().getTreeItemId(), 'after',addUnderAction.id)"
-        (blur)="placeHolderService.removePlaceHolder()">
-      </button>
-      }
-      @if (showAddInto()) {
-      <button focusable [data]="addIntoAction" [buttonType]="'icon'" [tooltip]="addIntoAction.description"></button>
-      }
-      @if (showDelete()) {
-      <button focusable [data]="deleteAction" [buttonType]="'icon'" [tooltip]="deleteAction.description"></button>
-      }
-      @if (showUndoDelete()) {
-      <button focusable [data]="undoToDeleteAction" [buttonType]="'icon'"
-        [tooltip]="undoToDeleteAction.description"></button>
-      }
-    </toolbar>
+    <item-toolbar [title]="title()" [treeData]="treeData()" [layoutData]="layout"
+      [aria-controls]="itemForm().id + '-article'"></item-toolbar>
   </header>
-  @if (this.hasText(layout)) {
-  <text-input #text [id]="itemForm().id + '-text'" label="Détail de l'item" class="item__text"
-    [value]="itemForm().text()" (valueChange)="itemForm().text.set($event)" [disabled]="itemForm().deleted()"
-    [placeholder]="'Saisir le détail'">
-  </text-input>
-  }
-  @if (this.hasFooterToolbar(layout)) {
-  <footer class="item__footer"></footer>
-  }
 </article>

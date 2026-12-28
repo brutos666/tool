@@ -1,3 +1,15 @@
+:host {
+  height: 100%;
+  display: flex;
+  flex: 1;
+}
+.header {
+  display: flex;
+  flex-direction: row;
+  gap: var(--medium-gap);
+  font-size: var(--big-font-size);
+  font-weight: bold;
+}
 .add-button {
   min-height: 40px;
   width: 100%;

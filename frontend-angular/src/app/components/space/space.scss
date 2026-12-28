@@ -1,15 +1,15 @@
 :host {
   display: flex;
   flex-direction: column;
-  height: 100%;
   margin: var(--global-margin);
-  gap: var(--global-gap)
+  gap: var(--global-gap);
+  min-height: 0;
+  flex: 1;
 }
 
 header {
-  min-height: 0;
-  font-size: var(--big-font-size);
-  font-weight: bold;
+  display: flex;
+  flex-direction: column;
 }
 section {
   overflow: auto;

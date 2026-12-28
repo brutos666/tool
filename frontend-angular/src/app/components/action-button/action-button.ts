@@ -3,6 +3,7 @@ import { NodeElement } from '../common/NodeElement.js';
 import { Icon } from '../icon/icon.js';
 import { LabelInput } from '../label-input/label-input.js';
 import { Button } from './button.js';
+import { ButtonRole, ButtonType } from '../common/Types.js';
 
 @Component({
   imports: [Icon, LabelInput],
@@ -14,23 +15,19 @@ import { Button } from './button.js';
     '[id]': 'data().id',
     class: 'clickable',
     '[class]': "buttonType() + '-button' + (data().isVisible() ? '': ' hidden')",
-    '[attr.aria-labelledby]': "data().id + '-label'",
     '[aria-label]': 'data().label',
     '[aria-description]': 'data().description',
-    '[attr.role]': 'role()',
+    '[attr.role]': "role() === 'button' ? null : role()",
     '(click)': 'onClick($event)',
   },
 })
 export class ActionButton extends NodeElement {
   data = input.required<Button>();
-  buttonType = input.required<'icon' | 'menu' | 'label' | 'primary' | 'ghost' | 'item-like'>();
-  role = input<'button' | 'menuitem'>('button');
+  buttonType = input.required<ButtonType>();
+  role = input<ButtonRole>('button');
+  hideLabel = input<boolean>(false);
 
-  labelButton = computed(
-    () =>
-      this.role() === 'menuitem' ||
-      ['label', 'primary', 'ghost', 'item-like'].includes(this.buttonType()),
-  );
+  labelButton = computed(() => !this.hideLabel() && this.buttonType() !== 'icon');
 
   constructor() {
     super();

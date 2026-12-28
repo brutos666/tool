@@ -1,6 +1,7 @@
 @for (buttonItem of buttons(); track buttonItem.label) {
 @if (buttonItem.isVisible()) {
-<button focusable [data]="buttonItem" [buttonType]="toolbarType()" [tooltip]="buttonItem.description"></button>
+<button focusable [data]="buttonItem" [buttonType]="toolbarType()" [tooltip]="buttonItem.description"
+  [hideLabel]="true"></button>
 }
 }
 <ng-content></ng-content>

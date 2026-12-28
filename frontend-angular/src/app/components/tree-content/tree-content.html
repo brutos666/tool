@@ -1,1 +1,7 @@
-<item [treeData]="treeData()" [layoutData]="layoutData()"></item>
+@if (section()) {
+<item-section class="content__item" [treeData]="treeData()"></item-section>
+} @else if (list()) {
+<item-puce class="puce__item" [treeData]="treeData()"></item-puce>
+} @else {
+<item class="content__item" [treeData]="treeData()" [layoutData]="layoutData()"></item>
+}

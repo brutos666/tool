@@ -31,7 +31,8 @@ export class DisplayPlaceHolder implements OnDestroy {
   private appRef = inject(ApplicationRef);
   private envInjector = inject(EnvironmentInjector);
   private ref: ComponentRef<PlaceHolder> | null = null;
-  private overElement!: Element;
+  private overElement: Element | null = null;
+  private adjacentElement: Element | null = null;
 
   constructor() {
     effect(() => {
@@ -53,37 +54,60 @@ export class DisplayPlaceHolder implements OnDestroy {
 
   private show() {
     const overId = this.overId();
-    const position = this.position();
+    let position = 'after';
     // Recherche de l'élément associé
     const overElement = this.element.querySelector(`[over-id="${overId}"]`);
     if (!overElement) {
       return;
     }
     this.overElement = overElement;
-    const withOrientation = this.overElement.closest('[aria-orientation]');
-    const orientation = withOrientation?.getAttribute('aria-orientation') || 'vertical';
+    this.overElement.classList.add('drag-over-parent');
+
+    const beforeId = this.placeHolderService.beforeId();
+    const afterId = this.placeHolderService.afterId();
+    if (beforeId.length) {
+      position = 'before';
+      const beforeElement = this.element.querySelector(`[over-id="${beforeId}"]`);
+      this.adjacentElement = beforeElement;
+    } else if (afterId.length) {
+      position = 'after';
+      const afterElement = this.element.querySelector(`[over-id="${afterId}"]`);
+      this.adjacentElement = afterElement;
+    }
+    if (!this.adjacentElement) {
+      return;
+    }
 
     this.ref = createComponent(PlaceHolder, { environmentInjector: this.envInjector });
     this.ref.setInput('overId', overId);
     this.ref.setInput('position', position);
-    this.ref.setInput('direction', orientation === 'vertical' ? 'column' : 'row');
+    this.ref.setInput('direction', this.getOrientation() === 'vertical' ? 'column' : 'row');
 
     this.appRef.attachView(this.ref.hostView);
     if (position === 'before') {
-      this.overElement.insertAdjacentElement('beforebegin', this.ref.location.nativeElement);
-    } else {
-      this.overElement.insertAdjacentElement('afterend', this.ref.location.nativeElement);
+      this.adjacentElement.insertAdjacentElement('beforebegin', this.ref.location.nativeElement);
+    } else if (position === 'after') {
+      this.adjacentElement.insertAdjacentElement('afterend', this.ref.location.nativeElement);
     }
-    this.overElement.classList.add('drag-over-parent');
     this.ref.changeDetectorRef.detectChanges();
   }
 
   private hide() {
+    this.overElement?.classList.remove('drag-over-parent');
+    this.overElement = null;
+    this.adjacentElement = null;
     if (!this.ref) return;
 
-    this.overElement.classList.remove('drag-over-parent');
     this.appRef.detachView(this.ref.hostView);
     this.ref.destroy();
     this.ref = null;
+  }
+
+  private getOrientation(): 'horizontal' | 'vertical' {
+    const elementWithOrientation = this.adjacentElement?.closest('[orientation]');
+    if (!elementWithOrientation) {
+      return 'horizontal';
+    }
+    return elementWithOrientation.getAttribute('orientation') as 'horizontal' | 'vertical';
   }
 }

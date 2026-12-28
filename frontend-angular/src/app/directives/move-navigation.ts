@@ -12,17 +12,25 @@ import { WithPositionedTooltip } from '../components/common/WithPositionedToolti
     { provide: WithPositionedTooltip, useExisting: MoveNavigation },
   ],
   host: {
-    '[aria-selected]': 'selectable() ? selected() : null',
+    '[attr.selected]': 'selectable() ? selected() : null',
     '[aria-description]': 'selectable() ? "Barre d\'espace pour sélectionner" : null',
   },
 })
 export class MoveNavigation extends KeyboardNavigation {
-  override onMouseDown(event: MouseEvent) {
+  getOrientation(): 'horizontal' | 'vertical' {
+    const elementWithOrientation = this.getElement().closest('[orientation]');
+    if (!elementWithOrientation) {
+      return 'horizontal';
+    }
+    return elementWithOrientation.getAttribute('orientation') as 'horizontal' | 'vertical';
+  }
+
+  override onClick(event: MouseEvent) {
     // Ignorer les clicks sur des boutons pour la sélections
     if (this.selectable() && !(event.target as Element).closest('button')) {
       this.selected.set(true);
     }
-    super.onMouseDown(event);
+    super.onClick(event);
   }
 
   override interceptKeys(): String[] {

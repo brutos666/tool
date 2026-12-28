@@ -17,7 +17,6 @@ import {
 })
 export class TreeNavigation extends MoveNavigation {
   override name = 'TreeNavigation';
-  navOrientation = input<'horizontal' | 'vertical'>('vertical');
   openState = signal<boolean>(false);
   override helpMessage = computed(
     () => (this.navigateInRoot() && this.navEnabled() && Help.TREE_NAVIGATION) || '',
@@ -59,11 +58,8 @@ export class TreeNavigation extends MoveNavigation {
 
   override interceptKeys() {
     const keys = [...super.interceptKeys(), 'ArrowLeft', 'ArrowRight'];
-    const orientation = this.navOrientation();
-    if (orientation === 'vertical') {
-      keys.push('ArrowUp');
-      keys.push('ArrowDown');
-    }
+    keys.push('ArrowUp');
+    keys.push('ArrowDown');
     return keys;
   }
 
@@ -168,10 +164,12 @@ export class TreeNavigation extends MoveNavigation {
   }
 
   private getTreeChildNav(index: number): TreeNavigation | undefined {
-    return this.getTreeChildrenNav()[index - 1];
-  }
-  private getTreeChildrenNav(): TreeNavigation[] {
-    return this.navigables.slice(1).map((navigable) => navigable as TreeNavigation);
+    const children = this.navigables.slice(1);
+    const child = children[index - 1];
+    if (child instanceof TreeNavigation) {
+      return child;
+    }
+    return undefined;
   }
   private navigateInRoot() {
     return !this.getElement().closest('[role="treeitem"] [role="group"]');

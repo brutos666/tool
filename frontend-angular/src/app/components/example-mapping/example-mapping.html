@@ -1,0 +1,71 @@
+<table display-place-holder-directive [overId]="this.placeHolderService.overId()" table-navigation-directive
+  [position]="this.placeHolderService.position()" class="sample-mapping__table" role="table"
+  [style.--number-of-columns]="treeData().getChildren().length + 1">
+  <thead>
+    <tr class="sample-mapping__row">
+      <th [attr.colspan]="treeData().getChildren().length + 1">
+        <div class="sample-mapping__story-item">
+          <cell-item class="sample-mapping__story-cell sample-mapping__cell">
+            <item-post-it class="sample-mapping__story-post-it" [treeData]="treeData()"
+              [layoutData]="storyLayout"></item-post-it>
+          </cell-item>
+        </div>
+      </th>
+      <th class="sample-mapping__spacer"></th>
+      <th class="sample-mapping__story-type"><span class="sample-mapping--type">Story</span></th>
+    </tr>
+    <tr class="sample-mapping__row">
+      @for (child of treeData().getChildren(); track child.getTreeItemId()) {
+      <th class="sample-mapping__rule">
+        <div class="sample-mapping__rule-item" orientation="horizontal">
+          <cell-item [attr.over-id]="child.getTreeItemId()" class="sample-mapping__cell">
+            <item-post-it class="sample-mapping__rule-post-it" [treeData]="child"
+              [layoutData]="ruleLayout"></item-post-it>
+          </cell-item>
+        </div>
+      </th>
+      }
+      <th class="sample-mapping__add-rule">
+        <cell class="sample-mapping__cell">
+          <button focusable [data]="addRuleButton" [buttonType]="'item-like'" [tooltip]="addRuleButton.description"
+            [hidden]="!modeService.isWriteMode()"></button>
+        </cell>
+      </th>
+      <th class="sample-mapping__spacer"></th>
+      <th class="sample-mapping__rules-type"><span class="sample-mapping--type">Rules</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of samples(); track $index) {
+    <tr class="sample-mapping__row">
+      @for (cell of row; track $index) {
+      @if (cell === 0) {
+      <td class="sample-mapping__samples"></td>
+      } @else if (cell === 'sampleButton') {
+      <td class="sample-mapping__samples sample-mapping__add-sample">
+        <cell class="sample-mapping__cell">
+          @let sampleButton = getSampleButton($index);
+          <button focusable [data]="sampleButton" [buttonType]="'item-like'" [tooltip]="sampleButton.description"
+            [hidden]="!modeService.isWriteMode()"></button>
+        </cell>
+      </td>
+      } @else {
+      <td class="sample-mapping__samples">
+        <div class="sample-mapping__sample-item" orientation="vertical">
+          <cell-item [attr.over-id]="cell.getTreeItemId()" class="sample-mapping__cell">
+            <item-post-it focusable-directive [treeData]="cell" [layoutData]="sampleLayout"></item-post-it>
+          </cell-item>
+        </div>
+      </td>
+      }
+      }
+      <td class="sample-mapping__spacer"></td>
+      @if ($index === 0) {
+      <td class="sample-mapping__samples-type" [attr.rowspan]="samples().length + 1"><span
+          class="sample-mapping--type">Samples / Questions</span>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>
