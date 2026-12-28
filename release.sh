@@ -121,7 +121,7 @@ cmd_start() {
 }
 
 cmd_publish() {
-  local new="${1:-}" rel notes
+  local new="${1:-}" rel
   [[ -n "$new" ]] || die "Usage : publish <version>"
   rel="$RELEASE_PREFIX/$new"
   [[ -z "$(git status --porcelain)" ]] || die "Arbre git non propre."
@@ -129,7 +129,6 @@ cmd_publish() {
   git show-ref -q --verify "refs/remotes/$REMOTE/$rel" || die "$rel introuvable sur $REMOTE."
 
   git checkout -q "$rel"
-  notes="$(awk 'NR==1{next} /^## v/{exit} {print}' CHANGELOG.md)"
   
   confirm "Merger $rel dans $PROD_BRANCH et publier v$new ?"
 
@@ -141,6 +140,21 @@ cmd_publish() {
 
   run git merge --no-ff -m "chore(release): v$new" "$rel"
   run git tag -a "v$new" -m "Version $new"
+  run gh auth login
+
+  confirm "Es-tu authentifié ?"
+
+  cmd_publish_next "$new"
+}
+
+cmd_publish_next() {
+  local new="$1" rel
+  
+  [[ -n "$new" ]] || die "Usage : publish_next <version>"
+  rel="$RELEASE_PREFIX/$new"
+
+  notes="$(awk 'NR==1{next} /^## v/{exit} {print}' CHANGELOG.md)"
+  
   run git push "$REMOTE" "$PROD_BRANCH" "v$new"
   run gh release create "v$new" --title "v$new" --notes "$notes"
 
@@ -183,6 +197,7 @@ set -- "${ARGS[@]+"${ARGS[@]}"}"
 case "${1:-}" in
   start)    cmd_start    "${2:-}" ;;
   publish)  cmd_publish  "${2:-}" ;;
+  publish_next)  cmd_publish_next  "${2:-}" ;;
   rollback) cmd_rollback "${2:-}" ;;
   *) echo "Usage : $0 {start|publish|rollback} [version] [--dry-run]"; exit 1 ;;
 esac
