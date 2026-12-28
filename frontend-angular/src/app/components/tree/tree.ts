@@ -29,6 +29,8 @@ import { LayoutService } from '../../services/layout-service.js';
   host: {
     '[attr.item-id]': 'treeData().getItemId()',
     '[attr.tree-item-id]': 'treeData().getTreeItemId()',
+    '[attr.tree-display]': 'display().length ? display() : null',
+    '[attr.level]': 'level()',
     '[class.child--modified]': 'treeData().childModified()',
     '[class.tree--node]': 'treeData().getChildren().length > 0',
     '[class.tree--leaf]': 'isLeaf()',
@@ -48,6 +50,7 @@ export class Tree extends NodeElement implements OnInit, AfterViewInit {
   toggleIcon!: Button;
   treeData = input.required<TreeData<ItemData>>();
   view = input.required<View>();
+  level = input.required<number>();
   isRoot = input<boolean>(false);
   isLeaf = computed(() => this.treeData().getChildren().length === 0);
   display = computed(() => this.treeData().getContent().getDisplay());

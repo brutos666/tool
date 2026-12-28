@@ -405,6 +405,41 @@ export class ItemService {
       this.propageUpdates(rootItem);
     }
   }
+
+  public findParentWithDisplay(treeItem: TreeData<ItemData>): TreeData<ItemData> | null {
+    const parentItem = this.findParentTree(treeItem);
+    if (!parentItem) {
+      return null;
+    }
+    const display = parentItem.getContent().getDisplay();
+    if (display.length) {
+      return parentItem;
+    }
+    return this.findParentWithDisplay(parentItem);
+  }
+
+  private findParentTree(treeItem: TreeData<ItemData>): TreeData<ItemData> | null {
+    const rootItem = this.rootItemSubject.value;
+    const parentTreeItemId = treeItem.getParentTreeItemId();
+    if (!parentTreeItemId.length) {
+      return null;
+    }
+    return rootItem.getTreeByTreeId(parentTreeItemId);
+  }
+
+  public findDepth(parentTreeItemId: string, treeItem: TreeData<ItemData>): number {
+    let parentItem: TreeData<ItemData> | null = treeItem;
+    if (!parentItem) {
+      return -1;
+    }
+    let depth = 1;
+    while (parentItem && parentItem.getParentTreeItemId() !== parentTreeItemId) {
+      parentItem = this.findParentTree(parentItem);
+      depth++;
+    }
+    return depth;
+  }
+
   private remove(treeData: TreeData<ItemData>, parentTree: TreeData<ItemData>) {
     if (treeData.getContent().isNew()) {
       parentTree.removeChild(treeData);
