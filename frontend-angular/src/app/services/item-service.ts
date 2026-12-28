@@ -125,7 +125,7 @@ export class ItemService {
     }
   }
 
-  public proposeFileName(currentItem: TreeData<ItemData>): string {
+  public proposeFileName(currentItem: TreeData<ItemData>, extension: string = 'txt'): string {
     const title = new DOMParser()
       .parseFromString(currentItem.getContent().getTitle(), 'text/html')
       .body.textContent.replaceAll(' ', '_');
@@ -134,7 +134,7 @@ export class ItemService {
     if (regex.test(title)) {
       return title;
     }
-    return `${title}.txt`;
+    return `${title}.${extension}`;
   }
 
   private loadItem(treeItem: TreeData<ItemData>) {

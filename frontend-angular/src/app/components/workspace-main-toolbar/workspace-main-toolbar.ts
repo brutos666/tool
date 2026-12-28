@@ -159,7 +159,8 @@ export class WorkspaceMainToolbar extends NodeElement implements OnInit {
     if (exportButton) {
       this.anchor.set(exportButton);
     }
-    this.fileName.set(this.itemService.proposeFileName(currentItem));
+    const extension = this.viewService.isSpecification() ? 'md' : 'txt';
+    this.fileName.set(this.itemService.proposeFileName(currentItem, extension));
     this.action = this.exportCurrent.bind(this);
     this.show.set(true);
   }

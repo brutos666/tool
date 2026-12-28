@@ -9,4 +9,7 @@ export class ViewService {
   setSelected(display: string) {
     this.selected.set(display as View);
   }
+  isSpecification() {
+    return this.selected() === View.Specification;
+  }
 }
