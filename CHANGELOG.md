@@ -1,3 +1,498 @@
+## v1.1.0 — 2026-12-28
+
+### Fonctionnalités
+- feat(angular): proposer un export de la visualisation courante ne markdown si la visualisation en cours est "Spécifications"
+- feat(angular): la visualisation "spécification" prend en compte la visualisation par défaut pour afficher sous forme de listes ou de sections
+- feat(angular): affichage du placeholder à l'intérieur d'une section contenant déjà une liste ou une section : la liste s'ajoute avant les sections
+- feat(angular): améliorations spécification
+- feat(angular): bouton d'ajout d'une liste en dessous d'une section
+- feat(angular): n'afficher les boutons d'ajout que lorsque le mode est pour l'écriture
+- feat(angular): wording en fonction de l'affichage de l'item
+- feat(angular): Mode réalisation/visualisation par défaut
+- feat(angular): revue contenu des placeholders en fonction de la visualisation et du mode
+- feat(angular): visualisation Spécification et liste
+- feat(go): revue import/export markdown
+- feat(go): exporter au format markdown
+- feat(go): importer à partir d'un fichier markdown
+- feat(angular): distinction de 3 modes (saisie-drag&drop-réalisation) permettant d'alléger l'interface en fonction de ce que l'on souhaite faire
+- feat(angular): revue de la liste de choix utilisée pour la visualisation (positionnement du focus, chevron vers le bas)
+- feat(angular): choix de l'affichage par une liste de boutons plutôt qu'une barre d'outil de boutons
+- feat(angular): Navigation dans l'example mapping
+- feat(angular): Ajout example mapping (sans navigation)
+- feat(angular): ajout du composant post-it
+- feat(angular): panneau de navigation par dessus l'espace de visualisation s'il n'y a plus assez de place pour afficher les 2 ensembles
+- feat(angular): le centre de notification doit passer au dessus de tout le reste et les boutons être bien visibles
+- feat(angular): mise en place réduction des informations sur le fichier ouvert lorsque la place réduit
+- feat(angular): Choix de la disposition des différents espaces (barre de menu, espace de navigation)
+- feat(infos): Ajout d'un bouton "Informations" qui affiche la version
+- feat(release): script pour la mise en production
+- feat(visualisation): proposition visualisation en fonction du défaut et squelette pour l'example mapping
+- feat(display): prise en compte de la donnée
+- feat(display): ajout de la colonne display (visualisation)
+- feat(vue): bouton de sélection de la vue
+- feat(item): placeholder plutôt qu'un titre par défaut
+- feat(angular): amélioration saisie dans les arbres
+- feat(ouverture): confirmation que si les modifications en cours n'ont pas été sauvegardée sur le poste
+- feat(fichier): en mode navigateur, afficher un message indiquant que des modifications ont eu lieu sans avoir été exportées dans un fichier
+- feat(popup): amélioration boite de dialogue, notamment la gestion du focus
+- feat: indiquer les modifications présentes à côté du nom du fichier (dans la barre de menu)
+- feat: indiquer les modifications présentes dans des sous arbres via un point
+- feat(fichier): sauvegarde du fichier en mode desktop + amélioration stockage des fichiers ouvert
+- feat(fichier): ajout du nom du dernier fichier ouvert à côté du menu
+- feat(todo liste): ouverture des arbres en TODO liste
+- feat(fichier): ajout requête api fournissant la liste des derniers fichiers ouverts. Mise à jour de la date exportée (qui permettra d'avertir en mode navigateur que des modifications n'ont jamais été exportées dans un fichier)
+- feat(fichier): stockage des fichiers ouverts dans une table
+- feat(wails): Enregistrer sous
+- feat(wails): import du fichier directement sélectionner sur le poste utilisateur
+- feat(wails): ouverture du fichier directement sur le poste utilisateur
+- feat(tooltip): ajout d'une tooltip sur les boutons qui affichent leurs descriptions
+- feat(angular): ajout d'un placeholder permettant d'indiquer à quel endroit l'action va insérer l'élément
+- feat(arbre): encadrer l'arbre dont un élément direct a le focus
+- feat(tâche): ajout fonctionnalité d'ajout après la tâche. L'ajout d'un enfant n'est pertinent que si on est sur une feuille
+- feat(confirmation): amélioration proposition nom du fichier et boite de dialogue pour la confirmation
+- feat(angular): ajout ouverture d'un fichier
+- feat(go): modification du type de fichier csv en fichier txt (il n'y a pas d'intérêt à consulter le fichier dans un tableur aujourd'hui)
+- feat(go): Ajout API ouverture d'un fichier qui permet de remplacer les tâches par celle du fichier
+- feat(angular): ajout description aux boutons
+- feat(angular): Portage import
+- feat(tooltip): positionnement en fonction de la direction de la navigation
+- feat(tooltip): rotation des bulle d'aide s'il y en a plusieurs
+- feat(angular): aide navigation dans des tooltips sur les éléments plutôt que dans les notifications
+- feat(angular): ajout aria-label sur les différents composants navigables
+- feat(angular): informations de navigation au clavier en fonction de ce que fait l'utilisateur (focus, utilisation du clavier)
+- feat(angular): ajout zone d'information
+- feat(angular): barre de menu de la vue principale
+- feat(go): ajout de l'actualisation d'un arbre
+- feat(angular): Le titre de la vue ne doit pas permettre d'ajouter un élément et n'est pas supprimable
+- feat(angular): ajout composant case à cocher
+- feat(go): portage fonction d'export
+- feat(go): portage fonction d'import
+- feat(angular): navigation dans les notifications
+- feat(angular): notification des actions effectuées avec succès et en erreur
+- feat(angular): navigation d'arbre en arbre avec la touche Ctrl+ flèche directionnelle
+- feat(angular): implémentation des boutons de sauvegarde
+- feat(angular): vue todo list dans la vue principale avec entête et liste des arbres horizontale
+- feat(angular): Sélection d'un noeud dans la navigation et affichage des enfants dans la vue à droite
+- feat(angular): Prise en compte du bouton d'ajout d'un nouvel espace
+- feat(angular): aside est remplacé par un espace plus générique avec un entête, body, footer. Ajout bouton dans le footer de la navigation
+- feat(angular): ajout bouton de type 'item-like'
+- feat(angular): Navigation à la souris
+- feat(angular): Fonctionnement entrer et sortie d'un item
+- feat(angular): navigation dans l'arbre
+- feat(angular): navigation, revue héritage différents types de navigation
+- feat(angular): Mise en place navigation racine des arbres
+- feat(angular): navigation générale au niveau de l'espace de travail
+- feat(angular): l'élément focusable s'enregistre auprès de son parent pour gérer les navigations imbriquées
+- feat(angular): bouton non focusable (basic button) pour l'ouverture/fermeture d'un noeud
+- feat(angular): meilleure gestion de la navigation en créant une directive permettant la gestion du focus par programmation
+- feat(angular): suppression notion label dans le champ de saisie multi-ligne car inutile aujourd'hui et simplifiera la prise de focus
+- feat(angular): Navigation avec la tabulation. Application dans un item
+- feat(angular): item, ajout des boutons, modifications du modèle et application aux vues des modifications
+- feat(angular): création de la barre d'outils d'un item
+- feat(angular): Prise en compte des mises à jour de l'item dans le modèle avec propagation à toutes les vues
+- feat(angular): ajout composant champ de saisie multi-ligne
+- feat(angular): ajout composant label (d'un bouton, d'un champ de saisie, ...)
+- feat(angular): bouton actualiser du menu (branchement à la partie back)
+- feat(angular): Navigation via une directive appliquée pour le moment au menu
+- feat(angular): Création des composants pour afficher un arbre
+- feat(icon): Ajout d'un composant icon permettant la gestion des différents SVG du projet
+- feat(angular): ajout composant aside
+- feat(angular): espace de travail et revue des balises
+- feat(angular): portage de la barre de menu (sans le branchement des actions)
+- feat(angular): création du projet
+- feat(navigation): revue navigation sample mapping
+- feat(navigation): pouvoir imbriquer des systèmes de navigation
+- feat(focus): Positionner le focus sur le 1er espace après la connexion
+- feat(item): Revue forme item avec le titre et la suppression dans un header et le drag drop dans un footer
+- feat(navigation): mise en place nouveau système de navigation sur le sample mapping
+- feat(input): pouvoir saisir des balises html dans le texte
+- feat(navigation): mise en place de la nouvelle navigation dans l'espace de gauche avec prise en compte de la vue courante lors de l'appui sur la touche Entrée
+- feat(navigation): prise en compte des éléments inaccessibles lors de la navigation
+- feat(navigation): gestion navigation des barres d'outils lorsqu'elles sont dans des composants gérant la navigation au clavier
+- feat(navigation): prise en compte de la prise de focus via la souris
+- feat(navigation): Entrer et sortie de la navigation dans un item avec les touches Enter et Escape
+- feat(navigation): Navigation dans les arbres au clavier
+- feat(decorateur): Pouvoir récupérer un décorateur par son nom
+- feat(navigation): navigation entre les arbres
+- feat(navigation): Application de la navigation au clavier aux barres d'outils
+- feat(menu): gestion du menu burger avec un popover
+- feat(menu): navigation avec les flèches dans le menu principale
+- feat(go): Finalisation authentification
+- feat(go): Mise en place pattern pour prendre en compte l'utilisateur connecté
+- feat(go): Mise en place de l'api de connection (login)
+- feat(go): Retour d'un message de succès lors de la création du compte (non pris en compte par le navigateur qui gère ses propres messages de succès)
+- feat(go): Mise en place personnalisation des erreurs pour mieux gérer le code http retour dans le cas d'une erreur fonctionnelle
+- feat(go): arrêt "propre" en cas de kill du process
+- feat(go): Page de connexion, création d'un nouvel utilisateur via le bouton "S'inscrire"
+- feat(front): Mise en place page de connexion avec inscription
+- feat(go): Requête API de recherche des utilisateurs
+- feat: Création de la table des utilisateurs
+- feat(go): Utilisation d'un contexte pour arrêter la requête si l'interaction avec la base de données dure plus de 10 secondes
+- feat(go): Insertion, suppression et mise à jour des items
+- feat(go): fonctionnement base de données avec PostgreSQL
+- feat(go): Mise en place serveur de requête
+- feat(go): Début de mise en place de la partie back en go
+- feat(drag&drop): Drag&Drop clavier
+- feat(notification): Pouvoir afficher un message informatif tant qu'on en a besoin
+- feat(vues): Ajout d'une méthode permettant de faire des choses à l'ajout ou la suppression d'une vue
+- feat(drag&drop): Possibilité de déplacer un item avant ou après un autre item
+- feat(drag&drop): ajout d'un indicateur servant de grip au drag and drop
+- feat(drag&drop): mise en place du drag and drop pour l'ajout en tant qu'enfant A venir : indicateur de drag and drop, drag and drop à une place parmi les enfants
+- feat(navigation): Mise en place navigation dans les arbres et les items
+- feat(focus): Donner le focus à un item après une action (ajout, suppression)
+- feat(navigation): Pouvoir changer d'espace avec les flèches
+- feat(courant): Rendre courant la navigation ou la visualisation (main) afin de mieux gérer la prise de focus d'un composant
+- feat(focus): pouvoir donner le focus et rendre courant un composant
+- feat(import): Ne pas sauvegarder les éléments importer
+- feat(loupe): Possibilité de zoomer sur un item (sample mapping)
+- feat(courant): Positionnement de l'item courant qui reste courant tant que le focus ne va pas sur un autre item
+- feat(toolbar): Revue toolbar d'un item
+- feat(suppression): Pouvoir annuler le marque comme supprimé
+- feat(postIt): coin pour supprimer
+- feat(sample mapping): Nouvelle vue basé sur une grille plutôt qu'une table avec possibilité d'ajuster au contenu et de zoomer ensuite
+- feat(select): Pouvoir positionner une valeur par défaut
+- feat(sample mapping): Mise en place d'un zoom
+- feat(notification): Remontée des succès et des erreurs via des messages de type notification
+- feat(import): boite de dialogue pour l'import
+- feat(menu): Mise en place d'un menu d'actions
+- feat(menu): Ajout d'un menu
+- feat(electron): faire tourner l'application avec Electron
+- feat(sauvegarde): Sauvegarde globale non automatique
+- feat(sauvegarde): Mise en place d'un indicateur des modifications en cours et suppression des validations automatiques
+- feat(intégrité): Affichage des items orphelins ou mal définis avec ajout d'un status permettant de les identifier
+- feat(import/export): pouvoir importer et exporter la totalité des tâches
+- feat: Centralisation et mise en place du bouton d'ajout d'un nouvel item à une liste d'items
+- feat(sample mapping): Mise en place de l'affichage Sample Mapping
+- feat(affichage): Mise en place sélection d'un affichage
+- feat(navigation): Seul la création ou la suppression d'un espace est possible dans la navigation
+- feat(suppression): Suppression complète d'une branche
+- feat(checklist): synchronisation des données sélectionnés côté navigation avec la vue check list à droite
+- feat: mise en place des décorateurs
+- feat: mise en place de composants placés fixement dans la vue pour n'importe quel élément
+- feat(espace): Mise en place d'un espace avec une hiérarchie à gauche et une vue à droite
+- feat(commande): mise en commun appels lors qu'une commande est en cours, s'est bien passée ou a échouée
+- feat: hiérarchie
+- feat: La tache devient un item qui est responsable de sa création, modification et suppression
+- feat(front): revue affichage pour pouvoir changer de vue
+- feat(affichage): Séparation des affichages des composants pour pouvoir les modifier plus facilement
+- feat(tache): Revue maj et suppression d'un tache
+- feat(tache): Mise à jour et suppression d'un tache
+- feat(front): revue affichage et comportement
+- feat: Ajout contrôle des commits
+- feat: lien avec la base de données
+- feat: ajout back
+
+### Corrections
+- fix(angular): dans la boite de confirmation, le positionnement du focus provoquait une erreur car le champ pour le nom du fichier n'était pas encore rendu visible à ce moment là
+- fix(angular): l'indicateur de placement doit être supprimé même s'il n'y a que le cadre
+- fix(angular): correction navigation lorsqu'il y a une liste dans la forêt d'arbre
+- fix(angular): supprimer la notification d'aide lors du changement de mode
+- fix(angular): les retour chariots sont de nouveaux pris en compte dans les zones de texte à la sortie de la zone
+- fix(angular): correction navigation dans l'arbre contenant des listes (spécifications)
+- fix(angular): problème de placeholder dans les arbres disposés horizontalement
+- fix(angular): quelques corrections autour de l'accessibilité
+- fix(angular): accessibilité, revue de certains roles et certains aria-xxx pour les popups et les notifications
+- fix(angular): supprimer les bulles d'infos lorsque l'on clique sur un bouton. Cela permet d'éviter des apparitions après des changements de place
+- fix(angular): revue positionnement popup lorsqu'il n'y a pas la place. Le décalage n'était pas suffisant car le padding de la popup n'étant positionné qu'à l'affichage, le calcul de la taille n'était pas bon
+- fix(angular): la modification du layout ne prenait plus en compte la disparition de la navigation
+- fix(angular): résolution affichage aide pour la barre principale lorsque le choix de la vue avait le focus
+- fix(angular): résolution affichage d'une aide pour un autre élément que celui possédant la directive
+- fix(angular): lorsqu'une popup était ouverte, le système d'affichage des aides provoque une 2eme fois l'effet, repositionnant le focus alors que ce dernier a pu être modifié par l'utilisateur
+- fix(angular): résolution des bulles d'infos qui s'affichaient en arrière-plan dans les popups
+- fix(angular): Curseur text pour les libellés des champs
+- fix(angular): pour pouvoir agrandir un post-it, il faut laisser la main au navigateur. Les directives de navigation bloquait le click sur la poignée
+- fix(angular): ignorer les événements souris des enfants du bouton, c'est le bouton qui pilote le click et l'aspect du curseur
+- fix(angular): résolution position tooltip lors d'un scroll et lors de la suppression de l'élément
+- fix(angular): résolution ordre de navigation qui doit rester cohérent avec la disposition choisie (navigation à droite par exemple)
+- fix(angular): le bouton burger n'apparaissait plus lorsqu'il n'y avait plus la place pour afficher le menu
+- fix(angular): remise en état des scrolls bar sur les arbres
+- fix(angular): dans la check list, les icônes des noeuds ouverts restaient en position ouverte
+- fix(build): l'initialisation de la base de données et la lecture de la version ne fonctionnait pas en mode desktop (wails)
+- fix(release): corrections du script
+- fix: corrections tests suite à des évolutions successives
+- fix(vanilla): Inutile de déconnecter au démarrage si l'utilisateur n'est pas connecté. Résout le cas où l'authentification n'est pas dans la config
+- fix(popup): résolution navigation avec popup
+- fix(popup): la popup doit s'enregistrer dans la hiérarchie des navigables pour pouvoir cliquer dedans mais ne doit pas être focusable lorsqu'elle est fermée pour que la navigation n'essaie pas de se mettre dessus
+- fix(confirmation): le cas où aucun fichier n'avait encore été ouvert ne fonctionnait plus
+- fix(erreurs): ne plus afficher d'erreurs dans la console, chaînage du traitement des promesses issues des requêtes pour meilleure compréhension
+- fix(ouverture): l'ouverture d'un fichier ne fonctionnait plus suite à une modification malheureuse (ne plus demander confirmation si pas de modification en cours)
+- fix(suppression): ne plus pouvoir faire d'action sur l'enfant d'un arbre marqué comme supprimé
+- fix(suppression): suppression effective des sous-arbre à l'état créé
+- fix(import courant): l'import ne remplace plus mais vient s'insérer avant la vue courante
+- fix(menu): renommage descriptions
+- fix(export): L'enregistrement sous doit être considéré comme l'ouverture d'un nouveau fichier
+- fix(test): Correction tests suite aux modifications autour de la config
+- fix(tooltip): le click sur le bouton d'à côté déclencher l'action du bouton avec la tooltip
+- fix(wails): embarquer le sql à lancer pour initialiser la base de données
+- fix(icône): correction taille des icônes pour la version wails
+- fix(tooltip): Ne pas afficher de tooltip lorsque l'on navigue avec Tab et Shift+Tab. Fermer les bulles d'aide avec Echap
+- fix(angular): revue des messages d'erreur serveur
+- fix(sélection): la sélection d'une tache avec la souris ne fonctionnait plus
+- fix(tooltip): si la tooltip n'a pas la place de s'afficher à la position demandée ou à son opposée, on tente sur l'autre orientation
+- fix(tooltip): la sélection d'une tache est positionnée au même niveau que l'entrée dans une tache
+- fix(angular): positionnement de la tooltip, réglage de la position de la fleche et re-calcul lors d'un changement de taille
+- fix(angular): résolution navigation dans les todo lists (case à cocher)
+- fix(angular): les boutons avec libellés étaient cliqués deux fois à cause du "for"
+- fix(angular): correction des tests unitaires
+- fix(angular): Donner le focus à l'élément contenu dans la zone cliquée
+- fix(angular): il faut mettre à jour les informations indiquant que l'élément n'a plus le focus lorsque l'on quitte la zone
+- fix(angular): L'accès à un item via la touche Tab (tabIndex) n'était pas retiré lors d'un clic sur un autre item
+- fix(angular): ne pas conserver le focus dans un espace lorsque l'on clique sur un autre
+- fix(angular): Lorsque l'on est dans une zone de texte, seule les touches Escape et Tab doivent permettre de faire autre chose que saisir du texte
+- fix(vanilla): corrections menu import
+- fix(vanilla): prise en compte authentification lors de l'import d'un fichier
+- fix(sqlite): correction soucis de date pour la base de données sqlite
+- fix(go): correction pb pointer lors de la création d'un compte utilisateur
+- fix(angular): gestion du focus lorsque de la suppression
+- fix(angular): zones de texte, prendre la valeur du contenu HTML non encodées
+- fix(js): suppression de l'espace courant
+- fix(angular): résolution sauvegarde et actualisation des textes de manière sécurisée en acceptant du format HTML dans le texte
+- fix(angular): ne pas donner le focus alors qu'il va l'avoir suite à un click dans la zone
+- fix(js): suppression référence arbre courant lors de la suppression de sa suppression
+- fix(go): la suppression des espaces ne s'effectuait pas correctement
+- fix(angular): l'ouverture des noeuds et autres clicks sur des boutons ne doivent pas provoquer la prise de focus
+- fix(angular): corrections navigations (click sur un icône + suppression du dernier élément qui est également courant)
+- fix(angular): retour à la navigation native via tabulation pour l'espace de travail afin de conserver la possibilité de déplacer les scrolls via le clavier
+- fix(angular): ne plus provoquer la fermeture du noeud dans la navigation car le noeud est fermé par défaut
+- fix(angular): navigation arbre, gestion flèche gauche et droite lorsque le noeud est ouvert
+- fix(angular): correction navigation dans l'arbre, après Home et End, les anciennes positions étaient conservées et la navigation ne fonctionnait plus
+- fix(angular): gestion navigation lors de la suppression d'un composant
+- fix(angular): Les arbres étaient tous à tabindex=0
+- fix(angular): résolution ordre navigation
+- fix(angular): revue focus dans les champs de type texte multi-lignes
+- fix(angular): Suppression contenu projeté pour l'arbre des items pour résoudre des soucis d'injections de directives qui ne fonctionnaient pas comme attendues
+- fix(angular): navigation ko pour certaines touches à cause d'un oubli
+- fix(angular): La saisie dans les zones de texte n'était plus possible car l'événement keydown était écouté sans fonction associée
+- fix(angular): passage par une directive pour indiquer qu'un bouton basique ne peut pas prendre le focus
+- fix(angular): zone de saisie multi-ligne, correction test unitaire
+- fix(angular): label, correction test unitaire
+- fix(angular): revue navigation barre d'outils
+- fix(angular): revue navigation en commençant par la barre de menu afin de bien isoler la navigation et de prendre en compte les composants composés d'éléments focusables
+- fix(angular): menu, résolution focus lors de la perte ou de la prise de focus du menu burger
+- fix(angular): le click sur actualiser appelait 2 fois la requête à cause du "for" sur le libellé du bouton
+- fix(menu): correction ouverture et prise de focus dans le menu vertical
+- fix(go): correction tests unitaires
+- fix(drag&drop): transparence lors du drag&drop sous google chrome
+- fix(drag&drop): amélioration navigation dans l'arbre pour que le survol au dessus d'un enfant ne sélectionne pas un parent
+- fix(drag&drop): positionnement du focus après relâchement avec la souris
+- fix(drag&drop): Correction ouverture arbre survol à a souris avec amélioration des responsabilités
+- fix(drag&drop): correction plantage drag&drop à la souris
+- fix(zoom): correction du zoom dans le sample item lorsque l'on entre à l'intérieur de l'item
+- fix(focus): correction perte de focus lors de la suppression d'un item nouvellement ajouté
+- fix(drag&drop): la navigation dans l'arbre ne fonctionnait plus lorsque l'on était positionné sur un placeholder
+- fix(navigation): correction pb de navigation dans un arbre dû au positionnement de l'écoute des touches alors que l'on est déjà en train d'appuyer sur une touche
+- fix(drag&drop): Le centre de drag&drop avertit tous les composants du passage en mode drag&drop. Cela permet de désactiver correctement les systèmes de focus qui ne font pas partie du drag&drop et de redonner la responsabilité de chaque système de focus actifs d'ajouter les placeholders
+- fix(navigation): Correction suppression des placeholders lors d'un changement d'espace pendant le drag&drop par le clavier
+- fix(navigation): dans le sample mapping, la story fait partie de la navigation
+- fix(navigation): correction sortie d'un item en mode sample mapping
+- fix(drag&drop): correction plantage lors du survol prolongé sur un noeud
+- fix(focus): remettre le focus et le courant après actualisation
+- fix(item): la zone de texte valait "undefined" quand on insérait un nouvel item
+- fix(navigation): le contrôle de la scroll bar via le clavier est possible en se positionnant sur la zone avec Tab
+- fix(navigation): correction prise de focus avec la souris
+- fix(sample mapping): zoom courant, zone de texte, focus après suppression
+- fix(navigation): prise en compte et correction lorsqu'un composant ayant le focus n'est plus accessible
+- fix(item): correction non prise en compte des modifications
+- fix(courant): La mise à jour de la vue courante restait après actualisation des items
+- fix(navigation): la réactivation d'un système de navigation ne doit pas sur un système non actif
+- fix(navigation): le système de focus doit être réactivé dans les zones accédées via la tabulation après leur sortie à la souris ou via la touche Escape
+- fix(suppression): seul le bouton de restauration de l'item doit être actif après la mise à l'état supprimé
+- fix(drag&drop): Correction plantage drag and drop après actualisation La numérotation du titre n'était pas mise à jour
+- fix(navigation): la prise de focus doit être spécifié pour les composants contenant des boutons et case à cocher
+- fix(destroy): correction oubli super.destroy()
+- fix(navigation): amélioration ajout bouton drag&drop dans les barres d'outils pour qu'il soit pris en compte par la navigation
+- fix(focus): ne plus perdre le focus lors du click sur le bouton de drag&drop ou le drag&drop clavier
+- fix(drag&drop): Suppression over lors du relâchement de l'item déplacé
+- fix(js): Correction drag&drop qui ne fonctionnait plus suite à un refacto malheureux
+- fix(go): correction mise à jour identifiant suivant et retour des modifications au navigateur
+- fix(go): Créer une instance d'accès à la base de données pour chaque nouvelle requête afin que les connections ne se mélangent pas
+- fix(go): Correction tests handler en ne testant pas l'authentification
+- fix(go): Correction dé-sérialisation du type NullInt64
+- fix(go): les valeurs nulles étant mal gérées, des plantages survenaient lors de la sauvegarde des modifications
+- fix(drag&drop): Ne grisé que l'élément et pas le parent quand on déplace un élément
+- fix(drag&drop): correction du over lorsque l'on se déplace rapidement
+- fix(drag&drop): Correction et amélioration du drag and drop
+- fix(decorateur): La décoration des items ne se faisant pas correctement
+- fix: Renommage et suppression décoration en double
+- fix(actualiser): Se repositionner sur l'item courant pour mettre à jour l'espace principale
+- fix(item): Activation de la barre d'outil même si l'item est à l'état supprimé
+- fix(arbre): l'indentation n'était pas bonne lorsque l'on ajoutait un enfant
+- fix(arbre): Correction fonctionnement du bouton d'ajout dans un arbre
+- fix(composant): Correction activation des composants
+- fix(item): Correction et simplification de la prise en compte de la modification du modèle dans la vue
+- fix(courant): Ne pas mettre à jour le courant s'il n'a pas changé
+- fix(visibilité): Revue visibilité de la barre d'outils d'un post-it sur le hover pour améliorer l'accessibilité
+- fix(arbre): Correction indentation
+- fix(suppression): La suppression d'un item a l'état créé doit directement le supprimer du modèle afin de simplifier la sauvegarde
+- fix(sample mapping): Choix de la table plutôt que la grid pour des facilités de redimensionnement
+- fix(focus): Déclencher le focus si l'ancien focus n'était pas connu
+- fix(focus): correction prise de focus d'un élément de l'arbre
+- fix(observers): Suppression des observateurs quand les composants sont remplacés
+- fix(delete): Correction suppression lorsqu'il n'y a pas de précédent
+- fix(suppression): mise à jour du précédent lors de la suppression d'un élément dans la base de données
+- fix(hiérarchie): Revue remplacement des noeuds statiques pour les cas de noeuds imbriqués
+- fix(nouvel espace): La modification d'un nouvel espace n'était pas prise en compte
+- fix(focus): Prise en compte du focus sur les éléments en lecture seule
+- fix(erreur): Revue du système de relance de la commande en cas d'erreur
+- fix(arbre): revue des arbres
+- fix(item): Mise à jour du suivant après suppression
+- fix(table): Création de la table si elle n'existe pas
+
+### Performances
+- perf(angular): cacher les éléments ne suffisait pas, il fallait les exclure de la navigation
+- perf(angular): cacher plutôt que de redessiner les items à chaque changement de mode
+- perf(angular): ne pas recréer les espaces à chaque changement de layout. Il faut juste les déplacer et/ou les cacher
+- perf(angular): utilisation de signaux pour la mise à jour des données
+- perf(go): La mise à jour de la tabulation ne doit se faire que si le tri des enfants doit être mis à jour (évite des traitements inutiles)
+- perf: travail sur la libération des eventListener
+- perf: travail sur la libération des objets
+- perf(import): saveAll plutôt que save pour chaque item avec calcul des identifiants dans une seconde passe
+
+### Refactorisation
+- refactor(angular): Suppression niveau dans les arbres car n'est pas utilisé
+- refactor(angular): mise en commun de la barre d'outils d'un item via un composant dédié + re-travail d'une puce + re-travail d'une section (voir plus/voir moins)
+- refactor(angular): cellule commune pour l'entrée sortie dans un item pour revoir la navigation dans une liste
+- refactor(angular): la vue doit piloter comment doivent s'afficher les items
+- refactor(angular): l'affichage ou non du libellé d'un bouton dépend d'une propriété, lorsque son type est différent de icon
+- refactor(angular): suppression code inutile
+- refactor(angular): revue fermeture de la popup lors du click sur un bouton par une directive dédiée
+- refactor(angular): Le sens de la navigation est retrouvée grâce à l'attribut 'aria-orientation'
+- refactor(popup): passer par des directives pour afficher les popups
+- refactor(popup): passer par des directives pour afficher les popups
+- refactor: revue des popups. Positionnement de la popup par la directive
+- refactor: suppression import et code mort
+- refactor(workspace): découpage, externalisation espace vue courante
+- refactor(workspace): découpage, externalisation espace de navigation
+- refactor(workspace): découpage, externalisation barre d'outils de la vue courante
+- refactor(workspace): découpage, externalisation barre de menu
+- refactor(tooltip): donner toute la responsabilité de l'affichage de la tooltip à la directive et imposer que le texte lui soit donné
+- refactor(angular): revue fonctionnement sélection
+- refactor(angular): revue des boutons
+- refactor(angular): Regroupement création et mise à jour des boutons de la barre d'outils
+- refactor(angular): ajout propriété html "for" aux libellés
+- refactor(angular): Les propriétés visible et disabled deviennent des signaux
+- refactor(angular): suppression code superflu
+- refactor(go): refonte appels pour améliorer la compréhension et l'ajout de nouveau service
+- refactor(angular): simplification navigation à l'intérieure d'un composant
+- refactor(angular): revue orientation liste des arbres
+- refactor(angular): séparation changement et application du changement de la tabulation (tabindex)
+- refactor(angular): réduction profondeur html inutile pour une barre d'outils
+- refactor(angular): revue architecture des différents types de navigation pour plus de clarté
+- refactor(angular): revue navigation item à la racine
+- refactor(angular): Seul le composant MenuBar est un composite dans l'usage qui en est fait aujourd'hui
+- refactor(angular): suppression import, ajout d'un nom pour faciliter le debug et amélioration présentation html
+- refactor(angular): renommage pour mieux distinguer  les balises natives des balises du projet
+- refactor(angular): classe commune à tous les composants
+- refactor(navigation): un peu de réorganisation sur le fichier
+- refactor(navigation): revue responsabilités, vocabulaire et documentations
+- refactor(navigation): suppression propriété "canTab" du constructeur
+- refactor(courant): Revue arbre courant de la navigation pour garder la classe .current pour l'élément courant dans le système de focus
+- refactor(drag&drop): Navigation clavier avec le même système de navigation qu'en dehors du drag&drop
+- refactor: suppression classes inutilisées
+- refactor(checkList): utilisation de la classe TreeItems commune à la navigation et la check list
+- refactor(arbre): revue bouton ouverture/fermeture d'un noeud pour passer la logique côté composant plutôt que côté vue
+- refactor(navigation): amélioration mise à jour vue courante
+- refactor(navigation): renommage pour meilleure compréhension activation d'un focusManager
+- refactor(navigation): travailler avec les composants plutôt qu'avec les éléments HTML
+- refactor(navigation): La navigation se passe côté composant plutôt que côté vue
+- refactor(item): Ajout d'un nouveau composant pour les zones de texte multilignes
+- refactor(navigation): Stockage du focus manager plus générique au niveau de la vue
+- refactor(navigation): Toujours stocker les vues focusables pour permettre ensuite de gérer la navigation à l'intérieur d'une vue
+- refactor(navigation): la liste des éléments pouvant prendre le focus est fourni par le composant
+- refactor(navigation): passage par de la composition plutôt qu'un mixin pour l'application d'un comportement de navigation et gestion du focs dans les toolbars et barre de menu (focusManager)
+- refactor(front): fusion méthode added et addedToParent
+- refactor(navigation): Passage par un mixin pour la navigation dans le menu
+- refactor(navigation)): renommage, commentaire et todo autour de la navigation
+- refactor(go): Réorganisation autour des repos
+- refactor(go): réorganisation des fichiers autour de l'accès aux bases de données
+- refactor(go): Amélioration organisation responsabilités autour des accès aux données
+- refactor(go): isolation de la base de données en vue de faire des tests unitaires dans les repository
+- refactor(go): séparation Wrap dans des structures à part
+- refactor(go): handler, un peu de déplacement responsabilité et renommage
+- refactor(go): déplacement création d'une instance pour la bdd que s'il y a besoin (dans un wrapper)
+- refactor(go): le wrap dédié à la réponse contient la mise à jour de la réponse
+- refactor(go): wrap dédié à la réponse à la requête http
+- refactor(go): Clarification des transformations entre l'interface et le domain via un mapper
+- refactor(go): un peu de réorganisation de code du package handler pour avoir moins de niveau d'arborescence
+- refactor(go): Séparation logique d'authentification dans un service
+- refactor(go): Améliorer gestion des erreurs multiples
+- refactor(go): Revue appels des méthodes depuis les handlers pour simplifier le code
+- refactor(go): Suivi préconisation de ne pas stocker le context dans une structure
+- refactor(go): mise en place d'un pattern pour que la connection à la base de données ne se fasse qu'une fois par requête en respectant le modèle DDD
+- refactor(go): Revue responsabilité de la génération des tokens L'interface s'occupe de la génération des tokens et de leur renvoi dans la réponse
+- refactor(go): Mise en place d'un fichier de propriétés
+- refactor(go): revue des messages et des erreurs pour respecter l'architecture DDD
+- refactor(go): création d'une fonction englobante pour passer le paramètre en entrée issu de la requête  (wrapCallback). Simplifie un peu le code
+- refactor(go): Transformation créations des tables en DDD
+- refactor(go): Transformation recherche des utilisateurs en DDD
+- refactor(go): Transformation création d'un utilisateur en DDD
+- refactor(go): Simplification handler
+- refactor(go): Nettoyage autour des items qui deviennent des espaces en architecture DDD
+- refactor(go): Revue vocabulaire item devient space et nettoyage
+- refactor(go): Transformation architecture en mode DDD (sauvegarde d'un espace)
+- refactor(go): Un peu de nettoyage
+- refactor(go): La transformation de liste plate en arbre ne doit pas être tributaire du type des identifiants en base de données
+- refactor(go): transformation architecture  en DDD Transformation pour la recherche des items en architecture en Domain Driven Development
+- refactor(go): Modification arborescence du projet
+- refactor(go): Amélioration requête avec in(?)
+- refactor(go): revue responsabilités démarrage et lancement du script SQL au démarrage
+- refactor(go): déplacement logique de connection, commit et rollback dans le package connection
+- refactor(go): déplacement conversion itemsModel par items dans un fichier mapper
+- refactor(go): amélioration des méthodes de la transformation de la recherche depuis la base de données en entité sous forme d'arbre
+- refactor(arbre): Création d'une classe utilitaire autour des éléments de l'arbre
+- refactor(drag&drop): Améliorations autour de la responsabilité du  bouton de drag&drop
+- refactor(drag&drop): amélioration du code afin d'isoler les différentes fonctions intervenant lors du drag and drop
+- refactor(espace): Ne pas rendre l'espace courant s'il l'est déjà
+- refactor(décorateur): ajout d'une classe qui permet de clarifier la décoration d'un comportement sans décoration de la vue
+- refactor(identifiant): l'identifiant de l'item est désormais défini par l'attribut data-id de la vue
+- refactor: Renommage isNode par isComposite et ajout de isDecorator pour aider à identifier sur quel type d'élément on travaille
+- refactor(navigation): Amélioration de la décoration des zones contenant les items en externalisant les espaces contenant les items dans des classes
+- refactor(items): Revue des noms pour faciliter la compréhension des observers
+- refactor(wording): Modification du texte proposé lors de l'ajout d'un nouvel item
+- refactor: Revue listes d'arbres
+- refactor(item): sortie de la case à cocher du HTML pour le traiter comme toutes les cases à cocher
+- refactor(upload): sortie du bouton d'action du HTML pour le traiter comme tous les boutons
+- refactor: fonctionnement getName sur un composant et suppression méthodes inutiles
+- refactor(readOnly): Application du readOnly aux enfants
+- refactor(postit): Effet suppression post-it mis de côté dans un calque (à retravailler ou supprimer ultérieurement)
+- refactor(bouton): revue html des boutons avec label et icone
+- refactor(style): adaptation de la disposition dans l'item en fonction de la taille (sample mapping)
+- refactor(zoom): amélioration du zoom
+- refactor(bouton): Classes spécifiques pour les boutons d'ajout d'un item pour clarifier et simplifier la mise en place du style
+- refactor(look): Travail sur le style
+- refactor(css): revue du style
+- refactor(css): réorganisation du CSS
+- refactor(observer): suppression notion inutile
+- refactor(items): Suppression propriété inutile
+- refactor(décorateur): Simplification des décorateurs de commande
+- refactor(sauvegarde): Renommage
+- refactor(previous): Passage uniquement de l'identifiant du précédent car il n'a plus besoin d'être mis à jour côté front
+- refactor(arbre): Conservation de la notion de nextId qu'au niveau de l'enregistrement dans la base de données
+- refactor(save): Sauvegarde d'un arbre complet au changement d'éléme,t dans l'arbre de navigation
+- refactor(arbre): Passage par un TreeService
+- refactor(affichage): Revue affichages, ajout d'un item et droits
+- refactor(sauvegarde): Revue responsabilité du décorateur de validation dans la base de données
+- refactor(check list): revue affichage check list
+- refactor(droit): Amélioration gestion des droits sur un item
+- refactor: Mise en place modèle et décorateur de commande
+- refactor: revue responsabilité de l'ajout des items
+- refactor: Revue des classe et des styles
+- refactor(arbre): revue structure des arbres
+- refactor(vues): Ajout des méthodes override getView() pour ajouter de la JSDoc
+
+### Documentation
+- docs: découpage README pour plus de clarté
+- docs(wails): maj package windows
+- docs(changelog): mise à jour pour ne garder que l'essentiels
+- docs: mise à jour des avancées en Go/Angular
+- docs(angular): Clarifie les différentes méthodes permettant de changer l'élément courant
+- docs: Explication but du projet et doc pour le faire tourner avec docker compose
+
+### Maintenance
+- chore(release): v1.0.0
+- chore(go): configuration pour  un serveur front différent du serveur back
+- chore(go): changement de version de go 1.27.1 pour les tests suites
+
 ## v1.0.0 — 2026-12-04
 
 ### Fonctionnalités (Angular/Go)
